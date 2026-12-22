@@ -451,99 +451,186 @@ function Ue() {
                           }),
                         ],
                       }),
-                      /*#__PURE__*/ o(`section`, {
-                        className: `framer-kvlyx5 framer-founder-section`,
-                        "data-framer-name": `Section - Founder`,
-                        children: /*#__PURE__*/ o(`div`, {
-                          className: `framer-47fbwq`,
-                          "data-framer-name": `Container`,
-                          children: /*#__PURE__*/ s(`div`, {
-                            className: `framer-founder-grid`,
-                            children: [
-                              /*#__PURE__*/ s(`div`, {
-                                className: `framer-founder-content`,
-                                children: [
-                                  /*#__PURE__*/ o(`p`, {
-                                    className: `framer-text framer-styles-preset-16vyte9 framer-founder-eyebrow`,
-                                    children: `MEET OUR FOUNDER`,
-                                  }),
-                                  /*#__PURE__*/ o(`h2`, {
-                                    className: `framer-text framer-founder-name`,
-                                    children: `Ali Khadar`,
-                                  }),
-                                  /*#__PURE__*/ s(`div`, {
-                                    className: `framer-founder-role-wrap`,
-                                    children: [
-                                      /*#__PURE__*/ o(`p`, {
-                                        className: `framer-text framer-styles-preset-1tnw7uc framer-founder-designation`,
-                                        children: `Founder & Executive Director`,
-                                      }),
-                                      /*#__PURE__*/ o(`p`, {
-                                        className: `framer-text framer-styles-preset-16vyte9 framer-founder-company`,
-                                        children: `Masshaw Events & Advertising LLP`,
-                                      }),
-                                    ],
-                                  }),
-                                  /*#__PURE__*/ s(`div`, {
-                                    className: `framer-founder-bio`,
-                                    children: [
-                                      /*#__PURE__*/ o(`p`, {
-                                        className: `framer-text framer-styles-preset-16vyte9 framer-founder-para`,
-                                        children: `Ali Khadar is an events and advertising professional whose career spans event coordination, media, brand promotions and business development.`,
-                                      }),
-                                      /*#__PURE__*/ o(`p`, {
-                                        className: `framer-text framer-styles-preset-16vyte9 framer-founder-para`,
-                                        children: `His journey includes senior event coordination at Ramoji Film City and media and events leadership at Country Club India Limited, before establishing Masshaw in Hyderabad in 2019.`,
-                                      }),
-                                      /*#__PURE__*/ o(`p`, {
-                                        className: `framer-text framer-styles-preset-16vyte9 framer-founder-para`,
-                                        children: `He has served as an executive member and treasurer of the Telangana Event Managers Association, and as Conclave Director at WV Connect 2026 – Weddings & Films Edition.`,
-                                      }),
-                                    ],
-                                  }),
-                                  /*#__PURE__*/ o(`a`, {
-                                    className: `framer-text framer-styles-preset-16vyte9 framer-founder-cta`,
-                                    href: `#professional-journey`,
-                                    onClick: (e) => {
-                                      e.preventDefault();
-                                      const target = document.getElementById(`professional-journey`);
-                                      if (target) target.scrollIntoView({ behavior: `smooth` });
-                                    },
-                                    children: `Explore his journey \u2192`,
-                                  }),
-                                  /*#__PURE__*/ s(`div`, {
-                                    className: `masshaw-founder-socials`,
-                                    "aria-label": `Ali Khadar social profiles`,
-                                    children: [
-                                      /*#__PURE__*/ s(`a`, {
-                                        href: "https://www.instagram.com/alikhadar786/", target: `_blank`, rel: `noopener noreferrer`,
-                                        "aria-label": "Instagram (opens in a new tab)",
-                                        children: ["Instagram", /*#__PURE__*/ o(`span`, { "aria-hidden": true, children: `↗` })],
-                                      }),
-                                      /*#__PURE__*/ s(`a`, {
-                                        href: "https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr", target: `_blank`, rel: `noopener noreferrer`,
-                                        "aria-label": "Facebook (opens in a new tab)",
-                                        children: ["Facebook", /*#__PURE__*/ o(`span`, { "aria-hidden": true, children: `↗` })],
-                                      }),
-                                    ],
-                                  }),
-                                ],
-                              }),
-                              /*#__PURE__*/ o(`div`, {
-                                className: `framer-founder-media`,
-                                children: /*#__PURE__*/ o(`div`, {
-                                  className: `framer-founder-image-frame`,
-                                  children: /*#__PURE__*/ o(`img`, {
-                                    alt: `Ali Khadar \u2013 Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                    className: `framer-founder-image`,
-                                    decoding: `async`,
-                                    loading: `lazy`,
-                                    src: `assets/images/ali-khadar-founder.jpg`,
+                      /*#__PURE__*/ o("section", {
+                        "className": "framer-kvlyx5 framer-founder-section masshaw-founder-editorial",
+                        "data-framer-name": "Section - Founder",
+                        "aria-labelledby": "masshaw-founder-name",
+                        children: /*#__PURE__*/ s("div", {
+                          "className": "framer-47fbwq masshaw-founder-shell",
+                          "data-framer-name": "Container",
+                          children: [
+                            /*#__PURE__*/ s("div", {
+                              "className": "masshaw-founder-grid",
+                              children: [
+                                /*#__PURE__*/ s("header", {
+                                  "className": "masshaw-founder-identity",
+                                  children: [
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-founder-eyebrow",
+                                      children: "Meet our founder",
+                                    }),
+                                    /*#__PURE__*/ o("h2", {
+                                      "className": "masshaw-founder-name",
+                                      "id": "masshaw-founder-name",
+                                      children: "Ali Khadar",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-founder-role",
+                                      children: "Founder & Executive Director",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-founder-company",
+                                      children: "Masshaw Events & Advertising LLP",
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ o("figure", {
+                                  "className": "masshaw-founder-portrait",
+                                  children: /*#__PURE__*/ o("div", {
+                                    "className": "masshaw-founder-portrait-frame",
+                                    children: /*#__PURE__*/ o("img", {
+                                      "className": "masshaw-founder-image",
+                                      "src": "assets/images/ali-khadar-founder.jpg",
+                                      "alt": "Ali Khadar, founder and executive director of MASSHAW",
+                                      "decoding": "async",
+                                      "loading": "lazy",
+                                    }),
                                   }),
                                 }),
-                              }),
-                            ],
-                          }),
+                                /*#__PURE__*/ s("div", {
+                                  "className": "masshaw-founder-story",
+                                  children: [
+                                    /*#__PURE__*/ o("h3", {
+                                      "className": "masshaw-founder-lead",
+                                      children: "From event coordination to event leadership.",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-founder-bio-copy",
+                                      children: "Ali Khadar built his career in event coordination, media and brand promotions, including roles at Ramoji Film City and Country Club India Limited. In 2019, he established Masshaw in Hyderabad, bringing his industry experience and professional relationships into an independent events and advertising company.",
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ s("div", {
+                                  "className": "masshaw-founder-actions",
+                                  children: [
+                                    /*#__PURE__*/ s("a", {
+                                      "className": "masshaw-founder-primary",
+                                      "href": "#professional-journey",
+                                      children: [
+                                        "Explore his journey",
+                                        /*#__PURE__*/ o("span", {
+                                          "className": "masshaw-founder-link-arrow",
+                                          "aria-hidden": "true",
+                                          children: "↗",
+                                        }),
+                                      ],
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-founder-links",
+                                      "aria-label": "Ali Khadar social profiles",
+                                      children: [
+                                        /*#__PURE__*/ s("a", {
+                                          "className": "masshaw-founder-social",
+                                          "href": "https://www.instagram.com/alikhadar786/",
+                                          "target": "_blank",
+                                          "rel": "noopener noreferrer",
+                                          "aria-label": "Instagram (opens in a new tab)",
+                                          children: [
+                                            "Instagram",
+                                            /*#__PURE__*/ o("span", {
+                                              "className": "masshaw-founder-link-arrow",
+                                              "aria-hidden": "true",
+                                              children: "↗",
+                                            }),
+                                          ],
+                                        }),
+                                        /*#__PURE__*/ s("a", {
+                                          "className": "masshaw-founder-social",
+                                          "href": "https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr",
+                                          "target": "_blank",
+                                          "rel": "noopener noreferrer",
+                                          "aria-label": "Facebook (opens in a new tab)",
+                                          children: [
+                                            "Facebook",
+                                            /*#__PURE__*/ o("span", {
+                                              "className": "masshaw-founder-link-arrow",
+                                              "aria-hidden": "true",
+                                              children: "↗",
+                                            }),
+                                          ],
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                            /*#__PURE__*/ s("div", {
+                              "className": "masshaw-founder-milestones",
+                              children: [
+                                /*#__PURE__*/ o("h3", {
+                                  "className": "masshaw-founder-milestones-title",
+                                  children: "Career highlights",
+                                }),
+                                /*#__PURE__*/ s("ul", {
+                                  "className": "masshaw-founder-milestone-list",
+                                  children: [
+                                    /*#__PURE__*/ s("li", {
+                                      "className": "masshaw-founder-milestone",
+                                      children: [
+                                        /*#__PURE__*/ o("span", {
+                                          "className": "masshaw-founder-year",
+                                          children: "2019",
+                                        }),
+                                        /*#__PURE__*/ o("h4", {
+                                          "className": "masshaw-founder-milestone-role",
+                                          children: "Founded MASSHAW",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-founder-milestone-detail",
+                                          children: "Masshaw Events & Advertising LLP, Hyderabad",
+                                        }),
+                                      ],
+                                    }),
+                                    /*#__PURE__*/ s("li", {
+                                      "className": "masshaw-founder-milestone",
+                                      children: [
+                                        /*#__PURE__*/ o("span", {
+                                          "className": "masshaw-founder-year",
+                                          children: "2020–24",
+                                        }),
+                                        /*#__PURE__*/ o("h4", {
+                                          "className": "masshaw-founder-milestone-role",
+                                          children: "Association leadership",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-founder-milestone-detail",
+                                          children: "Executive member (2020–22) and treasurer (2022–24), Telangana Event Managers Association",
+                                        }),
+                                      ],
+                                    }),
+                                    /*#__PURE__*/ s("li", {
+                                      "className": "masshaw-founder-milestone",
+                                      children: [
+                                        /*#__PURE__*/ o("span", {
+                                          "className": "masshaw-founder-year",
+                                          children: "2026",
+                                        }),
+                                        /*#__PURE__*/ o("h4", {
+                                          "className": "masshaw-founder-milestone-role",
+                                          children: "Conclave Director",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-founder-milestone-detail",
+                                          children: "WV Connect – Weddings & Films Edition",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                          ],
                         }),
                       }),
                       /*#__PURE__*/ o(`div`, {
@@ -3257,6 +3344,7 @@ function Ue() {
         `@media (max-width: 809.98px) { .framer-xOudb.framer-1q9ngjx { width: 390px; } .framer-xOudb .framer-1uw6b7d { height: min-content; padding: 0px 18px 40px 18px; } .framer-xOudb .framer-1akptoe { padding: 0px 0px 64px 0px; } .framer-xOudb .framer-1cue2yl { align-content: center; align-items: center; flex-direction: column; height: min-content; width: 100%; } .framer-xOudb .framer-5l3vwr-container, .framer-xOudb .framer-1dcfn3u-container, .framer-xOudb .framer-t9n34k-container, .framer-xOudb .framer-x3deti-container, .framer-xOudb .framer-edbeaz-container, .framer-xOudb .framer-1g82msp-container { flex: none; width: auto; } .framer-xOudb .framer-1rmyilr { align-content: center; align-items: center; flex-direction: column; width: 100%; } .framer-xOudb .framer-o1ez0v { align-content: flex-start; align-items: flex-start; flex-direction: column; gap: 16px; justify-content: flex-start; } .framer-xOudb .framer-v63cmg, .framer-xOudb .framer-pnoopv, .framer-xOudb .framer-1p3e3ey, .framer-xOudb .framer-5sdp3j { flex: none; width: 100%; } .framer-xOudb .framer-t7fll7 { gap: 18px; padding: 92px 18px 28px 18px; } .framer-xOudb .framer-hkedui, .framer-xOudb .framer-1kyt9h3, .framer-xOudb .framer-sua9dm, .framer-xOudb .framer-efzxmg { justify-content: flex-start; } .framer-xOudb .framer-1dcmv6k, .framer-xOudb .framer-loud8a, .framer-xOudb .framer-spcz2b, .framer-xOudb .framer-kvlyx5, .framer-xOudb .framer-f9q88r, .framer-xOudb .framer-5o3btb { padding: 90px 18px 100px 18px; } .framer-xOudb .framer-fyj5nc { gap: 36px; } .framer-xOudb .framer-4hoo3r, .framer-xOudb .framer-47fbwq { gap: 32px; } .framer-xOudb .framer-hjk176-container { height: auto; } .framer-xOudb .framer-1cfqeo { gap: 28px; } .framer-xOudb .framer-1jgz7d4-container { height: 380px; } .framer-xOudb .framer-i04708 { padding: 110px 18px 80px 18px; } .framer-xOudb .framer-kv1v9b { gap: 70px; } .framer-xOudb .framer-9saw2u { grid-template-columns: repeat(1, minmax(50px, 1fr)); } .framer-xOudb .framer-ot3x5s, .framer-xOudb .framer-8uf05n, .framer-xOudb .framer-rgcau5 { flex-direction: column; gap: 24px; } .framer-xOudb .framer-136t2q1, .framer-xOudb .framer-15lr3qe { flex: none; padding: 0px; width: 100%; } .framer-xOudb .framer-1dv9mbo { flex: none; gap: 36px 10px; grid-template-columns: repeat(1, minmax(50px, 1fr)); width: 100%; }}`,
         ".framer-founder-section{border-top:1px solid var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3)}.framer-founder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;width:100%}.framer-founder-content{display:flex;flex-direction:column;align-items:flex-start;gap:16px;animation:founderFadeUp .7s cubic-bezier(.22,1,.36,1) both}.framer-founder-section .framer-founder-eyebrow{--framer-text-color:#a8ea18;color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600}.framer-founder-section .framer-founder-name{font-family:\"Inter Display\",\"Inter Display Placeholder\",sans-serif;font-size:clamp(40px,5vw,68px);font-weight:600;line-height:1.05em;letter-spacing:-0.03em;--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-founder-role-wrap{display:flex;flex-direction:column;gap:4px}.framer-founder-section .framer-founder-designation{--framer-text-color:#f5f5f3;color:#f5f5f3;font-weight:600}.framer-founder-section .framer-founder-company{--framer-text-color:#a8ea18;color:#a8ea18;font-weight:500}.framer-founder-bio{display:flex;flex-direction:column;gap:10px;max-width:600px}.framer-founder-section .framer-founder-para{--framer-text-color:#f5f5f3;color:#f5f5f3;opacity:.85;font-weight:400;line-height:1.55em;font-size:15px}.framer-founder-section .framer-founder-cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;--framer-text-color:#a8ea18;--framer-link-text-color:#a8ea18;--framer-link-hover-text-color:#a8ea18;color:#a8ea18;text-decoration:none;letter-spacing:.08em;font-size:12px;font-weight:600;transition:opacity .25s ease,transform .25s ease}.framer-founder-section .framer-founder-cta:hover{opacity:.85;transform:translateX(4px)}.framer-founder-media{width:100%;display:flex;justify-content:flex-start;animation:founderFadeUp .85s cubic-bezier(.22,1,.36,1) both}.framer-founder-image-frame{width:100%;max-width:580px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#070907}.framer-founder-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}.framer-recognition-section{border-top:1px solid var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3);padding-top:96px;padding-bottom:96px}.framer-recognition-section .framer-recognition-eyebrow{--framer-text-color:#a8ea18;color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600}.framer-recognition-body{flex:3 0 0;width:1px;display:flex;flex-direction:column;gap:12px;padding-top:24px}.framer-recognition-section .framer-recognition-title{font-family:\"Inter Display\",\"Inter Display Placeholder\",sans-serif;font-size:clamp(24px,2.8vw,36px);font-weight:600;line-height:1.2em;letter-spacing:-0.02em;--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-recognition-meta{display:flex;flex-wrap:wrap;gap:12px 24px;--framer-text-color:#f5f5f3;color:#f5f5f3;opacity:.85}.framer-recognition-section .framer-recognition-meta span{--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-recognition-section .framer-recognition-role{--framer-text-color:#a8ea18!important;color:#a8ea18!important;opacity:1}@keyframes founderFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@media(max-width:1199.98px){.framer-founder-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}.framer-recognition-body{flex:none;width:100%;padding-top:0}}@media(max-width:809.98px){.framer-1jgz7d4-container{overflow-x:auto!important;-webkit-overflow-scrolling:touch}.framer-founder-grid{grid-template-columns:1fr;gap:32px}.framer-founder-media{order:-1;justify-content:flex-start}.framer-founder-image-frame{max-width:100%;aspect-ratio:4/5}.framer-recognition-section{padding-top:72px;padding-bottom:72px}}\n/* MASSHAW About — scoped editorial refinement */\n.framer-xOudb .framer-1uw6b7d {height:auto!important;min-height:100vh;min-height:100svh;justify-content:space-between;gap:clamp(52px,8vh,110px);padding-bottom:clamp(40px,6vh,72px)!important}\n.framer-xOudb .framer-1akptoe {width:100%;min-width:0;flex-shrink:0}\n.framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {box-sizing:border-box;width:100%!important;padding:0!important;display:flex;flex-flow:row nowrap;align-items:flex-start;justify-content:space-between;gap:0;overflow:visible}\n.framer-xOudb .framer-1akptoe .framer-1cue2yl {height:0}\n.framer-xOudb .framer-1akptoe .framer-1rmyilr {height:auto}\n.framer-xOudb .framer-1akptoe :is(.framer-5l3vwr-container,.framer-1dcfn3u-container,.framer-t9n34k-container,.framer-x3deti-container,.framer-edbeaz-container,.framer-1g82msp-container) {padding:0!important;flex:1 1 0!important;width:0!important;min-width:0;display:flex;justify-content:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH.framer-th4wxr {width:100%!important;max-width:100%;min-width:0;align-items:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-fa7r7a {width:max-content!important;max-width:100%;align-items:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt {box-sizing:border-box;width:max-content!important;max-width:100%;padding:clamp(4px,.42vw,9px) clamp(10px,1.15vw,23px)!important;overflow:visible}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 {max-width:100%;width:max-content;white-space:nowrap!important;text-align:center!important}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {--framer-font-size-scale:1!important;--framer-font-size:clamp(34px,4.15vw,83px)!important;font-size:clamp(34px,4.15vw,83px)!important;--framer-line-height:1!important;line-height:1.06!important;letter-spacing:-.065em;white-space:nowrap!important}\n.framer-xOudb .framer-o1ez0v {justify-content:center;align-items:center;width:100%;padding:0!important}\n.framer-xOudb .framer-v63cmg.framer-hero-intro-block {display:flex;flex-direction:column;flex:none;align-items:center;text-align:center;width:min(100%,640px)!important;max-width:640px;margin:0 auto;gap:13px;opacity:1}\n.framer-xOudb .masshaw-hero-rule {width:32px;height:2px;background:#a8ea18;margin-bottom:5px}\n.framer-xOudb .framer-hero-intro-block .framer-hero-intro-title {--framer-text-alignment:center;--framer-text-color:#f5f5f3!important;color:#f5f5f3!important;font-size:clamp(18px,1.4vw,24px)!important;line-height:1.3;font-weight:600;text-wrap:balance}\n.framer-xOudb .framer-hero-intro-block .framer-hero-intro-sub {--framer-text-alignment:center;--framer-text-color:#a9aba7!important;color:#a9aba7!important;font-size:clamp(14px,1.02vw,18px)!important;line-height:1.5;font-weight:400}\n.framer-xOudb .framer-founder-section .framer-founder-grid {gap:clamp(32px,6vw,104px)}\n.framer-xOudb .framer-founder-section .framer-founder-bio {gap:14px;max-width:52ch}\n.framer-xOudb .framer-founder-section .framer-founder-para {font-size:clamp(15px,1.1vw,19px);line-height:1.65;opacity:.88}\n.framer-xOudb .framer-founder-section .framer-founder-name {font-size:clamp(46px,6vw,108px);letter-spacing:-.055em;line-height:1.02}\n.framer-xOudb .framer-founder-section .framer-founder-image-frame {border:1px solid #2b3026;border-radius:2px}\n.framer-xOudb .masshaw-founder-socials {display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;align-items:center}\n.framer-xOudb .masshaw-founder-socials a {display:inline-flex;gap:6px;align-items:center;color:#f5f5f3;text-decoration:none;font:500 14px/1.4 Inter,Arial,sans-serif;border-bottom:1px solid #494e45;padding-bottom:4px;transition:color .2s,border-color .2s}\n.framer-xOudb .masshaw-founder-socials a:hover,.framer-xOudb .masshaw-founder-socials a:focus-visible {color:#a8ea18;border-color:#a8ea18}\n.framer-xOudb .masshaw-founder-socials a:focus-visible {outline:2px solid #a8ea18;outline-offset:5px}\n.framer-xOudb [hidden][data-framer-name=\"Section - Team\"],.framer-xOudb [hidden][data-framer-name=\"Section - Awards\"]{display:none!important}\n.framer-xOudb #professional-journey {scroll-margin-top:115px}\n.framer-xOudb .framer-1xieaoz-container [aria-live=\"polite\"] p {font-size:clamp(13px,1.04vw,16px)!important;line-height:1.55!important;max-width:42ch!important}\n.framer-xOudb .framer-1xieaoz-container [aria-live=\"polite\"] h3 {font-size:clamp(20px,2vw,32px)!important}\n@media (max-width:1199.98px){\n .framer-xOudb .framer-1uw6b7d {min-height:0;padding-top:30px!important;padding-bottom:60px!important;gap:48px}\n .framer-xOudb .framer-1akptoe {padding-bottom:0!important;gap:22px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {height:auto;gap:10px}\n .framer-xOudb .framer-1akptoe .framer-1qdy9y4,.framer-xOudb .framer-1akptoe .framer-1bxceqm {display:none!important}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container > div {height:clamp(100px,13vw,130px)!important}\n .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container > div {height:36px!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {font-size:clamp(29px,4.1vw,46px)!important;--framer-font-size:clamp(29px,4.1vw,46px)!important}\n}\n@media (max-width:809.98px){\n .framer-xOudb .framer-1uw6b7d {padding-top:30px!important;padding-bottom:48px!important;gap:38px}\n .framer-xOudb .framer-1akptoe {gap:10px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {gap:8px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container > div {height:94px!important}\n .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container > div {height:24px!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt {padding:5px clamp(5px,1.7vw,12px)!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {font-size:clamp(17px,5.2vw,34px)!important;--framer-font-size:clamp(17px,5.2vw,34px)!important}\n .framer-xOudb .framer-founder-section .framer-founder-grid {grid-template-columns:minmax(0,1fr);gap:34px}\n .framer-xOudb .framer-founder-section .framer-founder-bio {max-width:none}\n}\n@media(prefers-reduced-motion:reduce){\n .framer-xOudb .framer-founder-content,.framer-xOudb .framer-founder-media {animation:none!important}\n .framer-xOudb .masshaw-founder-socials a {transition:none}\n}\n",
         "\n/* About: event expertise only */\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] {height:320vh;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] .framer-23qkd p {--framer-text-color:#a8ea18!important;color:#a8ea18!important;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] [aria-live=\"polite\"] p {text-wrap:pretty!important;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] [aria-live=\"polite\"] p+p {opacity:.76!important;}\n@media (max-width:959px){\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] {height:300vh;}\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] .ssr-variant > div {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(130px,1fr) auto auto!important;column-gap:0!important;}\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] .ssr-variant > div > div:first-child {min-height:130px!important;}\n}\n",
+        "\n/* About founder: editorial profile. No rules target other sections. */\n.framer-xOudb .masshaw-founder-editorial {box-sizing:border-box;position:relative;width:100%;padding:clamp(72px,8vw,144px) clamp(20px,5vw,88px) clamp(64px,7vw,116px)!important;background:radial-gradient(ellipse at 83% 23%,rgba(119,149,61,.065),transparent 47%),#0b0c0a;border-top:1px solid #30362b;color:#f5f5f3;font-family:\"Inter Display\",\"Inter Display Placeholder\",Inter,Arial,sans-serif;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-shell {box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;max-width:1380px;width:100%;margin:0 auto;gap:clamp(42px,5vw,76px);padding:0!important;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid {display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:\"identity portrait\" \"story portrait\" \"actions portrait\";grid-template-rows:auto auto 1fr;column-gap:clamp(44px,7vw,112px);row-gap:clamp(22px,2.6vw,40px);align-items:start;}\n.framer-xOudb .masshaw-founder-editorial :is(h2,h3,h4,p,figure,ul,li){margin:0;padding:0;box-sizing:border-box;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-identity {grid-area:identity;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow {color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;line-height:1.4;font-weight:600;display:flex;align-items:center;gap:12px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow:before {content:\"\";width:26px;height:1px;background:#a8ea18;display:block;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-name {color:#f5f5f3;font-size:clamp(48px,6.8vw,112px);line-height:.99;letter-spacing:-.06em;font-weight:600;margin:10px 0 7px;overflow-wrap:normal;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-role {font-size:clamp(17px,1.5vw,22px);font-weight:600;line-height:1.35;color:#f5f5f3;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-company {font-size:clamp(14px,1.1vw,17px);line-height:1.45;color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait {grid-area:portrait;position:relative;align-self:stretch;min-width:0;display:flex;align-items:stretch;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame {position:relative;width:100%;min-height:0;aspect-ratio:4/5;max-height:680px;align-self:center;margin:0;overflow:hidden;background:#111610;border:1px solid #33392d;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame:after {content:\"\";position:absolute;pointer-events:none;inset:0;box-shadow:inset 0 -40px 95px rgba(4,7,3,.33);border-bottom:2px solid #a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-image {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.17) contrast(1.04);transition:filter .55s ease,transform .75s cubic-bezier(.22,1,.36,1);}\n@media(hover:hover) and (pointer:fine){.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait:hover .masshaw-founder-image{filter:saturate(.82) contrast(1.02);transform:scale(1.025);}}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-story {grid-area:story;min-width:0;display:grid;gap:17px;align-content:start;max-width:620px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-lead {font-size:clamp(24px,2.35vw,38px);font-weight:500;letter-spacing:-.035em;line-height:1.16;color:#f5f5f3;text-wrap:balance;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-bio-copy {font-size:clamp(16px,1.35vw,19px);font-weight:400;line-height:1.65;color:#bbc1b6;max-width:61ch;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions {grid-area:actions;display:flex;align-items:flex-start;flex-wrap:wrap;gap:20px 26px;min-width:0;align-self:start;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary {background:#a8ea18;color:#10150a;border:1px solid #a8ea18;display:inline-flex;gap:24px;align-items:center;justify-content:space-between;min-height:48px;padding:12px 19px;text-decoration:none;font-size:15px;line-height:1.3;font-weight:600;transition:background .2s,color .2s;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary:hover {background:transparent;color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-links {display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-top:12px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social {display:inline-flex;gap:7px;align-items:center;font-size:14px;line-height:1.45;font-weight:500;color:#e5e8e1;text-decoration:none;padding-bottom:5px;border-bottom:1px solid #444d3b;transition:color .2s,border-color .2s;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:hover {color:#a8ea18;border-color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-link-arrow {font-size:1.1em;line-height:1;}\n.framer-xOudb .masshaw-founder-editorial a:focus-visible {outline:2px solid #d1ff78;outline-offset:5px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones {border-top:1px solid #363d30;padding-top:22px;min-width:0;display:grid;gap:22px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones-title {font-size:14px;font-weight:500;color:#aeb6a8;line-height:1.35;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {display:grid;grid-template-columns:1fr 1.2fr 1fr;list-style:none;gap:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone {display:grid;align-content:start;gap:9px;min-width:0;padding:2px clamp(18px,3vw,42px) 6px;position:relative;border-left:1px solid #33392d;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:first-child {border-left:0;padding-left:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:last-child {padding-right:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-year {color:#a8ea18;font-size:clamp(31px,3.55vw,54px);font-weight:500;line-height:1.05;letter-spacing:-.047em;font-variant-numeric:tabular-nums;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-role {color:#f5f5f3;font-size:clamp(17px,1.55vw,23px);line-height:1.25;font-weight:600;letter-spacing:-.022em;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-detail {color:#b6bdaf;font-size:14px;line-height:1.55;max-width:38ch;}\n@media(max-width:899px){.framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid {grid-template-columns:minmax(0,1fr);grid-template-areas:\"identity\" \"portrait\" \"story\" \"actions\";grid-template-rows:auto;row-gap:28px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{max-height:none;max-width:520px;aspect-ratio:4/5;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-name {font-size:clamp(48px,10vw,85px);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {grid-template-columns:repeat(3,minmax(0,1fr));}}\n@media(max-width:599px){.framer-xOudb .masshaw-founder-editorial {padding:54px 20px 58px!important;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {grid-template-columns:minmax(0,1fr);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone {padding:19px 0;border-left:0;border-top:1px solid #33392d;grid-template-columns:minmax(88px,auto) minmax(0,1fr);column-gap:16px;row-gap:5px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:first-child {border-top:0;padding-top:0;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-year{grid-row:span 2;font-size:clamp(23px,5.7vw,32px);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-detail{grid-column:2;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions {flex-direction:column;gap:8px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{aspect-ratio:4/4.7;}}\n@media(prefers-reduced-motion:reduce){.framer-xOudb .masshaw-founder-editorial * {transition:none!important;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait:hover .masshaw-founder-image {transform:none;}}\n",
       ]),
       ($ = h(Be, Ve, `framer-xOudb`)),
       ($.displayName = `About`),
