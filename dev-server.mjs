@@ -1,0 +1,128 @@
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = "0.0.0.0";
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+};
+
+const LIVE_RELOAD_SCRIPT = `
+<script>
+(() => {
+  const es = new EventSource("/__dev_reload");
+  es.onmessage = (e) => {
+    if (e.data === "reload") window.location.reload();
+  };
+})();
+</script>
+`;
+
+const clients = new Set();
+let reloadTimer = null;
+
+function broadcastReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(() => {
+    for (const res of clients) {
+      res.write("data: reload\n\n");
+    }
+  }, 120);
+}
+
+for (const target of [__dirname, path.join(__dirname, "scripts"), path.join(__dirname, "styles")]) {
+  if (fs.existsSync(target)) {
+    fs.watch(target, { recursive: true }, (_, filename) => {
+      if (!filename || filename.endsWith("dev-server.mjs")) return;
+      broadcastReload();
+    });
+  }
+}
+
+function resolveFilePath(urlPath) {
+  const cleanPath = decodeURIComponent(urlPath.split("?")[0]);
+  let candidate = path.join(__dirname, cleanPath === "/" ? "index.html" : cleanPath);
+
+  if (!candidate.startsWith(__dirname)) return null;
+  if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  if (!path.extname(candidate) && fs.existsSync(candidate + ".html")) return candidate + ".html";
+  if (fs.existsSync(path.join(candidate, "index.html"))) return path.join(candidate, "index.html");
+  return null;
+}
+
+const server = http.createServer((req, res) => {
+  if (req.url === "/__dev_reload") {
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      Connection: "keep-alive",
+    });
+    res.write("data: connected\n\n");
+    clients.add(res);
+    req.on("close", () => clients.delete(res));
+    return;
+  }
+
+  let filePath = resolveFilePath(req.url || "/");
+  let statusCode = 200;
+  if (!filePath) {
+    filePath = path.join(__dirname, "404.html");
+    statusCode = 404;
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || "application/octet-stream";
+
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(500, { "Content-Type": "text/plain" });
+      res.end("Internal Server Error");
+      return;
+    }
+
+    res.writeHead(statusCode, {
+      "Content-Type": contentType,
+      "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      Pragma: "no-cache",
+      Expires: "0",
+    });
+
+    if (ext === ".html") {
+      const html = data.toString("utf8").replace("</body>", `${LIVE_RELOAD_SCRIPT}</body>`);
+      res.end(html);
+      return;
+    }
+
+    res.end(data);
+  });
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`\nMasshaw Live Dev Server running (live-reload + cleanUrls + no-cache):`);
+  console.log(`  Local:   http://localhost:${PORT}/about`);
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === "IPv4" && !net.internal) {
+        console.log(`  Network: http://${net.address}:${PORT}/about`);
+      }
+    }
+  }
+  console.log(`\nPress Ctrl + C to stop.\n`);
+});
