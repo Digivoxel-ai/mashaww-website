@@ -1,0 +1,271 @@
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<script>
+	globalThis.framerBuildInfo = Object.freeze({"buildId":"e453df42239cc4fa06c4becff74d845a5a9934ce","gitHash":"e453df42239cc4fa06c4becff74d845a5a9934ce","version":"e453df4"})
+</script>
+
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		
+		
+		<script type="importmap-shim">
+{
+	"imports": {
+		"framer": "./scripts/framer.esm.js",
+		"framer-motion": "https://app.framerstatic.com/framer-motion-esm-shim.QSMZGCIR.mjs",
+		"react": "./scripts/react.esm.js",
+		"react/jsx-runtime": "./scripts/react-jsx-runtime.esm.js",
+		"react/jsx-dev-runtime": "./scripts/react-jsx-runtime.esm.js",
+		"react-dom": "./scripts/react-dom.esm.js",
+		"react-dom/client": "./scripts/react-dom.esm.js",
+		"react-dom/server": "./scripts/react-dom-server.esm.js"
+	},
+	"scopes": {
+		"https://ga.jspm.io/": {
+			"fs": "https://framer.com/m/framer/empty.js@0.1.0",
+			"process": "https://framer.com/m/framer/empty.js@0.1.0",
+			"scheduler": "https://ga.jspm.io/npm:scheduler@0.23.2/index.js"
+		}
+	}
+}
+</script>
+
+
+		
+		
+			<script src="scripts/react/react.production.min.js"></script>
+<script src="scripts/react-dom/react-dom.production.min.js"></script>
+<script src="scripts/react-dom/react-dom-server-legacy.browser.production.min.js"></script>
+		
+
+		
+<script>
+	window.__previousRequire__ = window.require
+	window.__previousExports__ = window.exports
+	window.__previousProcess__ = window.process
+
+	window.require = (moduleSpecifier) => {
+		switch (moduleSpecifier) {
+			case "react":
+				return window.React
+			case "object-assign":
+				return Object.assign
+			default:
+				throw new Error("react-jsx-runtime requires unexpected module:" + moduleSpecifier)
+		}
+	}
+
+	window.__REACT_RUNTIME_JSX__ = { Fragment: undefined, jsx: undefined, jsxs: undefined, jsxDEV: undefined }
+	window.exports = {
+		set Fragment(value) { window.__REACT_RUNTIME_JSX__.Fragment = value; },
+		set jsx(value) { window.__REACT_RUNTIME_JSX__.jsx = value; },
+		set jsxs(value) { window.__REACT_RUNTIME_JSX__.jsxs = value; },
+		set jsxDEV(value) {window.__REACT_RUNTIME_JSX__.jsxDEV = value; }
+	}
+</script>
+
+	<script>
+		window.process = { env: { NODE_ENV: "production" } }
+	</script>
+	<script src="./scripts/react/react-jsx-runtime.production.min.js"></script>
+	<script>
+		;(function() {
+			const reactJsxRuntimeProductionGlobals = JSON.parse(`["f", "k", "l", "m", "n", "p", "q"]
+`)
+			if (!Array.isArray(reactJsxRuntimeProductionGlobals) || reactJsxRuntimeProductionGlobals.length === 0) {
+				throw new Error("react-jsx-runtime production globals config missing")
+			}
+
+			for (const globalName of reactJsxRuntimeProductionGlobals) {
+				const value = window[globalName]
+				Object.defineProperty(window, globalName, {
+					value,
+					writable: false,
+					configurable: false,
+					enumerable: true,
+				})
+			}
+		})()
+	</script>
+
+<script>
+	// Restore the globals to their prev values.
+	window.require = window.__previousRequire__
+	window.exports = window.__previousExports__
+	window.process = window.__previousProcess__
+</script>
+
+
+		
+		<link href="https://app.framerstatic.com/canvas-sandbox-on-page.ZLEQJPO6.css" rel="stylesheet" />
+
+		
+		<link href="https://app.framerstatic.com/chunk-OTNAM65J.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IHWNO6UM.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-4JY5UMT2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-SRUONJ6T.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-AUNDZOQZ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-6NQP3WQR.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-N4P4AHA5.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-W5PP3B3Z.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-DJC2IFM6.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-QQ7ZD33I.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-VBCXFFMV.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-L2QYKMOJ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-XAKG44N2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-WMCF65Q5.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-ARJ7WQTJ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-GLASEPUO.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-WCKYYOJP.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UZPM4XYH.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-5W6CTXDC.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-SWYZG2NI.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-WLHSDIGQ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UG4USCCD.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-2SJNZB5P.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-7YPPWLDH.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-6ZUE4GRD.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-DPHJW6UJ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-2FCXHKEL.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-WRBBN7SY.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-YVT73FKN.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UZNETSBG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-NUYGXFFU.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IEX7BYPW.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-HZLWYBUG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-HSQ4IGFN.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-LSLC6PWZ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-7TIAP3O4.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-EQBCTBZ3.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-MSHSIAEI.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-5WL5Y35Q.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-AYNVEX5D.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-GOW3KLRM.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-Q4SVV3BN.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-ZXPZRVKN.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-FN3PMT3K.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-RJVD5SHM.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-YVOK4BV2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-OM6N24OD.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-EIH2JWGG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-S6N4NBFT.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-REJ2XCEK.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-LKQQ5OBE.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UF2F6AK6.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-BWOBSYK2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-3WKMMIQB.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-GJHF3FML.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-TE4NJLC6.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-K6OVAZNO.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-LUZ6ND5K.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-TTM6VDD2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-Q652OIYH.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-4TARFR3M.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-4COKSSTX.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-PBRF42YU.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UQQNKFBL.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-UP7UTOLO.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-Z5S2ICRW.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-5ZDUTS5V.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-DVLP366F.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-NU7BJZ44.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-NUYJOSWT.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-3KK437OG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-QYP7APXK.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-S2C65JSS.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-STDMHL4N.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-AYYBTPZU.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-2VUE2QRU.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-VISR7CUW.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-AV3HSSQZ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-NKK6CAK4.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-RNHTTH2C.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IHYSCPNE.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IQHFL3FP.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-MYL546Y2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-TQFBGWTJ.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-VPDJYJ6F.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-7LPLG6IG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-P5P54LX6.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IF2QDH6Y.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-6G2RBMER.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-JHNSTHR2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-KHNFWTG7.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-7KWB6AV5.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-QOV6HQQT.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-EYMNQYLM.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-VMMD2EFP.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-ENJS76VG.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-FE2R3TKU.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-F7276LDB.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-XNIFBQQE.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-RQCK63TB.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-ISW56VHA.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-E2B4PANW.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-IAPY3SOT.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-HWM4VY5Q.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-RGYBNQBY.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-CCQQK7O2.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-7KSFPQDW.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-SAZULEG5.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-3DO2FQVH.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-EFR5AWNV.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-LVTM6NBN.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-LOB5O7HO.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-V7FUNARM.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-A4EIQ4QF.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-XFC6OVIX.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-TZKD73DV.mjs" rel="modulepreload">
+<link href="https://app.framerstatic.com/chunk-J3A5W6BK.mjs" rel="modulepreload">
+	</head>
+
+	<body>
+		<main></main>
+		<script>
+	const defaultFetch = window.fetch.bind(window)
+	window.fetch = function(input, init) {
+		// Can be set via `installShimFetchHook` from `importShim.ts`.
+		const fetchHook = window.esmsFetchHook
+		if (fetchHook) return fetchHook(input, init, defaultFetch, "global")
+		return defaultFetch(input, init)
+	}
+
+	// Init options for es-module-shims: https://github.com/guybedford/es-module-shims#init-options
+	window.esmsInitOptions = {
+		shimMode: true,
+		mapOverrides: true,
+		revokeBlobURLs: true,
+		resolve: function (id, parentUrl, defaultResolve) {
+			// Can be set via `installShimResolveHook` from `importShim.ts`.
+			const resolveHook = window.esmsResolveHook
+			if (resolveHook) return resolveHook(id, parentUrl, defaultResolve)
+			return defaultResolve(id, parentUrl)
+		},
+		fetch: function(input, init) {
+			// Can be set via `installShimFetchHook` from `importShim.ts`.
+			const fetchHook = window.esmsFetchHook
+			if (fetchHook) return fetchHook(input, init, defaultFetch, "module-loader")
+			return defaultFetch(input, init)
+		},
+	}
+
+	// A lot of libraries assume `process.env.NODE_ENV` is present in runtime/buildtime, so we are polyfilling it
+	window.process = {
+		...window.process,
+		env: {
+			...window.process?.env,
+			NODE_ENV: "production",
+		},
+	}
+</script>
+
+		
+		<script src="https://app.framerstatic.com/canvas-sandbox-on-page.T5JL3NXV.mjs" type="module"></script>
+</body>
+</html>
