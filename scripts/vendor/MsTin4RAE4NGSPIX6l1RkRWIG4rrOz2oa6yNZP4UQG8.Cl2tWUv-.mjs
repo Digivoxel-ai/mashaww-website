@@ -490,7 +490,7 @@ function Ue() {
                                     "className": "masshaw-founder-portrait-frame",
                                     children: /*#__PURE__*/ o("img", {
                                       "className": "masshaw-founder-image",
-                                      "src": "assets/images/ali-khadar-founder.jpg",
+                                      "src": "/assets/images/about-events/ali-khadar-portrait.webp",
                                       "alt": "Ali Khadar, founder and executive director of MASSHAW",
                                       "decoding": "async",
                                       "loading": "lazy",
@@ -1061,511 +1061,404 @@ function Ue() {
                           ],
                         }),
                       }),
-                      /*#__PURE__*/ o(`div`, {
-                        className: `framer-loud8a`,
-                        "data-framer-name": `Section - Testimonials`,
-                        children: /*#__PURE__*/ s(`div`, {
-                          className: `framer-4hoo3r`,
-                          "data-framer-name": `Container`,
+                      /*#__PURE__*/ o("section", {
+                        "className": "masshaw-event-section masshaw-event-featured",
+                        "data-framer-name": "Section - Featured Events",
+                        "aria-labelledby": "masshaw-selected-events",
+                        children: /*#__PURE__*/ s("div", {
+                          "className": "masshaw-event-shell",
                           children: [
-                            /*#__PURE__*/ s(`div`, {
-                              className: `framer-1855w3g`,
-                              "data-framer-name": `Heading Wrapper`,
+                            /*#__PURE__*/ s("header", {
+                              "className": "masshaw-event-header",
                               children: [
-                                /*#__PURE__*/ o(l, {
-                                  __fromCanvasComponent: !0,
-                                  children: /*#__PURE__*/ o(t, {
-                                    children: /*#__PURE__*/ o(`p`, {
-                                      className: `framer-styles-preset-16vyte9`,
-                                      "data-styles-preset": `Ux8syKjd1`,
-                                      dir: `auto`,
-                                      style: {
-                                        "--framer-text-alignment": `start`,
-                                        "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                      },
-                                      children: `THE JOURNEY SO FAR`,
-                                    }),
-                                  }),
-                                  className: `framer-1dh0dh2`,
-                                  fonts: [`Inter`],
-                                  verticalAlignment: `top`,
-                                  withExternalLayout: !0,
+                                /*#__PURE__*/ o("h2", {
+                                  "id": "masshaw-selected-events",
+                                  children: "Events brought to life.",
                                 }),
-                                /*#__PURE__*/ o(l, {
-                                  __fromCanvasComponent: !0,
-                                  children: /*#__PURE__*/ o(t, {
-                                    children: /*#__PURE__*/ o(`h2`, {
-                                      className: `framer-styles-preset-1tnw7uc`,
-                                      "data-styles-preset": `FpQe8aJpt`,
-                                      dir: `auto`,
-                                      style: {
-                                        "--framer-text-alignment": `start`,
-                                        "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                      },
-                                      children: `Building the vision.`,
-                                    }),
-                                  }),
-                                  className: `framer-yhlu8d`,
-                                  fonts: [`Inter`],
-                                  verticalAlignment: `top`,
-                                  withExternalLayout: !0,
+                                /*#__PURE__*/ o("p", {
+                                  children: "From cultural celebrations to music-led experiences, explore Masshaw’s credited event organisation and production work.",
                                 }),
                               ],
                             }),
-                            /*#__PURE__*/ o(`div`, {
-                              className: `framer-hs2khc`,
-                              "data-framer-name": `Rail Wrapper`,
-                              children: /*#__PURE__*/ o(b, {
-                                children: /*#__PURE__*/ o(v, {
-                                  className: `framer-hjk176-container`,
-                                  "data-code-component-plugin-id": `api`,
-                                  isAuthoredByUser: !0,
-                                  nodeId: `ckI1roPii`,
-                                  scopeId: `ANii2oB8a`,
-                                  children: /*#__PURE__*/ o(y, {
-                                    breakpoint: C,
-                                    overrides: {
-                                      pd3iqHg2s: {
-                                        brandFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `14px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        brandHeight: 80,
-                                        brandWidth: 150,
-                                        quoteFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `28px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        smallFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `14px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        style: { maxWidth: `100%`, width: `100%` },
-                                      },
-                                      QWb5B2cLM: {
-                                        brandFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `14px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        brandWidth: 170,
-                                        quoteFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `28px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        smallFont: {
-                                          fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                          fontSize: `14px`,
-                                          fontStyle: `normal`,
-                                          fontWeight: 600,
-                                          letterSpacing: `-0.01em`,
-                                          lineHeight: `1.3em`,
-                                          textAlign: `left`,
-                                        },
-                                        style: { maxWidth: `100%`, width: `100%` },
-                                      },
-                                    },
-                                    children: /*#__PURE__*/ o(F, {
-                                      accent: `var(--token-de8a898b-6e5c-428e-a93e-3e4f85ab4784)`,
-                                      autoplay: 0,
-                                      brandFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `12px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      brandHeight: 96,
-                                      brandWidth: 210,
-                                      clients: [
-                                        {
-                                          brand: "2006 – Early industry experience",
-                                          id: `ak2006`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "His early experience included senior event coordination at Ramoji Film City, promotions and audience engagement.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                        {
-                                          brand: "2008 – Media & events leadership",
-                                          id: `ak2007`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "Developed experience in media, event management and customer-focused business operations at Country Club.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                        {
-                                          brand: "2018 – Entrepreneurial direction",
-                                          id: `ak2018`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "Moved towards building an independent business in events and advertising.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                        {
-                                          brand: "2019 – Masshaw takes shape",
-                                          id: `ak2019`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "Masshaw Events and Advertising LLP was incorporated on 28 August 2019 in Hyderabad.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                        {
-                                          brand: "2020 – Industry leadership",
-                                          id: `ak2020`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "Executive member from 2020 to 2022, followed by treasurer from 2022 to 2024.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                        {
-                                          brand: "2026 – WV Connect 2026",
-                                          id: `ak2026`,
-                                          kind: `Auto`,
-                                          name: `Ali Khadar`,
-                                          picture: X(
-                                            {
-                                              pixelHeight: 1500,
-                                              pixelWidth: 1200,
-                                              positionX: `50%`,
-                                              positionY: `15%`,
-                                              src: `assets/images/ali-khadar-founder.jpg`,
-                                            },
-                                            `Ali Khadar \u2013 Founder & Executive Director`
-                                          ),
-                                          quote: "Served as Conclave Director for WV Connect 2026 – Weddings & Films Edition, 1–3 September.",
-                                          role: `Founder & Executive Director, Masshaw Events & Advertising LLP`,
-                                        },
-                                      ],
-                                      color: `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                      darkInk: `var(--token-e86be319-df32-4c2f-86ba-c8055700726a)`,
-                                      dotSize: 1,
-                                      height: `100%`,
-                                      id: `ckI1roPii`,
-                                      layoutId: `ckI1roPii`,
-                                      lightInk: `var(--token-938b5458-111c-4576-912a-41404028a8f1)`,
-                                      line: `var(--token-02d66031-c8b0-4178-a549-ddc382c6c676)`,
-                                      lineSpacing: 5,
-                                      logoColor: `White`,
-                                      logoHeight: 26,
-                                      panel: `var(--token-c5c31ff2-846c-4f2f-bc7b-60894810cca6)`,
-                                      photoStyle: `Colour`,
-                                      quoteCaps: !1,
-                                      quoteFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `20px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.02em`,
-                                        lineHeight: `1.35em`,
-                                        textAlign: `left`,
-                                      },
-                                      railPosition: `Right`,
-                                      smallFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `12px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      stackBelow: 760,
-                                      style: { height: `100%`, maxWidth: `100%`, width: `100%` },
-                                      width: `100%`,
+                            /*#__PURE__*/ s("div", {
+                              "className": "masshaw-event-feature-grid",
+                              children: [
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-event-feature",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/holi-bash-2022.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View Holi Bash 2022 artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/holi-bash-2022.webp",
+                                        "alt": "Promotional artwork for Holi Bash 2022",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
                                     }),
-                                  }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Event by Masshaw",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "Holi Bash 2022",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "18–19 March 2022 · Hyderabad",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Two days of live music, rain dance and festival entertainment at Country Club Lawns, Begumpet.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
                                 }),
-                              }),
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-event-feature",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/maha-navratri-2022.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View Maha Navratri Utsav 2022 artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/maha-navratri-2022.webp",
+                                        "alt": "Promotional artwork for Maha Navratri Utsav 2022",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Event organiser",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "Maha Navratri Utsav 2022",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "30 September–2 October 2022 · Hyderabad",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Three days of Dandiya, live band performances, DJs and festive gatherings at Country Club Lawns.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                            /*#__PURE__*/ s("article", {
+                              "className": "masshaw-event-production",
+                              children: [
+                                /*#__PURE__*/ s("div", {
+                                  "className": "masshaw-event-production-heading",
+                                  children: [
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-event-role",
+                                      children: "Event production & support",
+                                    }),
+                                    /*#__PURE__*/ o("h3", {
+                                      children: "Sunburn Reload — New Year’s Eve",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-event-meta",
+                                      children: "31 December 2022 · Wonderla, Hyderabad",
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ o("p", {
+                                  "className": "masshaw-event-desc",
+                                  children: "Wonderla acknowledged Masshaw Events alongside E Lounge for event production and support on the New Year’s Eve music celebration.",
+                                }),
+                              ],
                             }),
                           ],
                         }),
                       }),
-                      /*#__PURE__*/ o(`div`, {
-                        className: `framer-spcz2b`,
-                        "data-framer-name": `Section - Brands`,
-                        children: /*#__PURE__*/ s(`div`, {
-                          className: `framer-1cfqeo`,
-                          "data-framer-name": `Container`,
+                      /*#__PURE__*/ o("section", {
+                        "className": "masshaw-event-section masshaw-event-partners",
+                        "data-framer-name": "Section - Event Partnerships",
+                        "aria-labelledby": "masshaw-partnerships",
+                        children: /*#__PURE__*/ s("div", {
+                          "className": "masshaw-event-shell",
                           children: [
-                            /*#__PURE__*/ s(`div`, {
-                              className: `framer-sua9dm`,
-                              "data-framer-name": `Heading Wrapper`,
+                            /*#__PURE__*/ s("header", {
+                              "className": "masshaw-event-header",
                               children: [
-                                /*#__PURE__*/ o(l, {
-                                  __fromCanvasComponent: !0,
-                                  children: /*#__PURE__*/ o(t, {
-                                    children: /*#__PURE__*/ o(`p`, {
-                                      className: `framer-styles-preset-16vyte9`,
-                                      "data-styles-preset": `Ux8syKjd1`,
-                                      dir: `auto`,
-                                      style: {
-                                        "--framer-text-alignment": `start`,
-                                        "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                      },
-                                      children: `A JOURNEY BUILT THROUGH EXPERIENCE`,
-                                    }),
-                                  }),
-                                  className: `framer-1mtktaf`,
-                                  fonts: [`Inter`],
-                                  verticalAlignment: `top`,
-                                  withExternalLayout: !0,
+                                /*#__PURE__*/ o("h2", {
+                                  "id": "masshaw-partnerships",
+                                  children: "Working with the industry.",
                                 }),
-                                /*#__PURE__*/ o(l, {
-                                  __fromCanvasComponent: !0,
-                                  children: /*#__PURE__*/ o(t, {
-                                    children: /*#__PURE__*/ o(`h2`, {
-                                      className: `framer-styles-preset-1tnw7uc`,
-                                      "data-styles-preset": `FpQe8aJpt`,
-                                      dir: `auto`,
-                                      style: {
-                                        "--framer-text-alignment": `start`,
-                                        "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                      },
-                                      children: `Milestones & Growth`,
-                                    }),
-                                  }),
-                                  className: `framer-jsqzhf`,
-                                  fonts: [`Inter`],
-                                  verticalAlignment: `top`,
-                                  withExternalLayout: !0,
+                                /*#__PURE__*/ o("p", {
+                                  children: "Masshaw’s collaborations span concert outreach, entertainment partnerships and talent platforms. Each project is identified by the role credited on its promotional material.",
                                 }),
                               ],
                             }),
-                            /*#__PURE__*/ o(b, {
-                              children: /*#__PURE__*/ o(v, {
-                                className: `framer-1jgz7d4-container`,
-                                "data-code-component-plugin-id": `api`,
-                                isAuthoredByUser: !0,
-                                nodeId: `j8MxCchJn`,
-                                scopeId: `ANii2oB8a`,
-                                children: /*#__PURE__*/ o(y, {
-                                  breakpoint: C,
-                                  overrides: {
-                                    pd3iqHg2s: {
-                                      labelFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `14px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      openWidth: 214,
-                                      shelfHeight: 360,
-                                      spineFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `28px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      spineWidth: 54,
-                                      yearFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `14px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                    },
-                                    QWb5B2cLM: {
-                                      labelFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `14px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      openWidth: 260,
-                                      shelfHeight: 400,
-                                      spineFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `28px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                      spineWidth: 58,
-                                      yearFont: {
-                                        fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                        fontSize: `14px`,
-                                        fontStyle: `normal`,
-                                        fontWeight: 600,
-                                        letterSpacing: `-0.01em`,
-                                        lineHeight: `1.3em`,
-                                        textAlign: `left`,
-                                      },
-                                    },
-                                  },
-                                  children: /*#__PURE__*/ o(A, {
-                                    align: `Center`,
-                                    brands: [
-                                      {
-                                        height: 0, id: `akm2006`,
-                                        made: "Early experience in event coordination and brand promotions.", name: "Early experience",
-                                        sector: "Events & promotions", tone: `Linen`, year: `2006`,
-                                      },
-                                      {
-                                        height: 0, id: `akm2008`,
-                                        made: "Media and event leadership, membership and customer engagement.", name: "Country Club",
-                                        sector: "Media & events", tone: `Smoke`, year: `2008`,
-                                      },
-                                      {
-                                        height: 0, id: `akm2018`,
-                                        made: "Development of an independent entrepreneurial direction.", name: "New direction",
-                                        sector: "Entrepreneurship", tone: `Graphite`, year: `2018`,
-                                      },
-                                      {
-                                        height: 0, id: `akm2019`,
-                                        made: "Established in Hyderabad in 2019.", name: "Masshaw",
-                                        sector: "Events & advertising", tone: `Charcoal`, year: `2019`,
-                                      },
-                                      {
-                                        height: 0, id: `akm2020`,
-                                        made: "Executive member 2020–2022; treasurer 2022–2024.", name: "Industry leadership",
-                                        sector: "Association roles", tone: `Linen`, year: `2020`,
-                                      },
-                                      {
-                                        height: 0, id: `akm2026`,
-                                        made: "Conclave Director, Weddings & Films Edition.", name: "WV Connect",
-                                        sector: "Industry engagement", tone: `Iron`, year: `2026`,
-                                      },
-                                    ],
-                                    charcoal: `var(--token-c5c31ff2-846c-4f2f-bc7b-60894810cca6)`,
-                                    darkText: `var(--token-1c54820c-3b59-45d8-bc0a-d96f56d72dd2)`,
-                                    fill: !0,
-                                    firstOpen: !1,
-                                    gap: 0,
-                                    graphite: `var(--token-bd80d484-149b-4b00-b6b2-8643283a313a)`,
-                                    height: `100%`,
-                                    id: `j8MxCchJn`,
-                                    iron: `var(--token-1baed765-9a81-4889-b244-7d195e2226c1)`,
-                                    labelFont: {
-                                      fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                      fontSize: `12px`,
-                                      fontStyle: `normal`,
-                                      fontWeight: 600,
-                                      letterSpacing: `-0.01em`,
-                                      lineHeight: `1.3em`,
-                                      textAlign: `left`,
-                                    },
-                                    layoutId: `j8MxCchJn`,
-                                    lightText: `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                    line: `var(--token-1baed765-9a81-4889-b244-7d195e2226c1)`,
-                                    linen: `var(--token-3bd700ae-4477-4861-ab1f-37bef36135e0)`,
-                                    maxSpine: 30,
-                                    openWidth: 300,
-                                    shelfHeight: 460,
-                                    smoke: `var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3)`,
-                                    spineFont: {
-                                      fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                      fontSize: `18px`,
-                                      fontStyle: `normal`,
-                                      fontWeight: 600,
-                                      letterSpacing: `-0.02em`,
-                                      lineHeight: `1.3em`,
-                                      textAlign: `left`,
-                                    },
-                                    spineWidth: 64,
-                                    style: { height: `100%`, width: `100%` },
-                                    width: `100%`,
-                                    yearFont: {
-                                      fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                      fontSize: `12px`,
-                                      fontStyle: `normal`,
-                                      fontWeight: 600,
-                                      letterSpacing: `-0.01em`,
-                                      lineHeight: `1.3em`,
-                                      textAlign: `left`,
-                                    },
+                            /*#__PURE__*/ s("div", {
+                              "className": "masshaw-partner-grid",
+                              children: [
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-partner-item",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/ar-rahman-hyderabad.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View A. R. Rahman Live in Hyderabad artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/ar-rahman-hyderabad.webp",
+                                        "alt": "Promotional artwork for A. R. Rahman Live in Hyderabad",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Outreach partner",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "A. R. Rahman Live in Hyderabad",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "Ramoji Film City · Hyderabad",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Concert outreach for a Hyderabad Talkies initiative in association with EVA Live.",
+                                        }),
+                                        /*#__PURE__*/ o("a", {
+                                          "className": "masshaw-event-credit",
+                                          "href": "/assets/images/about-events/ar-rahman-partner-credit.webp",
+                                          "target": "_blank",
+                                          "rel": "noopener noreferrer",
+                                          children: "View partner acknowledgement ↗",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-partner-item",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/ilaiyaraaja-goa.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View Ilaiyaraaja Live in Goa artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/ilaiyaraaja-goa.webp",
+                                        "alt": "Promotional artwork for Ilaiyaraaja Live in Goa",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Supporting partner",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "Ilaiyaraaja Live in Goa",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "5 December 2026 · Goa",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Masshaw Live is credited in the supporting partner lineup for the concert organised by Dakshin Stories with Mercuri.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-partner-item",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/femina-telangana.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View Femina Miss India Telangana 2027 artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/femina-telangana.webp",
+                                        "alt": "Promotional artwork for Femina Miss India Telangana 2027",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Gifting partner",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "Femina Miss India Telangana 2027",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "Mega Auditions · 2027 edition",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Masshaw Live was named gifting partner for the Telangana edition’s mega auditions.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-partner-item",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/new-year-bash-2023.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View New Year Bash 2023 artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/new-year-bash-2023.webp",
+                                        "alt": "Promotional artwork for New Year Bash 2023",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Event partner",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "New Year Bash 2023",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "31 December 2022 · Hyderabad",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "Country Club’s New Year’s Eve celebration, featuring Sneha Gupta and DJ Asif.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                                /*#__PURE__*/ s("article", {
+                                  "className": "masshaw-partner-item",
+                                  children: [
+                                    /*#__PURE__*/ o("a", {
+                                      "className": "masshaw-event-art",
+                                      "href": "/assets/images/about-events/war-of-the-djs.webp",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "aria-label": "View New Year Bash — War of the DJs artwork in a new tab",
+                                      children: /*#__PURE__*/ o("img", {
+                                        "src": "/assets/images/about-events/war-of-the-djs.webp",
+                                        "alt": "Promotional artwork for New Year Bash — War of the DJs",
+                                        "loading": "lazy",
+                                        "decoding": "async",
+                                      }),
+                                    }),
+                                    /*#__PURE__*/ s("div", {
+                                      "className": "masshaw-event-caption",
+                                      children: [
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-role",
+                                          children: "Event partner",
+                                        }),
+                                        /*#__PURE__*/ o("h3", {
+                                          children: "New Year Bash — War of the DJs",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-meta",
+                                          children: "Police Hockey Grounds · Begumpet",
+                                        }),
+                                        /*#__PURE__*/ o("p", {
+                                          "className": "masshaw-event-desc",
+                                          children: "A music-led New Year’s Eve celebration featuring DJ Ecstasy, DJ Vinishh and live singing.",
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                            /*#__PURE__*/ s("article", {
+                              "className": "masshaw-event-upcoming",
+                              children: [
+                                /*#__PURE__*/ o("a", {
+                                  "className": "masshaw-event-art",
+                                  "href": "/assets/images/about-events/shreya-ghoshal-vizag.webp",
+                                  "target": "_blank",
+                                  "rel": "noopener noreferrer",
+                                  "aria-label": "View Shreya Ghoshal — The Unstoppable India Tour artwork in a new tab",
+                                  children: /*#__PURE__*/ o("img", {
+                                    "src": "/assets/images/about-events/shreya-ghoshal-vizag.webp",
+                                    "alt": "Promotional artwork for Shreya Ghoshal — The Unstoppable India Tour",
+                                    "loading": "lazy",
+                                    "decoding": "async",
                                   }),
                                 }),
+                                /*#__PURE__*/ s("div", {
+                                  "className": "masshaw-event-upcoming-content",
+                                  children: [
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-event-role",
+                                      children: "Announced event · Local partner",
+                                    }),
+                                    /*#__PURE__*/ o("h3", {
+                                      children: "Shreya Ghoshal — The Unstoppable India Tour",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-event-meta",
+                                      children: "23 January 2027 · Indira Priyadarshini Stadium, Vizag",
+                                    }),
+                                    /*#__PURE__*/ o("p", {
+                                      "className": "masshaw-event-desc",
+                                      children: "Masshaw Live is announced as a local partner for the Vizag edition, organised by WhatsOnBae, alongside Dakshin Stories.",
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                            /*#__PURE__*/ o("div", {
+                              "className": "masshaw-event-cta",
+                              children: /*#__PURE__*/ s("a", {
+                                "href": "/contact",
+                                children: [
+                                  "Discuss your next event",
+                                  /*#__PURE__*/ o("span", {
+                                    "aria-hidden": "true",
+                                    children: "↗",
+                                  }),
+                                ],
                               }),
                             }),
                           ],
@@ -1613,7 +1506,7 @@ function Ue() {
                                         "--framer-text-alignment": `start`,
                                         "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                       },
-                                      children: `From Experience to Enterprise`,
+                                      children: `From experience to enterprise`,
                                     }),
                                   }),
                                   className: `framer-1stmbk5`,
@@ -1739,7 +1632,7 @@ function Ue() {
                                         id: `ak2006`,
                                         ongoing: !1,
                                         place: "Events & promotions",
-                                        text: "His early experience included senior event coordination at Ramoji Film City, promotions and audience engagement.",
+                                        text: "Early work in event coordination and promotional marketing built practical experience in audience engagement.",
                                         title: "Early industry experience",
                                         to: 0,
                                         year: 2006,
@@ -1748,7 +1641,7 @@ function Ue() {
                                         id: `ak2008`,
                                         ongoing: !1,
                                         place: "Country Club India Limited",
-                                        text: "Developed experience in media, event management and customer-focused business operations at Country Club.",
+                                        text: "Developed experience in media, event management and customer engagement, including work with Country Club.",
                                         title: "Media & events leadership",
                                         to: 0,
                                         year: 2008,
@@ -3345,6 +3238,7 @@ function Ue() {
         ".framer-founder-section{border-top:1px solid var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3)}.framer-founder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;width:100%}.framer-founder-content{display:flex;flex-direction:column;align-items:flex-start;gap:16px;animation:founderFadeUp .7s cubic-bezier(.22,1,.36,1) both}.framer-founder-section .framer-founder-eyebrow{--framer-text-color:#a8ea18;color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600}.framer-founder-section .framer-founder-name{font-family:\"Inter Display\",\"Inter Display Placeholder\",sans-serif;font-size:clamp(40px,5vw,68px);font-weight:600;line-height:1.05em;letter-spacing:-0.03em;--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-founder-role-wrap{display:flex;flex-direction:column;gap:4px}.framer-founder-section .framer-founder-designation{--framer-text-color:#f5f5f3;color:#f5f5f3;font-weight:600}.framer-founder-section .framer-founder-company{--framer-text-color:#a8ea18;color:#a8ea18;font-weight:500}.framer-founder-bio{display:flex;flex-direction:column;gap:10px;max-width:600px}.framer-founder-section .framer-founder-para{--framer-text-color:#f5f5f3;color:#f5f5f3;opacity:.85;font-weight:400;line-height:1.55em;font-size:15px}.framer-founder-section .framer-founder-cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;--framer-text-color:#a8ea18;--framer-link-text-color:#a8ea18;--framer-link-hover-text-color:#a8ea18;color:#a8ea18;text-decoration:none;letter-spacing:.08em;font-size:12px;font-weight:600;transition:opacity .25s ease,transform .25s ease}.framer-founder-section .framer-founder-cta:hover{opacity:.85;transform:translateX(4px)}.framer-founder-media{width:100%;display:flex;justify-content:flex-start;animation:founderFadeUp .85s cubic-bezier(.22,1,.36,1) both}.framer-founder-image-frame{width:100%;max-width:580px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#070907}.framer-founder-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}.framer-recognition-section{border-top:1px solid var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3);padding-top:96px;padding-bottom:96px}.framer-recognition-section .framer-recognition-eyebrow{--framer-text-color:#a8ea18;color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600}.framer-recognition-body{flex:3 0 0;width:1px;display:flex;flex-direction:column;gap:12px;padding-top:24px}.framer-recognition-section .framer-recognition-title{font-family:\"Inter Display\",\"Inter Display Placeholder\",sans-serif;font-size:clamp(24px,2.8vw,36px);font-weight:600;line-height:1.2em;letter-spacing:-0.02em;--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-recognition-meta{display:flex;flex-wrap:wrap;gap:12px 24px;--framer-text-color:#f5f5f3;color:#f5f5f3;opacity:.85}.framer-recognition-section .framer-recognition-meta span{--framer-text-color:#f5f5f3;color:#f5f5f3}.framer-recognition-section .framer-recognition-role{--framer-text-color:#a8ea18!important;color:#a8ea18!important;opacity:1}@keyframes founderFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@media(max-width:1199.98px){.framer-founder-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}.framer-recognition-body{flex:none;width:100%;padding-top:0}}@media(max-width:809.98px){.framer-1jgz7d4-container{overflow-x:auto!important;-webkit-overflow-scrolling:touch}.framer-founder-grid{grid-template-columns:1fr;gap:32px}.framer-founder-media{order:-1;justify-content:flex-start}.framer-founder-image-frame{max-width:100%;aspect-ratio:4/5}.framer-recognition-section{padding-top:72px;padding-bottom:72px}}\n/* MASSHAW About — scoped editorial refinement */\n.framer-xOudb .framer-1uw6b7d {height:auto!important;min-height:100vh;min-height:100svh;justify-content:space-between;gap:clamp(52px,8vh,110px);padding-bottom:clamp(40px,6vh,72px)!important}\n.framer-xOudb .framer-1akptoe {width:100%;min-width:0;flex-shrink:0}\n.framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {box-sizing:border-box;width:100%!important;padding:0!important;display:flex;flex-flow:row nowrap;align-items:flex-start;justify-content:space-between;gap:0;overflow:visible}\n.framer-xOudb .framer-1akptoe .framer-1cue2yl {height:0}\n.framer-xOudb .framer-1akptoe .framer-1rmyilr {height:auto}\n.framer-xOudb .framer-1akptoe :is(.framer-5l3vwr-container,.framer-1dcfn3u-container,.framer-t9n34k-container,.framer-x3deti-container,.framer-edbeaz-container,.framer-1g82msp-container) {padding:0!important;flex:1 1 0!important;width:0!important;min-width:0;display:flex;justify-content:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH.framer-th4wxr {width:100%!important;max-width:100%;min-width:0;align-items:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-fa7r7a {width:max-content!important;max-width:100%;align-items:center}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt {box-sizing:border-box;width:max-content!important;max-width:100%;padding:clamp(4px,.42vw,9px) clamp(10px,1.15vw,23px)!important;overflow:visible}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 {max-width:100%;width:max-content;white-space:nowrap!important;text-align:center!important}\n.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {--framer-font-size-scale:1!important;--framer-font-size:clamp(34px,4.15vw,83px)!important;font-size:clamp(34px,4.15vw,83px)!important;--framer-line-height:1!important;line-height:1.06!important;letter-spacing:-.065em;white-space:nowrap!important}\n.framer-xOudb .framer-o1ez0v {justify-content:center;align-items:center;width:100%;padding:0!important}\n.framer-xOudb .framer-v63cmg.framer-hero-intro-block {display:flex;flex-direction:column;flex:none;align-items:center;text-align:center;width:min(100%,640px)!important;max-width:640px;margin:0 auto;gap:13px;opacity:1}\n.framer-xOudb .masshaw-hero-rule {width:32px;height:2px;background:#a8ea18;margin-bottom:5px}\n.framer-xOudb .framer-hero-intro-block .framer-hero-intro-title {--framer-text-alignment:center;--framer-text-color:#f5f5f3!important;color:#f5f5f3!important;font-size:clamp(18px,1.4vw,24px)!important;line-height:1.3;font-weight:600;text-wrap:balance}\n.framer-xOudb .framer-hero-intro-block .framer-hero-intro-sub {--framer-text-alignment:center;--framer-text-color:#a9aba7!important;color:#a9aba7!important;font-size:clamp(14px,1.02vw,18px)!important;line-height:1.5;font-weight:400}\n.framer-xOudb .framer-founder-section .framer-founder-grid {gap:clamp(32px,6vw,104px)}\n.framer-xOudb .framer-founder-section .framer-founder-bio {gap:14px;max-width:52ch}\n.framer-xOudb .framer-founder-section .framer-founder-para {font-size:clamp(15px,1.1vw,19px);line-height:1.65;opacity:.88}\n.framer-xOudb .framer-founder-section .framer-founder-name {font-size:clamp(46px,6vw,108px);letter-spacing:-.055em;line-height:1.02}\n.framer-xOudb .framer-founder-section .framer-founder-image-frame {border:1px solid #2b3026;border-radius:2px}\n.framer-xOudb .masshaw-founder-socials {display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;align-items:center}\n.framer-xOudb .masshaw-founder-socials a {display:inline-flex;gap:6px;align-items:center;color:#f5f5f3;text-decoration:none;font:500 14px/1.4 Inter,Arial,sans-serif;border-bottom:1px solid #494e45;padding-bottom:4px;transition:color .2s,border-color .2s}\n.framer-xOudb .masshaw-founder-socials a:hover,.framer-xOudb .masshaw-founder-socials a:focus-visible {color:#a8ea18;border-color:#a8ea18}\n.framer-xOudb .masshaw-founder-socials a:focus-visible {outline:2px solid #a8ea18;outline-offset:5px}\n.framer-xOudb [hidden][data-framer-name=\"Section - Team\"],.framer-xOudb [hidden][data-framer-name=\"Section - Awards\"]{display:none!important}\n.framer-xOudb #professional-journey {scroll-margin-top:115px}\n.framer-xOudb .framer-1xieaoz-container [aria-live=\"polite\"] p {font-size:clamp(13px,1.04vw,16px)!important;line-height:1.55!important;max-width:42ch!important}\n.framer-xOudb .framer-1xieaoz-container [aria-live=\"polite\"] h3 {font-size:clamp(20px,2vw,32px)!important}\n@media (max-width:1199.98px){\n .framer-xOudb .framer-1uw6b7d {min-height:0;padding-top:30px!important;padding-bottom:60px!important;gap:48px}\n .framer-xOudb .framer-1akptoe {padding-bottom:0!important;gap:22px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {height:auto;gap:10px}\n .framer-xOudb .framer-1akptoe .framer-1qdy9y4,.framer-xOudb .framer-1akptoe .framer-1bxceqm {display:none!important}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container > div {height:clamp(100px,13vw,130px)!important}\n .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container > div {height:36px!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {font-size:clamp(29px,4.1vw,46px)!important;--framer-font-size:clamp(29px,4.1vw,46px)!important}\n}\n@media (max-width:809.98px){\n .framer-xOudb .framer-1uw6b7d {padding-top:30px!important;padding-bottom:48px!important;gap:38px}\n .framer-xOudb .framer-1akptoe {gap:10px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr {gap:8px}\n .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container > div {height:94px!important}\n .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container > div {height:24px!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt {padding:5px clamp(5px,1.7vw,12px)!important}\n .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text {font-size:clamp(17px,5.2vw,34px)!important;--framer-font-size:clamp(17px,5.2vw,34px)!important}\n .framer-xOudb .framer-founder-section .framer-founder-grid {grid-template-columns:minmax(0,1fr);gap:34px}\n .framer-xOudb .framer-founder-section .framer-founder-bio {max-width:none}\n}\n@media(prefers-reduced-motion:reduce){\n .framer-xOudb .framer-founder-content,.framer-xOudb .framer-founder-media {animation:none!important}\n .framer-xOudb .masshaw-founder-socials a {transition:none}\n}\n",
         "\n/* About: event expertise only */\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] {height:320vh;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] .framer-23qkd p {--framer-text-color:#a8ea18!important;color:#a8ea18!important;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] [aria-live=\"polite\"] p {text-wrap:pretty!important;}\n.framer-xOudb [data-framer-name=\"Section - Expertise\"] [aria-live=\"polite\"] p+p {opacity:.76!important;}\n@media (max-width:959px){\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] {height:300vh;}\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] .ssr-variant > div {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(130px,1fr) auto auto!important;column-gap:0!important;}\n .framer-xOudb [data-framer-name=\"Section - Expertise\"] .ssr-variant > div > div:first-child {min-height:130px!important;}\n}\n",
         "\n/* About founder: editorial profile. No rules target other sections. */\n.framer-xOudb .masshaw-founder-editorial {box-sizing:border-box;position:relative;width:100%;padding:clamp(72px,8vw,144px) clamp(20px,5vw,88px) clamp(64px,7vw,116px)!important;background:radial-gradient(ellipse at 83% 23%,rgba(119,149,61,.065),transparent 47%),#0b0c0a;border-top:1px solid #30362b;color:#f5f5f3;font-family:\"Inter Display\",\"Inter Display Placeholder\",Inter,Arial,sans-serif;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-shell {box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;max-width:1380px;width:100%;margin:0 auto;gap:clamp(42px,5vw,76px);padding:0!important;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid {display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:\"identity portrait\" \"story portrait\" \"actions portrait\";grid-template-rows:auto auto 1fr;column-gap:clamp(44px,7vw,112px);row-gap:clamp(22px,2.6vw,40px);align-items:start;}\n.framer-xOudb .masshaw-founder-editorial :is(h2,h3,h4,p,figure,ul,li){margin:0;padding:0;box-sizing:border-box;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-identity {grid-area:identity;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow {color:#a8ea18;letter-spacing:.12em;text-transform:uppercase;font-size:12px;line-height:1.4;font-weight:600;display:flex;align-items:center;gap:12px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow:before {content:\"\";width:26px;height:1px;background:#a8ea18;display:block;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-name {color:#f5f5f3;font-size:clamp(48px,6.8vw,112px);line-height:.99;letter-spacing:-.06em;font-weight:600;margin:10px 0 7px;overflow-wrap:normal;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-role {font-size:clamp(17px,1.5vw,22px);font-weight:600;line-height:1.35;color:#f5f5f3;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-company {font-size:clamp(14px,1.1vw,17px);line-height:1.45;color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait {grid-area:portrait;position:relative;align-self:stretch;min-width:0;display:flex;align-items:stretch;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame {position:relative;width:100%;min-height:0;aspect-ratio:4/5;max-height:680px;align-self:center;margin:0;overflow:hidden;background:#111610;border:1px solid #33392d;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame:after {content:\"\";position:absolute;pointer-events:none;inset:0;box-shadow:inset 0 -40px 95px rgba(4,7,3,.33);border-bottom:2px solid #a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-image {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.17) contrast(1.04);transition:filter .55s ease,transform .75s cubic-bezier(.22,1,.36,1);}\n@media(hover:hover) and (pointer:fine){.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait:hover .masshaw-founder-image{filter:saturate(.82) contrast(1.02);transform:scale(1.025);}}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-story {grid-area:story;min-width:0;display:grid;gap:17px;align-content:start;max-width:620px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-lead {font-size:clamp(24px,2.35vw,38px);font-weight:500;letter-spacing:-.035em;line-height:1.16;color:#f5f5f3;text-wrap:balance;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-bio-copy {font-size:clamp(16px,1.35vw,19px);font-weight:400;line-height:1.65;color:#bbc1b6;max-width:61ch;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions {grid-area:actions;display:flex;align-items:flex-start;flex-wrap:wrap;gap:20px 26px;min-width:0;align-self:start;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary {background:#a8ea18;color:#10150a;border:1px solid #a8ea18;display:inline-flex;gap:24px;align-items:center;justify-content:space-between;min-height:48px;padding:12px 19px;text-decoration:none;font-size:15px;line-height:1.3;font-weight:600;transition:background .2s,color .2s;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary:hover {background:transparent;color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-links {display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-top:12px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social {display:inline-flex;gap:7px;align-items:center;font-size:14px;line-height:1.45;font-weight:500;color:#e5e8e1;text-decoration:none;padding-bottom:5px;border-bottom:1px solid #444d3b;transition:color .2s,border-color .2s;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:hover {color:#a8ea18;border-color:#a8ea18;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-link-arrow {font-size:1.1em;line-height:1;}\n.framer-xOudb .masshaw-founder-editorial a:focus-visible {outline:2px solid #d1ff78;outline-offset:5px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones {border-top:1px solid #363d30;padding-top:22px;min-width:0;display:grid;gap:22px;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones-title {font-size:14px;font-weight:500;color:#aeb6a8;line-height:1.35;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {display:grid;grid-template-columns:1fr 1.2fr 1fr;list-style:none;gap:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone {display:grid;align-content:start;gap:9px;min-width:0;padding:2px clamp(18px,3vw,42px) 6px;position:relative;border-left:1px solid #33392d;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:first-child {border-left:0;padding-left:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:last-child {padding-right:0;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-year {color:#a8ea18;font-size:clamp(31px,3.55vw,54px);font-weight:500;line-height:1.05;letter-spacing:-.047em;font-variant-numeric:tabular-nums;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-role {color:#f5f5f3;font-size:clamp(17px,1.55vw,23px);line-height:1.25;font-weight:600;letter-spacing:-.022em;}\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-detail {color:#b6bdaf;font-size:14px;line-height:1.55;max-width:38ch;}\n@media(max-width:899px){.framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid {grid-template-columns:minmax(0,1fr);grid-template-areas:\"identity\" \"portrait\" \"story\" \"actions\";grid-template-rows:auto;row-gap:28px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{max-height:none;max-width:520px;aspect-ratio:4/5;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-name {font-size:clamp(48px,10vw,85px);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {grid-template-columns:repeat(3,minmax(0,1fr));}}\n@media(max-width:599px){.framer-xOudb .masshaw-founder-editorial {padding:54px 20px 58px!important;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list {grid-template-columns:minmax(0,1fr);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone {padding:19px 0;border-left:0;border-top:1px solid #33392d;grid-template-columns:minmax(88px,auto) minmax(0,1fr);column-gap:16px;row-gap:5px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone:first-child {border-top:0;padding-top:0;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-year{grid-row:span 2;font-size:clamp(23px,5.7vw,32px);}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-detail{grid-column:2;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions {flex-direction:column;gap:8px;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{aspect-ratio:4/4.7;}}\n@media(prefers-reduced-motion:reduce){.framer-xOudb .masshaw-founder-editorial * {transition:none!important;}.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait:hover .masshaw-founder-image {transform:none;}}\n",
+        "\n/* About page only — actual event portfolio and credited partnerships. */\n.framer-xOudb .masshaw-event-section {box-sizing:border-box;width:100%;position:relative;min-width:0;background:#0b0c0a;color:#f2f3ef;border-top:1px solid #30362c;padding:clamp(64px,8vw,128px) clamp(20px,5vw,88px);font-family:\"Inter Display\",\"Inter Display Placeholder\",Inter,Arial,sans-serif;}\n.framer-xOudb .masshaw-event-shell {width:100%;max-width:1380px;margin:auto;display:flex;flex-direction:column;gap:clamp(26px,4vw,58px);}\n.framer-xOudb .masshaw-event-section :is(h2,h3,p,figure) {margin:0;padding:0;}\n.framer-xOudb .masshaw-event-header {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:32px;}\n.framer-xOudb .masshaw-event-header h2 {font-size:clamp(38px,5.9vw,90px);line-height:.99;letter-spacing:-.055em;font-weight:600;max-width:12ch;text-wrap:balance;}\n.framer-xOudb .masshaw-event-header>p {font-size:clamp(15px,1.35vw,20px);line-height:1.6;color:#b7bfb2;max-width:46ch;}\n.framer-xOudb .masshaw-event-feature-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px);}\n.framer-xOudb .masshaw-event-feature {min-width:0;display:grid;align-content:start;gap:18px;}\n.framer-xOudb .masshaw-event-art {position:relative;display:block;width:100%;min-width:0;overflow:hidden;background:#131711;border:1px solid #383f32;box-sizing:border-box;transition:border-color .25s ease;text-decoration:none;}\n.framer-xOudb .masshaw-event-art img {display:block;width:100%;height:100%;max-width:100%;object-fit:contain;transition:transform .4s cubic-bezier(.22,1,.36,1);}\n.framer-xOudb .masshaw-event-art:hover {border-color:#a8ea18;}\n.framer-xOudb .masshaw-event-feature .masshaw-event-art {aspect-ratio:1/1;}\n.framer-xOudb .masshaw-event-caption {display:grid;gap:7px;align-content:start;min-width:0;}\n.framer-xOudb .masshaw-event-section .masshaw-event-role {font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.085em;text-transform:uppercase;color:#a8ea18;}\n.framer-xOudb .masshaw-event-section h3 {font-size:clamp(22px,2.65vw,40px);line-height:1.12;font-weight:550;letter-spacing:-.04em;overflow-wrap:anywhere;color:#f2f3ef;}\n.framer-xOudb .masshaw-event-section .masshaw-event-meta {font-size:13px;line-height:1.5;color:#b7bfb2;}\n.framer-xOudb .masshaw-event-section .masshaw-event-desc {font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:#bcc5b6;max-width:57ch;}\n.framer-xOudb .masshaw-event-production {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(24px,3.5vw,42px) 0;border-top:1px solid #35402c;border-bottom:1px solid #35402c;}\n.framer-xOudb .masshaw-event-production-heading {display:grid;gap:10px;}\n.framer-xOudb .masshaw-event-partners {background:#10130e;}\n.framer-xOudb .masshaw-partner-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,4vw,64px);}\n.framer-xOudb .masshaw-partner-item {display:grid;grid-template-columns:minmax(100px, .75fr) minmax(0,1.25fr);gap:clamp(15px,2vw,28px);align-items:center;padding:22px 0;border-top:1px solid #37402e;min-width:0;}\n.framer-xOudb .masshaw-partner-item .masshaw-event-art {aspect-ratio:4/5;}\n.framer-xOudb .masshaw-partner-item h3 {font-size:clamp(19px,1.7vw,27px);letter-spacing:-.025em;}\n.framer-xOudb .masshaw-partner-item .masshaw-event-desc {font-size:14px;line-height:1.5;}\n.framer-xOudb .masshaw-event-credit {color:#d4edab;text-decoration:underline;text-underline-offset:3px;font-size:12px;line-height:1.5;margin-top:4px;width:fit-content;}\n.framer-xOudb .masshaw-event-upcoming {display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(20px,3vw,38px);border:1px solid #4e633b;background:#161c12;}\n.framer-xOudb .masshaw-event-upcoming .masshaw-event-art {aspect-ratio:4/5;max-width:360px;}\n.framer-xOudb .masshaw-event-upcoming-content {display:grid;gap:14px;}\n.framer-xOudb .masshaw-event-cta {display:flex;justify-content:flex-end;}\n.framer-xOudb .masshaw-event-cta a {display:inline-flex;align-items:center;justify-content:space-between;gap:30px;min-height:48px;padding:12px 20px;background:#a8ea18;color:#11160a;border:1px solid #a8ea18;font-size:15px;font-weight:600;text-decoration:none;}\n.framer-xOudb .masshaw-event-cta a:hover {background:transparent;color:#a8ea18;}\n.framer-xOudb .masshaw-event-section a:focus-visible {outline:2px solid #d1ff78;outline-offset:4px;}\n@media(hover:hover) and (pointer:fine){.framer-xOudb .masshaw-event-art:hover img{transform:scale(1.015);}}\n@media(max-width:900px){.framer-xOudb .masshaw-event-header{grid-template-columns:minmax(0,1fr);gap:16px;}.framer-xOudb .masshaw-partner-grid{grid-template-columns:minmax(0,1fr);}.framer-xOudb .masshaw-partner-item{grid-template-columns:minmax(98px,0.48fr) minmax(0,1fr);}.framer-xOudb .masshaw-event-production{grid-template-columns:minmax(0,1fr);gap:14px;}.framer-xOudb .masshaw-event-upcoming{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);}}\n@media(max-width:580px){.framer-xOudb .masshaw-event-section{padding:53px 20px;}.framer-xOudb .masshaw-event-feature-grid{grid-template-columns:minmax(0,1fr);gap:34px;}.framer-xOudb .masshaw-event-upcoming{grid-template-columns:minmax(0,1fr);gap:18px;}.framer-xOudb .masshaw-event-upcoming .masshaw-event-art{max-width:none;}.framer-xOudb .masshaw-partner-item{grid-template-columns:minmax(92px,.62fr) minmax(0,1fr);align-items:start;gap:14px;}.framer-xOudb .masshaw-event-cta a{width:100%;}}\n@media(prefers-reduced-motion:reduce){.framer-xOudb .masshaw-event-art,.framer-xOudb .masshaw-event-art img{transition:none!important;transform:none!important;}}\n/* A documentary founder portrait instead of the stylised poster. */\n.framer-xOudb .masshaw-founder-editorial .masshaw-founder-image {filter:saturate(.32) contrast(1.025);object-position:50% 14%;}\n",
       ]),
       ($ = h(Be, Ve, `framer-xOudb`)),
       ($.displayName = `About`),
