@@ -193,26 +193,6 @@
       "image": "divine-rhythms-shiva.jpg",
       "ratio": "4:3",
       "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva"
-    },
-    {
-      "id": "work-5",
-      "slug": "ondessa",
-      "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
-      "category": "Festivals",
-      "description": "",
-      "image": "holi-bash-2022.jpg",
-      "ratio": "4:3",
-      "alt": "Holi Bash 2022 – The Ultimate Festival of Colours"
-    },
-    {
-      "id": "work-14",
-      "slug": "wonderla-live-event-production",
-      "title": "Wonderla Live Event Production",
-      "category": "Concerts",
-      "description": "",
-      "image": "wonderla-live-event-production.jpg",
-      "ratio": "4:3",
-      "alt": "Wonderla Live Event Production — Concerts"
     }
   ]
 }

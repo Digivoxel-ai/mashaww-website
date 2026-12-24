@@ -170,22 +170,6 @@ export const WORK_PAGE_OVERRIDES = {
     "image": "divine-rhythms-shiva.jpg",
     "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
     "ratio": "4:3"
-  },
-  "ondessa": {
-    "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
-    "category": "Festivals",
-    "description": "",
-    "image": "holi-bash-2022.jpg",
-    "alt": "Holi Bash 2022 – The Ultimate Festival of Colours",
-    "ratio": "4:3"
-  },
-  "wonderla-live-event-production": {
-    "title": "Wonderla Live Event Production",
-    "category": "Concerts",
-    "description": "",
-    "image": "wonderla-live-event-production.jpg",
-    "alt": "Wonderla Live Event Production — Concerts",
-    "ratio": "4:3"
   }
 };
 
@@ -268,16 +252,15 @@ function mapRows(rows, overrides, includeDescription, cache) {
       });
     }
   }
+  let result = mapped;
   if (includeDescription) {
     const order = Object.keys(overrides);
-    mapped.sort((a, b) => {
-      const ia = a && a.kbOrhagx5 ? order.indexOf(a.kbOrhagx5) : -1;
-      const ib = b && b.kbOrhagx5 ? order.indexOf(b.kbOrhagx5) : -1;
-      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-    });
+    result = mapped
+      .filter((r) => r && r.kbOrhagx5 && overrides[r.kbOrhagx5])
+      .sort((a, b) => order.indexOf(a.kbOrhagx5) - order.indexOf(b.kbOrhagx5));
   }
-  cache.set(rows, mapped);
-  return mapped;
+  cache.set(rows, result);
+  return result;
 }
 
 export function applyWorkOverrides(rows) {

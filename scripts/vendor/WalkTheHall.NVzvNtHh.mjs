@@ -2667,16 +2667,6 @@ function ce(e) {
                       border: `1px solid rgba(48, 58, 44, 0.28)`,
                       boxShadow: `inset 0 1px 0 rgba(245, 245, 243, 0.04)`,
                     }),
-                    x(n, {
-                      position: `absolute`,
-                      top: `35%`,
-                      height: `28%`,
-                      width: D(Math.max(2, e.dw * 0.018)),
-                      [t < 0 ? `right` : `left`]: `9%`,
-                      borderRadius: `2px`,
-                      background: `linear-gradient(90deg, color-mix(in srgb, #A8EA18 28%, #20241F), color-mix(in srgb, #F5F5F3 88%, #A8EA18) 48%, color-mix(in srgb, #A8EA18 28%, #20241F))`,
-                      boxShadow: `0 0 10px color-mix(in srgb, #A8EA18 35%, transparent), 0 3px 8px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(245, 245, 243, 0.35)`,
-                    }),
                     n
                   );
                 }),
@@ -3798,7 +3788,7 @@ function ge(e) {
           /*#__PURE__*/ s(`div`, {
             style: S(
               v ? `min(34px, 5%)` : `min(16px, 3%)`,
-              `radial-gradient(7px 7px at 50% 16%, rgba(255,255,255,.95), transparent 70%), radial-gradient(5px 5px at 50% 34%, rgba(255,255,255,.8), transparent 70%), radial-gradient(8px 8px at 50% 52%, rgba(255,255,255,.9), transparent 70%), radial-gradient(5px 5px at 50% 70%, rgba(255,255,255,.75), transparent 70%), radial-gradient(6px 6px at 50% 86%, rgba(255,255,255,.85), transparent 70%), linear-gradient(90deg, transparent, ${p(0.42)}, transparent)`,
+              `linear-gradient(90deg, transparent, ${p(0.42)}, transparent)`,
               { transition: `width 0.6s cubic-bezier(0.22, 1, 0.36, 1)`, animation: C }
             ),
           }),

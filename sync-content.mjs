@@ -280,16 +280,15 @@ function mapRows(rows, overrides, includeDescription, cache) {
       });
     }
   }
+  let result = mapped;
   if (includeDescription) {
     const order = Object.keys(overrides);
-    mapped.sort((a, b) => {
-      const ia = a && a.kbOrhagx5 ? order.indexOf(a.kbOrhagx5) : -1;
-      const ib = b && b.kbOrhagx5 ? order.indexOf(b.kbOrhagx5) : -1;
-      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-    });
+    result = mapped
+      .filter((r) => r && r.kbOrhagx5 && overrides[r.kbOrhagx5])
+      .sort((a, b) => order.indexOf(a.kbOrhagx5) - order.indexOf(b.kbOrhagx5));
   }
-  cache.set(rows, mapped);
-  return mapped;
+  cache.set(rows, result);
+  return result;
 }
 
 export function applyWorkOverrides(rows) {
