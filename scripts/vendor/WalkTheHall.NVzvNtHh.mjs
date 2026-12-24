@@ -588,7 +588,7 @@ function M(e) {
               ((r = et(`work`)),
                 (r.innerHTML = `<i style="position:absolute;left:-35%;top:-75%;width:170%;height:200%;pointer-events:none;background:radial-gradient(ellipse 42% 50% at 50% 34%,rgba(252,252,252,.11),rgba(252,252,252,.04) 55%,rgba(252,252,252,0) 80%)"></i><div style="position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:${O}px;background:linear-gradient(180deg,#262626,#161616 45%,#0e0e0e);box-shadow:0 22px 34px -14px rgba(0,0,0,.9),0 6px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(252,252,252,.1),inset 0 -1px 0 rgba(0,0,0,.6)"><img alt="" draggable="false" style="display:block;width:100%;height:100%;object-fit:cover"><b style="${te};background:${A};opacity:.26"></b><s style="${te};box-shadow:inset 0 5px 7px -3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.5)"></s></div>`));
               let t = _(e, h[N[n]]);
-              (nt(r, t.sw, t.sh), (r.style.willChange = `transform, opacity`));
+              (nt(r, t.sw, t.sh), (r.style.willChange = `transform, opacity`), (r.style.backfaceVisibility = `hidden`));
               let i = r.querySelector(`img`);
               ((i.src = y(c[N[n]], 900)), B(i));
             }
@@ -1349,6 +1349,8 @@ function M(e) {
       width: `100%`,
       height: `100%`,
       overflow: `hidden`,
+      contain: `layout style`,
+      isolation: `isolate`,
       background: A,
       touchAction: `pan-y`,
       userSelect: `none`,
@@ -1358,7 +1360,7 @@ function M(e) {
     children: [
       /*#__PURE__*/ s(`div`, {
         ref: pe,
-        style: { position: `absolute`, inset: 0, transformOrigin: `50% 50%` },
+        style: { position: `absolute`, inset: 0, transformOrigin: `50% 50%`, background: A, backfaceVisibility: `hidden`, WebkitBackfaceVisibility: `hidden` },
         children: /*#__PURE__*/ s(`div`, {
           ref: me,
           style: {
@@ -1368,6 +1370,7 @@ function M(e) {
             width: 0,
             height: 0,
             transformStyle: `preserve-3d`,
+            willChange: `transform`,
           },
         }),
       }),
@@ -2164,6 +2167,7 @@ function ce(e) {
                     transformOrigin: `0 0`,
                     transform: `translate3d(${D(-i / 2)}, ${D(-a)}, ${D(k.D)}) scale(${r})`,
                     transformStyle: `preserve-3d`,
+                    backfaceVisibility: `hidden`,
                     pointerEvents: `none`,
                   })
                 : null),
@@ -2304,6 +2308,7 @@ function ce(e) {
                   boxShadow: N ? `none` : `0 26px 60px rgba(0,0,0,.7)`,
                   opacity: `0.16`,
                   willChange: `transform, opacity`,
+                  backfaceVisibility: `hidden`,
                   cursor: `pointer`,
                   overflow: `hidden`,
                   pointerEvents: `auto`,
@@ -2452,7 +2457,6 @@ function ce(e) {
                   maskImage: `linear-gradient(#000, transparent)`,
                   WebkitMaskImage: `linear-gradient(#000, transparent)`,
                   opacity: `0`,
-                  willChange: `transform, opacity`,
                   pointerEvents: `none`,
                 });
                 let a = document.createElement(`img`);
@@ -2465,8 +2469,7 @@ function ce(e) {
                     height: `100%`,
                     objectFit: `cover`,
                     transform: `scaleY(-1)`,
-                    filter: `blur(3px)`,
-                    opacity: `0.22`,
+                    opacity: `0.18`,
                   }),
                   ve.appendChild(a));
               }

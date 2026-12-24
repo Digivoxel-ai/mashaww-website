@@ -1,0 +1,206 @@
+{
+  "cards": [
+    {
+      "id": "card-1",
+      "slug": "velmora",
+      "title": "The Grand Stage",
+      "category": "Outdoor Event Production, Stage Setup",
+      "image": "the-grand-stage.jpg",
+      "alt": "The Grand Stage — Outdoor Event Production, Stage Setup"
+    },
+    {
+      "id": "card-2",
+      "slug": "noctelle",
+      "title": "The Unstoppable Tour",
+      "category": "Live Concert, Artist Performance",
+      "image": "unstoppable-tour.jpg",
+      "alt": "The Unstoppable Tour — Live Concert, Artist Performance"
+    },
+    {
+      "id": "card-3",
+      "slug": "halvane",
+      "title": "Midnight Frequency",
+      "category": "New Year Bash, DJ Entertainment",
+      "image": "midnight-frequency.jpg",
+      "alt": "Midnight Frequency — New Year Bash, DJ Entertainment"
+    },
+    {
+      "id": "card-4",
+      "slug": "corvelle",
+      "title": "The Beauty Spotlight",
+      "category": "Fashion, Pageantry",
+      "image": "the-beauty-spotlight.jpg",
+      "alt": "The Beauty Spotlight — Fashion, Pageantry"
+    },
+    {
+      "id": "card-5",
+      "slug": "ondessa",
+      "title": "Maestro by the Coast",
+      "category": "Live Music, Concert Experience",
+      "image": "maestro-by-the-coast.jpg",
+      "alt": "Maestro by the Coast — Live Music, Concert Experience"
+    },
+    {
+      "id": "card-6",
+      "slug": "lumarie",
+      "title": "Maha Navratri Utsav",
+      "category": "Cultural Celebration, Garba Festival",
+      "image": "maha-navratri-utsav.jpg",
+      "alt": "Maha Navratri Utsav — Cultural Celebration, Garba Festival"
+    },
+    {
+      "id": "card-6-hall",
+      "slug": "miravel",
+      "title": "Maha Navratri Utsav",
+      "category": "Cultural Celebration, Garba Festival",
+      "image": "maha-navratri-utsav.jpg",
+      "alt": "Maha Navratri Utsav — Cultural Celebration, Garba Festival"
+    },
+    {
+      "id": "card-7",
+      "slug": "ventara",
+      "title": "The Masshaw Identity",
+      "category": "Brand Identity, Events & Experiences",
+      "image": "masshaw-identity-card.jpg",
+      "alt": "The Masshaw Identity — Brand Identity, Events & Experiences"
+    },
+    {
+      "id": "card-8",
+      "slug": "ombrine",
+      "title": "Rhythms of Navratri",
+      "category": "Cultural Celebration, Garba",
+      "image": "rhythms-of-navratri.jpg",
+      "alt": "Rhythms of Navratri — Cultural Celebration, Garba"
+    }
+  ],
+  "workCards": [
+    {
+      "id": "work-1",
+      "slug": "velmora",
+      "title": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag",
+      "category": "Live Concert | 23 January 2027",
+      "description": "",
+      "image": "shreya-ghoshal-vizag-jan-2027.jpg",
+      "ratio": "4:5",
+      "alt": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag — Live Concert | 23 January 2027"
+    },
+    {
+      "id": "work-2",
+      "slug": "noctelle",
+      "title": "A. R. Rahman – Live in Hyderabad",
+      "category": "Live Concert, Music & Entertainment Experience",
+      "description": "",
+      "image": "ar-rahman-live-in-hyderabad.jpg",
+      "alt": "A. R. Rahman – Live in Hyderabad — Live Concert, Music & Entertainment Experience"
+    },
+    {
+      "id": "work-3",
+      "slug": "halvane",
+      "title": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
+      "category": "Live Concert, Artist Performance",
+      "description": "",
+      "image": "ilaiyaraaja-live-in-goa-square.jpg",
+      "alt": "Ilaiyaraaja – Live in Goa | A Musical Celebration"
+    },
+    {
+      "id": "work-4",
+      "slug": "corvelle",
+      "title": "The Beauty Spotlight",
+      "category": "Fashion, Pageantry",
+      "description": "",
+      "image": "the-beauty-spotlight.jpg",
+      "alt": "The Beauty Spotlight — Fashion, Pageantry"
+    },
+    {
+      "id": "work-5",
+      "slug": "ondessa",
+      "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
+      "category": "Cultural Celebration, Rain Dance & Live Music",
+      "description": "",
+      "image": "holi-bash-2022.jpg",
+      "alt": "Holi Bash 2022 – The Ultimate Festival of Colours"
+    },
+    {
+      "id": "work-6",
+      "slug": "miravel",
+      "title": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
+      "category": "Live Concert, Music & Entertainment Experience",
+      "description": "",
+      "image": "ar-rahman-grand-concert-night.jpg",
+      "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night"
+    },
+    {
+      "id": "work-7",
+      "slug": "ventara",
+      "title": "Maha Navratri Utsav 2022",
+      "category": "Cultural Celebration, Garba & Dandiya Night",
+      "description": "",
+      "image": "maha-navratri-utsav-2022.jpg",
+      "alt": "Maha Navratri Utsav 2022 — Cultural Celebration, Garba & Dandiya Night"
+    },
+    {
+      "id": "work-8",
+      "slug": "ombrine",
+      "title": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
+      "category": "Cultural Performance, Classical Dance & Live Entertainment",
+      "description": "",
+      "image": "divine-rhythms-shiva.jpg",
+      "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva"
+    },
+    {
+      "id": "work-9",
+      "slug": "lumarie",
+      "title": "Badminton Championship 2024 – Season 2",
+      "category": "Team Masshaw Strikers | TCEI Initiative",
+      "description": "",
+      "image": "badminton-championship-2024-season-2.jpg",
+      "alt": "Badminton Championship 2024 – Season 2 — Team Masshaw Strikers | TCEI Initiative"
+    },
+    {
+      "id": "work-10",
+      "slug": "folienne",
+      "title": "The Grand Stage",
+      "category": "New Year Bash, Live Event Production & Stage Design",
+      "description": "",
+      "image": "wonderla-new-year-bash-stage.jpg",
+      "alt": "The Grand Stage — New Year Bash, Live Event Production & Stage Design"
+    },
+    {
+      "id": "work-11",
+      "slug": "solenne",
+      "title": "The Grand Finale",
+      "category": "Event Celebration, Thank You & Live Entertainment",
+      "description": "",
+      "image": "the-grand-finale.jpg",
+      "alt": "The Grand Finale — Event Celebration, Thank You & Live Entertainment"
+    },
+    {
+      "id": "work-12",
+      "slug": "blanchelle",
+      "title": "Asia’s Biggest New Year Bash 2023",
+      "category": "New Year Bash, Live Performances & DJ Entertainment",
+      "description": "",
+      "image": "new-year-bash-2023.jpg",
+      "alt": "Asia’s Biggest New Year Bash 2023 — New Year Bash, Live Performances & DJ Entertainment"
+    },
+    {
+      "id": "work-13",
+      "slug": "olivane",
+      "title": "The Beauty Spotlight",
+      "category": "Femina Miss India Telangana 2027, Gifting Partner",
+      "description": "",
+      "image": "femina-miss-india-telangana-2027.jpg",
+      "alt": "The Beauty Spotlight — Femina Miss India Telangana 2027, Gifting Partner"
+    },
+    {
+      "id": "work-14",
+      "slug": "wonderla-live-event-production",
+      "title": "Wonderla Live Event Production",
+      "category": "Stage Setup, LED Displays & Technical Event Management",
+      "description": "",
+      "image": "wonderla-live-event-production.jpg",
+      "ratio": "4:3",
+      "alt": "Wonderla Live Event Production — Stage Setup, LED Displays & Technical Event Management"
+    }
+  ]
+}

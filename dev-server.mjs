@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -46,10 +47,22 @@ function broadcastReload() {
   }, 120);
 }
 
+let syncTimer = null;
 for (const target of [__dirname, path.join(__dirname, "scripts"), path.join(__dirname, "styles")]) {
   if (fs.existsSync(target)) {
     fs.watch(target, { recursive: true }, (_, filename) => {
       if (!filename || filename.endsWith("dev-server.mjs")) return;
+      if (filename === "content-manifest.json") {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => {
+          execFile("node", [path.join(__dirname, "sync-content.mjs")], { cwd: __dirname }, (err, stdout, stderr) => {
+            if (err) console.error("[sync-content error]", stderr || err.message);
+            else if (stdout) console.log(stdout.trim());
+            broadcastReload();
+          });
+        }, 150);
+        return;
+      }
       broadcastReload();
     });
   }

@@ -1,4 +1,5 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
+import { applyWorkPageOverrides as __applyWorkPageOverrides } from "./cms-overrides.mjs";
 import {
   F as t,
   L as n,
@@ -1363,7 +1364,7 @@ function $() {
           },
         ],
       })),
-      (kn = ({ query: e, pageSize: t, children: n }) => n(Ce(e))),
+      (kn = ({ query: e, pageSize: t, children: n }) => n(__applyWorkPageOverrides(Ce(e)))),
       (Z = { Desktop: `SEggjHj3y`, Phone: `xFPshVs8c`, Tablet: `Hlmm8E0XZ` }),
       (An = ({ value: e }) =>
         ue()

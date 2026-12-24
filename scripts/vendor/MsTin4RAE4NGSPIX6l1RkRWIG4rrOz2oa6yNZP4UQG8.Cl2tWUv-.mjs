@@ -2166,10 +2166,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1248,
                                                     pixelWidth: 1664,
-                                                    src: `../../assets/images/IMGb75wCKA6s2FPIQDwnOYJAXs.png?width=1664&height=1248`,
-                                                    srcSet: `../../assets/images/IMGb75wCKA6s2FPIQDwnOYJAXs.png 512w,../../assets/images/IMGb75wCKA6s2FPIQDwnOYJAXs.png?scale-down-to=1024&width=1664&height=1248 1024w,../../assets/images/IMGb75wCKA6s2FPIQDwnOYJAXs.png?width=1664&height=1248 1664w`,
+                                                    src: `../../assets/images/the-grand-stage.jpg?width=1664&height=1248`,
+                                                    srcSet: `../../assets/images/the-grand-stage.jpg 512w,../../assets/images/the-grand-stage.jpg?scale-down-to=1024&width=1664&height=1248 1024w,../../assets/images/the-grand-stage.jpg?width=1664&height=1248 1664w`,
                                                   },
-                                                  `Velmora`
+                                                  `The Grand Stage`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),
@@ -2266,10 +2266,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1664,
                                                     pixelWidth: 1248,
-                                                    src: `../../assets/images/43rD0J3nPCKOKXXTFqUsNzyYXc.png?width=1248&height=1664`,
-                                                    srcSet: `../../assets/images/43rD0J3nPCKOKXXTFqUsNzyYXc.png 768w,../../assets/images/43rD0J3nPCKOKXXTFqUsNzyYXc.png?width=1248&height=1664 1248w`,
+                                                    src: `../../assets/images/unstoppable-tour.jpg?width=1248&height=1664`,
+                                                    srcSet: `../../assets/images/unstoppable-tour.jpg 768w,../../assets/images/unstoppable-tour.jpg?width=1248&height=1664 1248w`,
                                                   },
-                                                  `Noctelle`
+                                                  `The Unstoppable Tour`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),
@@ -2366,10 +2366,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1440,
                                                     pixelWidth: 1440,
-                                                    src: `../../assets/images/BRgwo5EL6UsLRir7NOzKTNmDYEk.png?width=1440&height=1440`,
-                                                    srcSet: `../../assets/images/BRgwo5EL6UsLRir7NOzKTNmDYEk.png 512w,../../assets/images/BRgwo5EL6UsLRir7NOzKTNmDYEk.png?scale-down-to=1024&width=1440&height=1440 1024w,../../assets/images/BRgwo5EL6UsLRir7NOzKTNmDYEk.png?width=1440&height=1440 1440w`,
+                                                    src: `../../assets/images/midnight-frequency.jpg?width=1440&height=1440`,
+                                                    srcSet: `../../assets/images/midnight-frequency.jpg 512w,../../assets/images/midnight-frequency.jpg?scale-down-to=1024&width=1440&height=1440 1024w,../../assets/images/midnight-frequency.jpg?width=1440&height=1440 1440w`,
                                                   },
-                                                  `Halvane`
+                                                  `Midnight Frequency`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),
@@ -2466,10 +2466,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1080,
                                                     pixelWidth: 1920,
-                                                    src: `../../assets/images/muXSyHMzzSAConBri0jqS6cqBMU.png?width=1920&height=1080`,
-                                                    srcSet: `../../assets/images/muXSyHMzzSAConBri0jqS6cqBMU.png 512w,../../assets/images/muXSyHMzzSAConBri0jqS6cqBMU.png?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/muXSyHMzzSAConBri0jqS6cqBMU.png?width=1920&height=1080 1920w`,
+                                                    src: `../../assets/images/the-beauty-spotlight.jpg?width=1920&height=1080`,
+                                                    srcSet: `../../assets/images/the-beauty-spotlight.jpg 512w,../../assets/images/the-beauty-spotlight.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/the-beauty-spotlight.jpg?width=1920&height=1080 1920w`,
                                                   },
-                                                  `Corvelle`
+                                                  `The Beauty Spotlight`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),
@@ -2566,10 +2566,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1080,
                                                     pixelWidth: 1920,
-                                                    src: `../../assets/images/ihmm5mXdtUqHn1rv2o48diwm0.png?width=1920&height=1080`,
-                                                    srcSet: `../../assets/images/ihmm5mXdtUqHn1rv2o48diwm0.png 512w,../../assets/images/ihmm5mXdtUqHn1rv2o48diwm0.png?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/ihmm5mXdtUqHn1rv2o48diwm0.png?width=1920&height=1080 1920w`,
+                                                    src: `../../assets/images/maestro-by-the-coast.jpg?width=1920&height=1080`,
+                                                    srcSet: `../../assets/images/maestro-by-the-coast.jpg 512w,../../assets/images/maestro-by-the-coast.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/maestro-by-the-coast.jpg?width=1920&height=1080 1920w`,
                                                   },
-                                                  `Ondessa`
+                                                  `Maestro by the Coast`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),
@@ -2666,10 +2666,10 @@ function Ue() {
                                                   {
                                                     pixelHeight: 1080,
                                                     pixelWidth: 1920,
-                                                    src: `../../assets/images/gN8Ofp5um7KU4xwIX7ISFcyQo2c.png?width=1920&height=1080`,
-                                                    srcSet: `../../assets/images/gN8Ofp5um7KU4xwIX7ISFcyQo2c.png 512w,../../assets/images/gN8Ofp5um7KU4xwIX7ISFcyQo2c.png?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/gN8Ofp5um7KU4xwIX7ISFcyQo2c.png?width=1920&height=1080 1920w`,
+                                                    src: `../../assets/images/maha-navratri-utsav.jpg?width=1920&height=1080`,
+                                                    srcSet: `../../assets/images/maha-navratri-utsav.jpg 512w,../../assets/images/maha-navratri-utsav.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/maha-navratri-utsav.jpg?width=1920&height=1080 1920w`,
                                                   },
-                                                  `Lumarie`
+                                                  `Maha Navratri Utsav`
                                                 ),
                                                 style: { width: `100%` },
                                                 variant: Y(`sJNNAuwPn`),

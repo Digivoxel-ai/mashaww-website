@@ -1,4 +1,5 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
+import { applyWorkOverrides as __applyWorkOverrides } from "./cms-overrides.mjs";
 import {
   A as t,
   C as n,
@@ -1559,7 +1560,7 @@ function Gn() {
           type: `BinaryOperation`,
         },
       })),
-      (Rn = ({ query: e, pageSize: t, children: n }) => n(se(e))),
+      (Rn = ({ query: e, pageSize: t, children: n }) => n(__applyWorkOverrides(se(e)))),
       (zn = { Desktop: `iFdTGbCUw`, Phone: `Q4QhPLCnN`, Tablet: `KSuiYtjgG` }),
       (Bn = ({ value: e }) =>
         re()
