@@ -653,6 +653,8 @@ function Je() {
                 ...y,
                 ...w,
                 className: x(V, `framer-lhwdez`, l, S),
+                role: `button`,
+                "aria-expanded": b === `CM9ShXlkW` || b === `oiOBffXe_`,
                 "data-border": !0,
                 "data-framer-name": `Open`,
                 "data-highlight": !0,
@@ -4609,6 +4611,11 @@ function Vn(e) {
     [W, G] = f(!1),
     [K, q] = f(1),
     [J, te] = f(0),
+    [rm, setRm] = f(() =>
+      typeof h < `u` && typeof h.matchMedia == `function`
+        ? h.matchMedia(`(prefers-reduced-motion: reduce)`).matches
+        : !1
+    ),
     Y = t.length,
     X = parseFloat(String(n?.fontSize ?? 96)) || 96,
     Z = X * K,
@@ -4618,10 +4625,21 @@ function Vn(e) {
   J > 0 && re(ie) > J * 0.55 && (ie = Math.max(Z, (J * 0.275 - Z * 0.7) / ne));
   let ae = re(ie);
   (o(() => {
+    if (typeof h > `u` || typeof h.matchMedia != `function`) return;
+    let mq = h.matchMedia(`(prefers-reduced-motion: reduce)`),
+      onChange = () => setRm(mq.matches);
+    return (
+      onChange(),
+      mq.addEventListener
+        ? (mq.addEventListener(`change`, onChange), () => mq.removeEventListener(`change`, onChange))
+        : (mq.addListener?.(onChange), () => mq.removeListener?.(onChange))
+    );
+  }, []),
+  o(() => {
     let e = N.current,
       t = P.current,
       n = F.current;
-    if (!e || !t || !n) return;
+    if (!e || !t || !n || rm) return;
     let r = 1,
       i = () => {
         (G(e.clientWidth < y), te((t) => (Math.abs(t - e.clientHeight) > 1 ? e.clientHeight : t)));
@@ -4644,13 +4662,13 @@ function Vn(e) {
     return () => {
       (a.disconnect(), h.clearTimeout(o));
     };
-  }, [Y, X, y, l, t.map((e) => e.name).join(`|`)]),
+  }, [Y, X, y, l, rm, t.map((e) => e.name).join(`|`)]),
     o(() => {
       let e = N.current,
         t = P.current,
         n = F.current,
         r = L.current;
-      if (!e || !t || !n || !r || !Y) return;
+      if (!e || !t || !n || !r || !Y || rm) return;
       let i = Array.from(n.children),
         a = R.current ? Array.from(R.current.querySelectorAll(`[data-fill]`)) : [],
         o = I.current,
@@ -4660,7 +4678,7 @@ function Vn(e) {
         u = () => {
           let t = e.parentElement;
           for (; t && t !== document.body; ) {
-            if (t.offsetHeight > h.innerHeight * 1.5) return t;
+            if (t.offsetHeight > h.innerHeight * 1.35) return t;
             t = t.parentElement;
           }
           return e.closest(`[data-framer-name^="Section"]`);
@@ -4675,22 +4693,23 @@ function Vn(e) {
           (i.forEach((t, n) => {
             let r = Math.abs(n - d),
               i = (n - d) * x,
-              a = `perspective(${Hn}px) translateZ(${(-e).toFixed(1)}px) rotateX(${(-i).toFixed(2)}deg) translateZ(${e.toFixed(1)}px)`;
+              sc = Math.max(0.84, 1 - r * 0.065),
+              a = `perspective(${Hn}px) translateZ(${(-e).toFixed(1)}px) rotateX(${(-i).toFixed(2)}deg) translateZ(${e.toFixed(1)}px) scale(${sc.toFixed(3)})`;
             t.style.transform !== a && (t.style.transform = a);
-            let o = Math.abs(i) >= 90 ? 0 : c ** +r;
-            n === V.current && r > 0.5 && (o = Math.min(1, o + 0.3));
+            let o = Math.abs(i) >= 88 ? 0 : c ** +r;
+            n === V.current && r > 0.4 && (o = Math.min(1, o + 0.34));
             let s = o < 0.004 ? `0` : o.toFixed(3);
             t.style.opacity !== s && (t.style.opacity = s);
             let l = o > 0.03 ? `auto` : `none`;
             t.style.pointerEvents !== l && (t.style.pointerEvents = l);
-            let u = r > 0.5 ? `pointer` : `default`;
+            let u = r > 0.4 ? `pointer` : `default`;
             t.style.cursor !== u && (t.style.cursor = u);
           }),
             o && (o.style.transform = `translateY(${(-d).toFixed(4)}em)`));
           let n = Math.max(0, Math.min(Y - 1, Math.round(d))),
             s = d - n;
           ((r.style.opacity = (1 - Wn(0.04, 0.38, Math.abs(s))).toFixed(3)),
-            (r.style.transform = `translateY(${(-s * 28).toFixed(2)}px)`),
+            (r.style.transform = `translateY(${(-s * 24).toFixed(2)}px)`),
             a.forEach((e, t) => {
               e.style.transform = `scaleX(${Un(d - t + 1).toFixed(4)})`;
             }),
@@ -4733,13 +4752,13 @@ function Vn(e) {
         if (t <= 0) return;
         let n = l.getBoundingClientRect().top + h.scrollY + t * (e / (Y - 1)),
           r = h.scrollY;
-        if ((O(), v)) return h.scrollTo(0, n);
+        if ((O(), v)) return h.scrollTo({ top: n, behavior: `instant` });
         let i = Math.min(1200, 500 + 180 * Math.abs(e - d)),
           a = performance.now(),
           o = (e) => {
             let t = Un((e - a) / i),
               s = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-            (h.scrollTo(0, r + (n - r) * s), (D = t < 1 ? requestAnimationFrame(o) : 0));
+            (h.scrollTo({ top: r + (n - r) * s, behavior: `instant` }), (D = t < 1 ? requestAnimationFrame(o) : 0));
           };
         D = requestAnimationFrame(o);
       }),
@@ -4759,17 +4778,76 @@ function Vn(e) {
           O(),
           m && cancelAnimationFrame(m));
       };
-    }, [Y, M, W, K, X, b, x, S, C, w, T, c, ie]));
+    }, [Y, M, W, K, X, b, x, S, C, w, T, c, ie, rm]));
   let Q = (e) => String(e + 1).padStart(2, `0`);
+  if (rm)
+    return /*#__PURE__*/ u(`div`, {
+      ref: N,
+      className: `masshaw-drum-reduced`,
+      "data-active-index": H,
+      style: { ...j, width: `100%`, display: `grid`, gap: 0 },
+      children: t.map((item, idx) =>
+        /*#__PURE__*/ d(
+          `article`,
+          {
+            style: {
+              display: `grid`,
+              gridTemplateColumns: `minmax(0, 1.05fr) minmax(0, 0.95fr)`,
+              gap: `16px clamp(24px, 4vw, 64px)`,
+              padding: `28px 0`,
+              borderTop: `1px solid ${D}`,
+              alignItems: `start`,
+            },
+            children: [
+              /*#__PURE__*/ u(`h3`, {
+                style: { margin: 0, ...n, fontSize: `clamp(26px, 2.8vw, 40px)`, letterSpacing: `-0.02em`, color: s },
+                children: item.name,
+              }),
+              /*#__PURE__*/ d(`div`, {
+                style: { display: `grid`, gap: 10 },
+                children: [
+                  /*#__PURE__*/ u(`p`, {
+                    style: { margin: 0, ...i, color: s, opacity: 0.9, maxWidth: v },
+                    children: item.note,
+                  }),
+                  item.includes
+                    ? /*#__PURE__*/ u(`p`, {
+                        style: { margin: 0, ...a, color: `#999995`, maxWidth: v },
+                        children: item.includes,
+                      })
+                    : null,
+                ],
+              }),
+            ],
+          },
+          idx
+        )
+      ),
+    });
+  let onWordKeyDown = (ev, idx) => {
+    let nextIdx = null;
+    if (ev.key === `ArrowDown` || ev.key === `ArrowRight`) nextIdx = Math.min(Y - 1, idx + 1);
+    else if (ev.key === `ArrowUp` || ev.key === `ArrowLeft`) nextIdx = Math.max(0, idx - 1);
+    else if (ev.key === `Home`) nextIdx = 0;
+    else if (ev.key === `End`) nextIdx = Y - 1;
+    if (nextIdx !== null && nextIdx !== idx) {
+      ev.preventDefault();
+      z.current(nextIdx);
+      let btn = F.current?.children?.[nextIdx];
+      btn?.focus?.({ preventScroll: !0 });
+    }
+  };
   return /*#__PURE__*/ d(`div`, {
     ref: N,
+    className: `masshaw-drum-root`,
+    "data-active-index": H,
     style: {
       ...j,
       position: `relative`,
       width: `100%`,
       height: `100%`,
       display: `grid`,
-      gridTemplateColumns: W ? `1fr` : `minmax(0, 1.4fr) minmax(0, 1fr)`,
+      gridTemplateColumns: W ? `1fr` : `minmax(0, 1.32fr) minmax(0, 1fr)`,
       gridTemplateRows: W ? `${ae}px auto${T ? ` auto` : ``}` : `minmax(0, 1fr)${T ? ` auto` : ``}`,
       alignContent: W ? `safe center` : void 0,
       columnGap: p,
@@ -4782,13 +4860,20 @@ function Vn(e) {
         style: { position: `relative`, height: W ? ae : `100%`, minHeight: W ? 0 : 160 },
         children: /*#__PURE__*/ u(`div`, {
           ref: F,
+          role: `group`,
+          "aria-label": `Event expertise services`,
           style: { position: `absolute`, inset: 0 },
           children: t.map((e, t) =>
             /*#__PURE__*/ u(
-              `div`,
+              `button`,
               {
-                "aria-hidden": t !== H,
+                type: `button`,
+                className: `masshaw-drum-item`,
+                "aria-pressed": t === H,
+                "aria-current": t === H ? `true` : void 0,
+                tabIndex: 0,
                 onClick: () => z.current(t),
+                onKeyDown: (ev) => onWordKeyDown(ev, t),
                 onPointerEnter: () => {
                   ((V.current = t), B.current());
                 },
@@ -4800,7 +4885,12 @@ function Vn(e) {
                   left: 0,
                   width: `max-content`,
                   top: `50%`,
-                  transformOrigin: `50% 50%`,
+                  padding: 0,
+                  margin: 0,
+                  border: 0,
+                  background: `transparent`,
+                  textAlign: `left`,
+                  transformOrigin: `0% 50%`,
                   translate: `0 -50%`,
                   backfaceVisibility: `hidden`,
                   WebkitBackfaceVisibility: `hidden`,
@@ -4814,22 +4904,7 @@ function Vn(e) {
                 children: /*#__PURE__*/ d(`span`, {
                   "data-word": ``,
                   style: { display: `inline-block` },
-                  children: [
-                    l
-                      ? /*#__PURE__*/ u(`span`, {
-                          style: {
-                            ...a,
-                            color: s,
-                            opacity: 0.5,
-                            verticalAlign: `top`,
-                            marginRight: `0.6em`,
-                            textTransform: `none`,
-                          },
-                          children: Q(t),
-                        })
-                      : null,
-                    /*#__PURE__*/ u(`span`, { "data-name": ``, children: e.name }),
-                  ],
+                  children: [/*#__PURE__*/ u(`span`, { "data-name": ``, children: e.name })],
                 }),
               },
               t
@@ -4851,8 +4926,8 @@ function Vn(e) {
                 "aria-hidden": !0,
                 style: {
                   ...r,
-                  color: s,
-                  opacity: 0.3,
+                  color: `#B2D96B`,
+                  opacity: 0.9,
                   lineHeight: `1em`,
                   height: `1em`,
                   overflow: `hidden`,
@@ -4910,8 +4985,9 @@ function Vn(e) {
         ],
       }),
       T
-        ? /*#__PURE__*/ u(`div`, {
+        ? /*#__PURE__*/ u(`nav`, {
             ref: R,
+            "aria-label": `Expertise progress`,
             style: {
               gridColumn: `1 / -1`,
               display: `flex`,
@@ -4921,24 +4997,43 @@ function Vn(e) {
             },
             children: t.map((e, t) =>
               /*#__PURE__*/ u(
-                `i`,
+                `button`,
                 {
+                  type: `button`,
+                  className: `masshaw-drum-seg`,
+                  "aria-label": `View ${Q(t)} ${e.name}`,
+                  "aria-current": t === H ? `step` : void 0,
+                  onClick: () => z.current(t),
                   style: {
                     position: `relative`,
                     flex: 1,
-                    height: O,
-                    background: D,
-                    overflow: `hidden`,
+                    height: Math.max(20, O + 18),
+                    padding: 0,
+                    border: 0,
+                    background: `transparent`,
+                    cursor: `pointer`,
+                    display: `flex`,
+                    alignItems: `center`,
                   },
                   children: /*#__PURE__*/ u(`i`, {
-                    "data-fill": ``,
                     style: {
-                      position: `absolute`,
-                      inset: 0,
-                      background: E,
-                      transformOrigin: `0% 50%`,
-                      transform: t === 0 ? `scaleX(1)` : `scaleX(0)`,
+                      position: `relative`,
+                      display: `block`,
+                      width: `100%`,
+                      height: O,
+                      background: D,
+                      overflow: `hidden`,
                     },
+                    children: /*#__PURE__*/ u(`i`, {
+                      "data-fill": ``,
+                      style: {
+                        position: `absolute`,
+                        inset: 0,
+                        background: E,
+                        transformOrigin: `0% 50%`,
+                        transform: t === 0 ? `scaleX(1)` : `scaleX(0)`,
+                      },
+                    }),
                   }),
                 },
                 t
@@ -5254,6 +5349,7 @@ function Kn(e) {
       target: U[P] ?? N,
       raf: 0,
       active: P,
+      targetIndex: P,
       moved: !1,
       drag: null,
       PY: H,
@@ -5305,7 +5401,8 @@ function Kn(e) {
       let t = q.current;
       if (!t.years.length) return;
       let n = Math.max(0, Math.min(t.years.length - 1, e));
-      ((t.target = t.years[n]),
+      ((t.targetIndex = n),
+        (t.target = t.years[n]),
         h.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches
           ? ((t.pos = t.target), (t.vel = 0), Y())
           : X());
@@ -5319,6 +5416,7 @@ function Kn(e) {
       ((e.pos = e.target = U[P] ?? N),
         (e.vel = 0),
         (e.active = P),
+        (e.targetIndex = P),
         I(P),
         V.current && (V.current.style.transform = te(e.pos)));
     }, [re]),
@@ -5356,10 +5454,12 @@ function Kn(e) {
         i = () => {
           let n = t.drag;
           if (!n) return;
-          let r = performance.now() - n.t < 90 ? t.pos + n.v * 0.25 : t.pos;
+          let r = performance.now() - n.t < 90 ? t.pos + n.v * 0.25 : t.pos,
+            ni = ne.current.nearest(r);
           ((t.drag = null),
             (e.style.cursor = `grab`),
-            (t.target = t.years[ne.current.nearest(r)] ?? t.pos),
+            (t.targetIndex = ni),
+            (t.target = t.years[ni] ?? t.pos),
             (t.vel = 0),
             ne.current.run(),
             h.setTimeout(() => (t.moved = !1), 0));
@@ -5371,7 +5471,7 @@ function Kn(e) {
             (e.preventDefault(),
             (a += e.deltaX),
             h.clearTimeout(o),
-            Math.abs(a) > 40 && (ne.current.go(t.active + Math.sign(a)), (a = -Math.sign(a) * 400)),
+            Math.abs(a) > 40 && (ne.current.go(t.targetIndex + Math.sign(a)), (a = -Math.sign(a) * 400)),
             (o = h.setTimeout(() => (a = 0), 180)));
         };
       return (
@@ -5415,9 +5515,11 @@ function Kn(e) {
           : `${e.year}`,
     Q = String(ie?.year ?? ``),
     oe = { fontSize: 12, lineHeight: `1.25em`, ...T, color: E },
-    se = [];
+    se = [],
+    activeYear = Number(ie?.year ?? NaN);
   for (let e = G; e <= K; e++) {
-    let t = (e - G) * H;
+    let t = (e - G) * H,
+      isCur = e === activeYear;
     if (
       (se.push(
         /*#__PURE__*/ u(
@@ -5428,9 +5530,11 @@ function Kn(e) {
               left: t,
               top: Xn,
               width: 1,
-              height: 18,
-              background: D,
+              height: isCur ? 22 : 18,
+              transform: `translateX(-50%)`,
+              background: isCur ? k : D,
               opacity: 1,
+              transition: `background .3s ease, height .3s ease`,
             },
           },
           `t` + e
@@ -5444,11 +5548,14 @@ function Kn(e) {
               ...oe,
               position: `absolute`,
               left: t,
-              top: 122,
+              top: 124,
               transform: `translateX(-50%)`,
               whiteSpace: `nowrap`,
-              opacity: 0.45,
+              color: E,
+              opacity: isCur ? 1 : 0.48,
+              fontWeight: isCur ? 600 : 500,
               fontVariantNumeric: `tabular-nums`,
+              transition: `opacity .3s ease`,
             },
             children: e,
           },
@@ -5479,6 +5586,7 @@ function Kn(e) {
   let ce = j ? `none` : `transform .8s ${qn}`;
   return /*#__PURE__*/ d(`div`, {
     ref: z,
+    className: `masshaw-journey-dial`,
     style: {
       ...A,
       position: `relative`,
@@ -5490,14 +5598,19 @@ function Kn(e) {
     },
     children: [
       /*#__PURE__*/ d(`div`, {
+        className: `masshaw-journey-summary`,
         style: {
           display: `grid`,
-          gridTemplateColumns: L ? `minmax(0, 1fr)` : `auto minmax(0, 1fr)`,
-          gap: L ? 14 : 48,
+          gridTemplateColumns: L ? `minmax(0, 1fr)` : `minmax(max-content, 30%) minmax(0, 480px)`,
+          gap: L ? 14 : `clamp(24px, 3vw, 48px)`,
           alignItems: `end`,
+          justifyContent: `start`,
+          textAlign: `left`,
+          width: `100%`,
         },
         children: [
           /*#__PURE__*/ u(`div`, {
+            className: `masshaw-journey-year`,
             "aria-hidden": `true`,
             style: {
               display: `flex`,
@@ -5506,6 +5619,7 @@ function Kn(e) {
               fontSize: 160,
               ...b,
               lineHeight: 1,
+              fontVariantNumeric: `tabular-nums`,
               color: E,
             },
             children: Q.split(``).map((e, t) =>
@@ -5606,8 +5720,12 @@ function Kn(e) {
         "aria-label": `Timeline: use the left and right arrow keys`,
         onKeyDown: (e) => {
           e.key === `ArrowRight`
-            ? (e.preventDefault(), Z(q.current.active + 1))
-            : e.key === `ArrowLeft` && (e.preventDefault(), Z(q.current.active - 1));
+            ? (e.preventDefault(), Z(q.current.targetIndex + 1))
+            : e.key === `ArrowLeft`
+              ? (e.preventDefault(), Z(q.current.targetIndex - 1))
+              : e.key === `Home`
+                ? (e.preventDefault(), Z(0))
+                : e.key === `End` && (e.preventDefault(), Z(M - 1));
         },
         style: {
           position: `relative`,
@@ -5674,8 +5792,10 @@ function Kn(e) {
                           left: n,
                           bottom: 54,
                           width: 1,
+                          transform: `translateX(-50%)`,
                           height: t % 2 ? 58 : 32,
-                          background: D,
+                          background: i ? k : D,
+                          transition: `background .3s ease`,
                         },
                       }),
                       /*#__PURE__*/ u(`button`, {
@@ -5712,8 +5832,9 @@ function Kn(e) {
             style: {
               position: `absolute`,
               left: `50%`,
+              transform: `translateX(-50%)`,
               top: 18,
-              bottom: 6,
+              bottom: 32,
               width: 1,
               background: k,
               pointerEvents: `none`,
@@ -5721,7 +5842,8 @@ function Kn(e) {
             children: /*#__PURE__*/ u(`span`, {
               style: {
                 position: `absolute`,
-                left: -3,
+                left: `50%`,
+                transform: `translateX(-50%)`,
                 top: 75,
                 width: 7,
                 height: 7,
@@ -5734,7 +5856,7 @@ function Kn(e) {
       }),
       p
         ? /*#__PURE__*/ d(`div`, {
-            style: { display: `flex`, gap: 8, marginTop: -s + 18 },
+            style: { display: `flex`, gap: 10, marginTop: -s + 24 },
             children: [
               [
                 [g, -1],
@@ -5745,7 +5867,7 @@ function Kn(e) {
                   {
                     type: `button`,
                     className: `tld-btn`,
-                    onClick: () => Z(q.current.active + Number(t)),
+                    onClick: () => Z(q.current.targetIndex + Number(t)),
                     disabled: Number(t) < 0 ? F <= 0 : F >= M - 1,
                     style: {
                       ...oe,

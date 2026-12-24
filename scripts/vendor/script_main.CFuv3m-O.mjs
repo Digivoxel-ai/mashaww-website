@@ -47,6 +47,13 @@ import {
   yt as I,
 } from "./framer.qSYtVn4T.mjs";
 import { n as L, t as R } from "./toplevel-deps.mUirbRft.mjs";
+import { loadAboutStyles, loadFooterStyles } from "../about-styles.mjs";
+function pageWithFooter(loadPage, loadStyles = loadFooterStyles) {
+  return S(async () => {
+    const [page] = await Promise.all([loadPage(), loadStyles()]);
+    return page;
+  });
+}
 function z({ webPageId: e, children: t, style: n, ...r }) {
   let i = { yYdbyl10B: !1 },
     a = { ...i, yYdbyl10B: !0 },
@@ -65,7 +72,6 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
   switch (e) {
     case `Nx03CcVnU`:
     case `augiA20Il`:
-    case `ANii2oB8a`:
     case `niqSIuNN8`:
     case `FOiDDXKN2`:
     case `vitrpl4WO`:
@@ -73,6 +79,8 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
     case `UsOKlhnXA`:
     case `mjimInFZY`:
       return u(R, { ...o, key: `Main`, style: n }, t(!0));
+    case `ANii2oB8a`:
+      return u(R, { ...o, key: `Main`, style: n, masshawAbout: true }, t(!0));
     default:
       return t(!1);
   }
@@ -372,7 +380,10 @@ function $() {
         },
         ANii2oB8a: {
           elements: {},
-          page: S(() => import(`./MsTin4RAE4NGSPIX6l1RkRWIG4rrOz2oa6yNZP4UQG8.Cl2tWUv-.mjs`)),
+          page: pageWithFooter(
+            () => import(`./MsTin4RAE4NGSPIX6l1RkRWIG4rrOz2oa6yNZP4UQG8.Cl2tWUv-.mjs`),
+            loadAboutStyles,
+          ),
           path: `/about`,
         },
         niqSIuNN8: {

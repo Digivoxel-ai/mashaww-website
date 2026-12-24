@@ -1,0 +1,312 @@
+/* MASSHAW About — unified editorial refinement (v4 master brief) */
+.framer-xOudb{--m-bg:#0B0B0B;--m-bg2:#141414;--m-bg3:#1A1A1A;--m-ink:#F5F5F2;--m-ink2:#BDBDB8;--m-muted:#A0A09B;--m-company:#B2D96B;--m-accent:#B2D96B;--m-accent-hi:#B9F34A;--m-border:#292929;--m-shell:1440px;--m-pad-x:clamp(20px,4vw,56px);--m-sec-y:clamp(76px,7vw,108px);--token-de8a898b-6e5c-428e-a93e-3e4f85ab4784:#B2D96B;--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081:#F5F5F2;--token-e86be319-df32-4c2f-86ba-c8055700726a:#0B0B0B;--token-3bd700ae-4477-4861-ab1f-37bef36135e0:#F5F5F2;--token-1c54820c-3b59-45d8-bc0a-d96f56d72dd2:#0B0B0B;--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3:#292929;--token-02d66031-c8b0-4178-a549-ddc382c6c676:#292929;background:#0B0B0B;color:#F5F5F2;font-family:"About Inter","Inter Placeholder",Arial,sans-serif}
+.framer-xOudb.framer-1q9ngjx{background:#0B0B0B!important;width:100%!important;overflow:clip!important}
+.framer-xOudb .framer-vj79u6{background:#0B0B0B;color:#F5F5F2}
+.framer-xOudb .framer-1uw6b7d{height:auto!important;min-height:92vh;min-height:92svh;justify-content:space-between;gap:clamp(32px,5.5vh,68px);padding:112px clamp(20px,3vw,44px) clamp(40px,5.5vh,64px)!important}
+.framer-xOudb .framer-1akptoe{width:100%;min-width:0;flex-shrink:0}
+.framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr{box-sizing:border-box;width:100%!important;padding:0!important;display:flex;flex-flow:row nowrap;align-items:flex-start;justify-content:space-between;gap:0;overflow:visible}
+.framer-xOudb .framer-1akptoe .framer-1cue2yl{height:0}
+.framer-xOudb .framer-1akptoe .framer-1rmyilr{height:auto}
+.framer-xOudb .framer-1akptoe :is(.framer-5l3vwr-container,.framer-1dcfn3u-container,.framer-t9n34k-container,.framer-x3deti-container,.framer-edbeaz-container,.framer-1g82msp-container){padding:0!important;flex:1 1 0!important;width:0!important;min-width:0;display:flex;justify-content:center}
+.framer-xOudb .framer-1akptoe .framer-fDprH.framer-th4wxr{width:100%!important;max-width:100%;min-width:0;align-items:center}
+.framer-xOudb .framer-1akptoe .framer-fDprH .framer-fa7r7a{width:max-content!important;max-width:100%;align-items:center}
+.framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt{box-sizing:border-box;width:max-content!important;max-width:100%;padding:clamp(4px,.42vw,9px) clamp(10px,1.15vw,23px)!important;overflow:visible}
+.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9{max-width:100%;width:max-content;white-space:nowrap!important;text-align:center!important}
+.framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text{--framer-font-size-scale:1!important;--framer-font-size:clamp(34px,4.15vw,83px)!important;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(34px,4.15vw,83px)!important;font-weight:600!important;--framer-line-height:1!important;line-height:1.06!important;letter-spacing:-.04em;white-space:nowrap!important}
+/* Landing brand statement — authoritative prominence */
+.framer-xOudb .framer-o1ez0v{justify-content:center;align-items:center;width:100%;padding:0!important}
+.framer-xOudb .framer-v63cmg.framer-hero-intro-block{display:flex;flex-direction:column;flex:none;align-items:center;text-align:center;width:min(100%,960px)!important;max-width:960px;margin:0 auto;gap:16px;opacity:1}
+.framer-xOudb .masshaw-hero-rule{display:none!important}
+.framer-xOudb .framer-hero-intro-block .framer-hero-intro-title{--framer-text-alignment:center;--framer-text-color:#F5F5F2!important;color:#F5F5F2!important;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(28px,3.6vw,52px)!important;line-height:1.12!important;letter-spacing:-.025em!important;font-weight:500!important;text-wrap:balance;margin:0}
+.framer-xOudb .framer-hero-intro-block .framer-hero-intro-sub{--framer-text-alignment:center;--framer-text-color:#A0A09B!important;color:#A0A09B!important;font-family:"About Inter","Inter Placeholder",Arial,sans-serif!important;font-size:clamp(18px,1.65vw,24px)!important;line-height:1.45!important;letter-spacing:-.005em!important;font-weight:400!important;margin:0}
+/* Shared editorial content boundaries */
+.framer-xOudb .framer-47fbwq,.framer-xOudb .framer-sxpegz{box-sizing:border-box;width:min(var(--m-shell),100%)!important;max-width:var(--m-shell)!important;margin-inline:auto!important}
+.framer-xOudb .framer-kvlyx5{box-sizing:border-box;padding:var(--m-sec-y) var(--m-pad-x)!important;background:#0B0B0B;border-top:1px solid #292929}
+.framer-xOudb .framer-efzxmg{gap:12px!important}
+.framer-xOudb .framer-efzxmg .framer-16pe91c p,.framer-xOudb .framer-1ihd1zn p{font-family:"About Inter","Inter Placeholder",Arial,sans-serif!important;font-size:14px!important;font-weight:400!important;letter-spacing:.03em!important;line-height:1.45!important;color:#A0A09B!important;opacity:1!important;text-transform:none!important}
+.framer-xOudb .framer-efzxmg .framer-1stmbk5 h2,.framer-xOudb .framer-12vesxr h2{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(36px,4.4vw,64px)!important;--framer-font-size:clamp(36px,4.4vw,64px)!important;font-weight:500!important;line-height:1.08!important;letter-spacing:-.028em!important;color:#F5F5F2!important;white-space:normal!important;overflow-wrap:break-word!important}
+.framer-xOudb .framer-1stmbk5,.framer-xOudb .framer-12vesxr{white-space:normal!important;width:100%!important}
+/* Ali Khadar's journey */
+.framer-xOudb :is(#professional-journey,.masshaw-founder-editorial,.framer-5o3btb){scroll-margin-top:96px}
+.framer-xOudb #professional-journey .framer-efzxmg{gap:10px!important}
+.framer-xOudb #professional-journey .framer-efzxmg .framer-1stmbk5 h2{--framer-font-size:clamp(30px,4.1vw,62px)!important;font-size:var(--framer-font-size)!important;line-height:1.08!important;text-wrap:balance}
+.framer-xOudb #professional-journey .framer-efzxmg .framer-16pe91c p::before{content:none!important;display:none!important}
+.framer-xOudb #professional-journey .framer-efzxmg .framer-16pe91c{opacity:1}
+.framer-xOudb #professional-journey .framer-efzxmg .framer-16pe91c p{color:var(--m-accent,#B2D96B)!important;font-size:clamp(16px,1.35vw,20px)!important;letter-spacing:0!important;margin:0!important}
+.framer-xOudb .framer-1xieaoz-container{width:100%!important;container-type:inline-size}
+@container (width < 760px){
+ .framer-xOudb #professional-journey .masshaw-journey-summary{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .framer-xOudb #professional-journey .masshaw-journey-summary [aria-live="polite"]{padding-bottom:0!important}
+ .framer-xOudb #professional-journey .masshaw-journey-summary [aria-live="polite"]>div{align-content:start!important}
+}
+.framer-xOudb .framer-1xieaoz-container [aria-live="polite"] h3{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(24px,2vw,30px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#F5F5F2!important;text-transform:none!important}
+.framer-xOudb .framer-1xieaoz-container [aria-live="polite"] p{font-family:"About Inter","Inter Placeholder",Arial,sans-serif!important;color:#BDBDB8!important;opacity:1!important}
+.framer-xOudb .framer-1xieaoz-container [aria-live="polite"] div > p:nth-of-type(1){font-size:15px!important;font-weight:400!important;line-height:1.5!important;color:#A0A09B!important}
+.framer-xOudb .framer-1xieaoz-container [aria-live="polite"] div > p:nth-of-type(2){font-size:17px!important;font-weight:400!important;line-height:1.65!important;max-width:52ch!important}
+.framer-xOudb .masshaw-journey-year{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(96px,12vw,184px)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1!important;color:#F5F5F2!important;font-variant-numeric:tabular-nums}
+.framer-xOudb .framer-1xieaoz-container [role="group"]:focus-visible,.framer-xOudb .framer-1xieaoz-container [role="group"] button:focus-visible{outline:2px solid #B2D96B!important;outline-offset:4px!important}
+.framer-xOudb .framer-1xieaoz-container .tld-btn{font-family:"About Inter","Inter Placeholder",Arial,sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1.3!important;color:#BDBDB8!important;border-color:#292929!important;border-radius:4px!important;min-height:44px;padding:10px 20px!important;background:#141414!important;transition:border-color .22s ease,color .22s ease,background .22s ease!important}
+.framer-xOudb .framer-1xieaoz-container .tld-btn:not(:disabled):hover{border-color:#B2D96B!important;color:#F5F5F2!important;background:#1A1A1A!important}
+.framer-xOudb .framer-1xieaoz-container .tld-btn:focus-visible{outline:2px solid #B2D96B!important;outline-offset:3px!important}
+.framer-xOudb .framer-1xieaoz-container .tld-btn:disabled{opacity:.42!important}
+/* FAQ section */
+.framer-xOudb .framer-5o3btb{box-sizing:border-box;padding:var(--m-sec-y) var(--m-pad-x)!important;background:#0B0B0B;border-top:1px solid #292929}
+.framer-xOudb .framer-rgcau5{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(28px,3.5vw,48px);row-gap:32px;align-items:start;width:100%}
+.framer-xOudb .framer-1p3e3ey{grid-column:1 / span 5;width:auto!important;flex:none!important;gap:12px!important}
+.framer-xOudb .framer-5sdp3j{grid-column:6 / span 7;width:auto!important;flex:none!important;--border-color:#292929!important}
+.framer-xOudb .framer-gYcYk{--border-color:#292929!important}
+.framer-xOudb .framer-gYcYk:focus-visible{outline:2px solid #B2D96B!important;outline-offset:-2px!important}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz{opacity:1!important}
+.framer-xOudb .framer-gYcYk[data-framer-name="Closed"] .framer-1soxdaz,.framer-xOudb .framer-gYcYk[data-framer-name="Stacked Closed"] .framer-1soxdaz{opacity:.82!important}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz h3{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif!important;font-size:clamp(19px,1.5vw,22px)!important;font-weight:500!important;line-height:1.32!important;letter-spacing:-.015em!important;color:#F5F5F2!important}
+.framer-xOudb .framer-gYcYk[data-framer-name="Open"] .framer-q92ocr,.framer-xOudb .framer-gYcYk[data-framer-name="Stacked Open"] .framer-q92ocr{opacity:1!important;filter:none!important}
+.framer-xOudb .framer-gYcYk[data-framer-name="Closed"] .framer-q92ocr,.framer-xOudb .framer-gYcYk[data-framer-name="Stacked Closed"] .framer-q92ocr{opacity:0!important}
+.framer-xOudb .framer-gYcYk .framer-q92ocr p{--framer-text-color:#BDBDB8!important;color:#BDBDB8!important;font-family:"About Inter","Inter Placeholder",Arial,sans-serif!important;font-size:clamp(16px,1.15vw,17px)!important;font-weight:400!important;line-height:1.65!important}
+.framer-xOudb .framer-gYcYk .framer-h2u1rx{display:none!important}
+.framer-xOudb .framer-gYcYk.framer-v-1dq571i .framer-1y35yu2{height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important}
+@media(max-width:1199.98px){
+ .framer-xOudb .framer-1uw6b7d{min-height:0;padding-top:104px!important;padding-bottom:52px!important;padding-left:32px!important;padding-right:32px!important;gap:38px}
+ .framer-xOudb .framer-1uw6b7d .framer-1akptoe{padding-bottom:0!important;gap:20px}
+ .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr{height:auto;gap:10px}
+ .framer-xOudb .framer-1akptoe .framer-1qdy9y4,.framer-xOudb .framer-1akptoe .framer-1bxceqm{display:none!important}
+ .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container>div{height:clamp(92px,12vw,122px)!important}
+ .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container>div{height:34px!important}
+ .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text{font-size:clamp(29px,4.1vw,46px)!important;--framer-font-size:clamp(29px,4.1vw,46px)!important}
+}
+@media(max-width:860px){
+ .framer-xOudb .framer-1p3e3ey,.framer-xOudb .framer-5sdp3j{grid-column:1 / -1}
+}
+@media(max-width:809.98px){
+ .framer-xOudb .framer-1uw6b7d{padding-top:96px!important;padding-bottom:44px!important;padding-left:20px!important;padding-right:20px!important;gap:30px}
+ .framer-xOudb .framer-1akptoe{gap:10px}
+ .framer-xOudb .framer-1akptoe .framer-1cue2yl,.framer-xOudb .framer-1akptoe .framer-1rmyilr{gap:8px}
+ .framer-xOudb .framer-1akptoe .framer-1cue2yl .framer-1gwjj1x-container>div{height:84px!important}
+ .framer-xOudb .framer-1akptoe .framer-1rmyilr .framer-1gwjj1x-container>div{height:22px!important}
+ .framer-xOudb .framer-1akptoe .framer-fDprH .framer-1i3hhvt{padding:5px clamp(5px,1.7vw,12px)!important}
+ .framer-xOudb .framer-1akptoe .framer-fDprH .framer-s5xsj9 p.framer-text{font-size:clamp(17px,5.2vw,34px)!important;--framer-font-size:clamp(17px,5.2vw,34px)!important}
+ .framer-xOudb .masshaw-journey-year{font-size:clamp(74px,21vw,96px)!important}
+ .framer-xOudb .framer-1xieaoz-container [role="group"] button{font-size:11px!important}
+}
+
+/* About-only navbar logo aspect-ratio fix (prevents LIVE wordmark clipping on tablet & mobile) */
+[data-masshaw-about] .framer-eTe84 .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84 .framer-z6nhh8-container{display:flex;align-items:center}
+[data-masshaw-about] .framer-eTe84 .framer-JseyP.framer-1afk87a{height:100%!important;width:auto!important;aspect-ratio:720/418}
+[data-masshaw-about] .framer-eTe84.framer-v-f5vst9 .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-f5vst9 .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84.framer-v-rjuebf .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-rjuebf .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84.framer-v-wi46ki .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-wi46ki .framer-1pw487i-container{height:38px!important}
+
+/* About: event expertise — scroll-driven 3D typography reel */
+.framer-xOudb .framer-1kqvpvp.masshaw-expertise{box-sizing:border-box;position:relative;width:100%;height:195vh!important;min-height:0!important;padding:0!important;background:#0B0B0B;color:#F5F5F2;border-top:0;overflow:visible!important;font-family:"About Inter","Inter Placeholder",Arial,sans-serif}
+.framer-xOudb .framer-t7fll7.masshaw-expertise-sticky{box-sizing:border-box;position:sticky;top:0;width:100%;height:100vh;height:100svh;padding:clamp(72px,8vh,92px) var(--m-pad-x,clamp(20px,4vw,56px)) clamp(20px,2.5vh,28px)!important;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;overflow:clip}
+.framer-xOudb .masshaw-expertise-shell{box-sizing:border-box;width:min(var(--m-shell,1440px),100%);max-width:var(--m-shell,1440px);margin:0 auto;flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(8px,1.2vh,14px)}
+.framer-xOudb .masshaw-expertise-header{display:flex;flex-direction:column;gap:12px;flex:none}
+.framer-xOudb .masshaw-expertise-eyebrow{display:block;margin:0;padding-left:0;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:14px;line-height:1.45;font-weight:400;letter-spacing:.03em;color:#A0A09B}
+.framer-xOudb .masshaw-expertise-eyebrow::before{content:none!important;display:none!important}
+.framer-xOudb .masshaw-expertise-title{margin:0;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(36px,4.4vw,64px);line-height:1.08;font-weight:500;letter-spacing:-.028em;color:#F5F5F2}
+.framer-xOudb .framer-12oqyai-container{flex:1 1 0!important;min-height:0!important;max-height:460px!important;height:auto!important;width:100%!important;position:relative}
+.framer-xOudb .masshaw-drum-item{cursor:pointer;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;letter-spacing:-.02em}
+.framer-xOudb .masshaw-drum-item:focus-visible,.framer-xOudb .masshaw-drum-seg:focus-visible{outline:2px solid #B2D96B!important;outline-offset:4px!important;border-radius:2px}
+.framer-xOudb .masshaw-drum-seg:hover i i{filter:brightness(1.15)}
+@media(max-width:899px){
+ .framer-xOudb .framer-1kqvpvp.masshaw-expertise{height:185vh!important}
+ .framer-xOudb .framer-t7fll7.masshaw-expertise-sticky{padding:clamp(72px,9vh,88px) var(--m-pad-x,20px) 20px!important}
+ .framer-xOudb .masshaw-drum-reduced article{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .framer-xOudb .framer-1kqvpvp.masshaw-expertise{height:auto!important;overflow:visible!important;padding:var(--m-sec-y,76px) var(--m-pad-x,clamp(20px,4vw,56px))!important}
+ .framer-xOudb .framer-t7fll7.masshaw-expertise-sticky{position:static!important;height:auto!important;padding:0!important;overflow:visible!important}
+ .framer-xOudb .masshaw-expertise-shell{flex:none!important;height:auto!important;min-height:0!important}
+ .framer-xOudb .framer-12oqyai-container,.framer-xOudb .framer-12oqyai-container>div,.framer-xOudb .masshaw-drum-reduced{flex:none!important;height:auto!important;min-height:0!important;position:static!important}
+}
+
+/* About founder: 50:50 editorial split with 16:9 light-editorial portrait & 3-column career highlights */
+.framer-xOudb .masshaw-founder-editorial{box-sizing:border-box;position:relative;width:100%;padding:clamp(48px,4.5vw,64px) var(--m-pad-x,clamp(20px,4vw,56px))!important;background:#0B0B0B;border-top:1px solid #292929;color:#F5F5F2;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-shell{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;width:min(var(--m-shell,1440px),100%)!important;max-width:var(--m-shell,1440px)!important;margin:0 auto!important;gap:0;padding:0!important}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,4vw,56px);row-gap:28px;align-items:center}
+.framer-xOudb .masshaw-founder-editorial :is(h2,h3,h4,p,figure,ul,li){margin:0;padding:0;box-sizing:border-box}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-content{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-identity{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow{color:#A0A09B;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(14px,1.05vw,16px);line-height:1.45;font-weight:400;letter-spacing:.03em}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-eyebrow:before{display:none!important}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-name{color:#F5F5F2;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(48px,5vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0;overflow-wrap:normal}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-role{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(20px,1.5vw,24px);font-weight:500;line-height:1.35;color:#F5F5F2}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-company{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(16px,1.15vw,18px);line-height:1.4;font-weight:500;color:#B2D96B}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-story{display:grid;gap:14px;align-content:start;margin-top:24px;min-width:0}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-lead{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(28px,2.2vw,36px);font-weight:500;letter-spacing:-.022em;line-height:1.2;color:#F5F5F2;max-width:24ch;text-wrap:balance}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-bio-copy{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(17px,1.2vw,19px);font-weight:400;line-height:1.62;color:#BDBDB8;max-width:56ch}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:16px 28px;margin-top:24px;min-width:0}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary{position:relative;display:inline-flex;gap:6px;align-items:center;padding:6px 0 5px;background:transparent;border:0;border-bottom:1px solid #B2D96B;border-radius:0;color:#B2D96B;text-decoration:none;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:500;transition:color .22s ease,border-color .22s ease}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary:hover{color:#C9E978;border-bottom-color:#C9E978}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 24px}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social{position:relative;display:inline-flex;gap:6px;align-items:center;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:500;color:#F5F5F2;text-decoration:none;padding:6px 0 5px;transition:color .22s ease}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#B2D96B;transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:hover{color:#B2D96B}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:hover:after,.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:focus-visible:after{transform:scaleX(1)}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-link-arrow{display:inline-block;font-size:1em;line-height:1;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary:hover .masshaw-founder-link-arrow{transform:translateY(2px)}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social:hover .masshaw-founder-link-arrow{transform:translate(2px,-2px)}
+.framer-xOudb .masshaw-founder-editorial a:focus-visible{outline:2px solid #B2D96B;outline-offset:4px}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait{position:relative;min-width:0;width:100%;display:block}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{position:relative;width:100%;min-width:0;margin:0;overflow:hidden;background:transparent;border:0;border-radius:2px}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame:after{display:none!important;content:none!important}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:0;filter:none!important}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones{box-sizing:border-box;width:100%;margin-top:clamp(32px,3vw,40px);border-top:1px solid #292929;padding-top:clamp(32px,3vw,40px);min-width:0;display:grid;gap:20px}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones-title{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(14px,1.05vw,16px);font-weight:400;letter-spacing:.03em;color:#A0A09B;line-height:1.45}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;list-style:none;column-gap:clamp(24px,3vw,40px);row-gap:10px}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start;min-width:0;padding:0;border:0}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone+.masshaw-founder-milestone{border-left:1px solid #242422;padding-left:clamp(20px,2.5vw,36px)}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-year{color:#F5F5F2;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(40px,3vw,48px);font-weight:500;line-height:1.08;letter-spacing:-.028em;font-variant-numeric:tabular-nums}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-role{color:#B2D96B;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(20px,1.5vw,24px);line-height:1.25;font-weight:600;letter-spacing:-.012em}
+.framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-detail{color:#BDBDB8;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(16px,1.15vw,18px);line-height:1.55;max-width:34ch}
+@media(max-width:960px){
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone-list{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:24px}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone{grid-template-rows:auto;grid-row:auto;gap:8px}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestone+.masshaw-founder-milestone{border-left:0;padding-left:0;border-top:1px solid #242422;padding-top:24px}
+}
+@media(max-width:640px){
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-name{font-size:clamp(44px,11vw,56px)}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions{gap:14px 22px}
+}
+@media(prefers-reduced-motion:reduce){.framer-xOudb .masshaw-founder-editorial *{transition:none!important}}
+
+/* MASSHAW About — Company Introduction, Dual Brand Panels & Three Featured Projects */
+.framer-xOudb .masshaw-company-section,.framer-xOudb .masshaw-brands-section,.framer-xOudb .masshaw-featured-work-section{box-sizing:border-box;position:relative;width:100%;background:#0B0B0B}
+.framer-xOudb .masshaw-company-section,.framer-xOudb .masshaw-brands-section{color:#F2F2ED;font-family:"About Inter","Inter Placeholder",Arial,sans-serif}
+.framer-xOudb .masshaw-featured-work-section{padding:var(--m-sec-y,clamp(64px,6.5vw,104px)) var(--m-pad-x,clamp(20px,4vw,56px));color:#F3F2ED;border-top:1px solid #2B2B29;font-family:"About Inter","Inter Placeholder",Arial,sans-serif}
+.framer-xOudb .masshaw-company-section{padding:clamp(48px,4.5vw,64px) var(--m-pad-x,clamp(20px,4vw,56px)) 32px;border-top:1px solid #30332C}
+.framer-xOudb .masshaw-brands-section{padding:32px var(--m-pad-x,clamp(20px,4vw,56px)) clamp(48px,4.5vw,64px);border-top:1px solid #30332C}
+.framer-xOudb .masshaw-company-shell,.framer-xOudb .masshaw-brands-shell,.framer-xOudb .masshaw-featured-shell{box-sizing:border-box;width:min(var(--m-shell,1440px),100%);max-width:var(--m-shell,1440px);margin:0 auto;min-width:0}
+.framer-xOudb .masshaw-company-section :is(h2,h3,p,ul,li),.framer-xOudb .masshaw-brands-section :is(h2,h3,p,ul,li),.framer-xOudb .masshaw-featured-work-section :is(h2,h3,p){margin:0;padding:0;box-sizing:border-box}
+.framer-xOudb .masshaw-company-grid{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);column-gap:clamp(32px,4.5vw,64px);row-gap:24px;align-items:start}
+.framer-xOudb .masshaw-company-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.framer-xOudb .masshaw-section-eyebrow{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(14px,1.05vw,15px);font-weight:400;line-height:1.45;letter-spacing:.02em;color:#A1A19C}
+.framer-xOudb .masshaw-company-heading{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(48px,5vw,80px);font-weight:600;line-height:1.02;letter-spacing:-.045em;color:#F2F2ED}
+.framer-xOudb .masshaw-company-heading-line{display:block}
+.framer-xOudb .masshaw-company-heading-brand{color:#B2D96B}
+.framer-xOudb .masshaw-company-copy{display:grid;gap:14px;align-content:start;justify-items:start;min-width:0}
+.framer-xOudb .masshaw-company-lead{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.4;letter-spacing:-.012em;color:#F2F2ED;max-width:46ch;width:100%}
+.framer-xOudb .masshaw-company-highlight{color:#B2D96B}
+/* Two-brand section — shared subgrid rows keep Core focus and CTA aligned */
+.framer-xOudb .masshaw-brands-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:clamp(40px,4vw,56px);row-gap:0;align-items:start}
+.framer-xOudb .masshaw-brand-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 4;align-content:start;align-items:start;min-width:0;border:0;padding:0}
+.framer-xOudb .masshaw-brands-section .masshaw-brand-panel .masshaw-brand-panel-title{margin:0 0 16px;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(28px,2.5vw,40px);font-weight:600;line-height:1.15;letter-spacing:-.035em;color:#B2D96B;text-wrap:balance}
+.framer-xOudb .masshaw-brand-panel-copy{display:grid;gap:14px;align-content:start;min-width:0;margin:0 0 24px}
+.framer-xOudb .masshaw-brand-panel-copy p{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(18px,1.25vw,19px);font-weight:400;line-height:1.6;color:#BDBDB8;max-width:56ch}
+.framer-xOudb .masshaw-brand-focus{display:grid;gap:12px;align-content:start;min-width:0;margin:0 0 24px;padding:0;border:0}
+.framer-xOudb .masshaw-brand-focus-title{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(16px,1.1vw,17px);font-weight:600;line-height:1.4;letter-spacing:-.005em;color:#F2F2ED}
+.framer-xOudb .masshaw-brand-focus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px clamp(16px,2vw,28px);list-style:none;min-width:0}
+.framer-xOudb .masshaw-brand-focus-list li{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(16px,1.1vw,17px);font-weight:400;line-height:1.5;color:#E9EEE2;padding-left:14px;position:relative;min-width:0;overflow-wrap:break-word}
+.framer-xOudb .masshaw-brand-focus-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:999px;background:#B2D96B}
+.framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link{grid-column:1;align-self:end;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;margin:0;padding:12px 0;background:transparent;border:0;border-bottom:1px solid #B2D96B;border-radius:0;color:#B2D96B;font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:17px;font-weight:500;line-height:1.3;text-decoration:none;transition:color .22s ease,border-color .22s ease;-webkit-tap-highlight-color:transparent}
+.framer-xOudb .masshaw-editorial-row-link-arrow{display:inline-block;color:inherit;font-size:18px;line-height:1;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link:hover{color:#C9E978;border-bottom-color:#C9E978}
+.framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link:hover .masshaw-editorial-row-link-arrow{transform:translate(3px,-3px)}
+.framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link:focus-visible{outline:2px solid #B2D96B;outline-offset:4px;border-bottom-color:#B2D96B}
+.framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link:focus-visible .masshaw-editorial-row-link-arrow{transform:translate(3px,-3px)}
+@media(max-width:960px){
+ .framer-xOudb .masshaw-company-grid{grid-template-columns:minmax(0,1fr);row-gap:24px}
+ .framer-xOudb .masshaw-brands-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:32px}
+ .framer-xOudb .masshaw-brand-panel{display:flex;flex-direction:column;align-items:stretch;grid-row:auto;grid-template-rows:none}
+ .framer-xOudb .masshaw-brand-panel .masshaw-editorial-row-link{align-self:stretch}
+}
+@media(max-width:540px){
+ .framer-xOudb .masshaw-brand-focus-list{grid-template-columns:minmax(0,1fr)}
+}
+/* Featured Projects */
+.framer-xOudb .masshaw-featured-shell{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)}
+.framer-xOudb .masshaw-featured-header{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,3vw,48px);row-gap:14px;align-items:end}
+.framer-xOudb .masshaw-featured-header h2{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(40px,4.5vw,66px);font-weight:500;line-height:1.06;letter-spacing:-.028em;color:#F3F2ED}
+.framer-xOudb .masshaw-featured-header p{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:clamp(16.5px,1.2vw,18.5px);line-height:1.6;color:#BDBDB8;max-width:46ch}
+.framer-xOudb .masshaw-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px);row-gap:36px;align-items:stretch}
+.framer-xOudb .masshaw-featured-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;padding-top:0;border-top:0}
+.framer-xOudb .masshaw-featured-card:focus-visible{outline:2px solid #B2D96B;outline-offset:4px}
+.framer-xOudb .masshaw-featured-art{display:block;width:100%;aspect-ratio:4/5;background:#141414;border:1px solid #2B2B29;border-radius:3px;overflow:hidden;margin-bottom:20px}
+.framer-xOudb .masshaw-featured-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.framer-xOudb .masshaw-featured-art-full{background:transparent;border:0}
+.framer-xOudb .masshaw-featured-art-full img{object-fit:contain}
+.framer-xOudb .masshaw-featured-card:hover .masshaw-featured-art img{transform:scale(1.02)}
+.framer-xOudb .masshaw-featured-meta-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.framer-xOudb .masshaw-featured-title{font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(22px,1.8vw,28px);font-weight:500;line-height:1.18;letter-spacing:-.02em;color:#F3F2ED}
+.framer-xOudb .masshaw-featured-sub{display:block;font-size:clamp(16px,1.25vw,19px);font-weight:400;color:#BDBDB8;margin-top:4px}
+.framer-xOudb .masshaw-featured-when{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:15px;line-height:1.45;color:#A0A09B}
+.framer-xOudb .masshaw-featured-role{font-family:"About Inter","Inter Placeholder",Arial,sans-serif;font-size:15.5px;font-weight:500;line-height:1.4;color:#B2D96B;margin-top:2px}
+.framer-xOudb .masshaw-featured-status{color:#BDBDB8;font-size:14px;margin-inline-start:8px;white-space:nowrap}
+.framer-xOudb .masshaw-featured-status::before{content:"·";margin-inline-end:8px}
+.framer-xOudb .masshaw-featured-all-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;padding:14px 0;border-bottom:1px solid #2B2B29;color:#F3F2ED;font-family:"About Inter Display","Inter Display Placeholder",Inter,Arial,sans-serif;font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.018em;text-decoration:none;transition:color .22s ease,border-color .22s ease}
+.framer-xOudb .masshaw-featured-all-cta-arrow{display:inline-block;color:#B2D96B;font-size:22px;line-height:1;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.framer-xOudb .masshaw-featured-all-cta:hover{color:#B2D96B;border-bottom-color:#B2D96B}
+.framer-xOudb .masshaw-featured-all-cta:hover .masshaw-featured-all-cta-arrow{transform:translate(3px,-3px)}
+.framer-xOudb .masshaw-featured-all-cta:focus-visible{outline:2px solid #B2D96B;outline-offset:4px}
+@media(width > 960px){
+ .framer-xOudb .masshaw-featured-grid{row-gap:0}
+ .framer-xOudb .masshaw-featured-card{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+ .framer-xOudb .masshaw-featured-meta-wrap{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+}
+@media(max-width:960px){
+ .framer-xOudb .masshaw-featured-header,.framer-xOudb .masshaw-featured-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ .framer-xOudb .masshaw-editorial-row-link,.framer-xOudb .masshaw-editorial-row-link-arrow,.framer-xOudb .masshaw-featured-card,.framer-xOudb .masshaw-featured-art img,.framer-xOudb .masshaw-featured-all-cta,.framer-xOudb .masshaw-featured-all-cta-arrow{transition:none!important}
+}
+
+/* 1. FAQ Accordion Affordance — unmistakable +/- interactive toggle on desktop & mobile */
+.framer-xOudb .framer-gYcYk{cursor:pointer!important;transition:background-color .2s ease!important}
+.framer-xOudb .framer-gYcYk:hover{background-color:rgba(255,255,255,.02)!important}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz{position:relative!important;padding-right:40px!important;width:100%!important;opacity:.92!important;transition:opacity .2s ease!important}
+.framer-xOudb .framer-gYcYk:hover .framer-1soxdaz,.framer-xOudb .framer-gYcYk[data-framer-name*="Open"]:not([data-framer-name*="Closed"]) .framer-1soxdaz{opacity:1!important}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz::before,.framer-xOudb .framer-gYcYk .framer-1soxdaz::after{content:"";position:absolute;right:4px;top:50%;width:14px;height:1.5px;border-radius:1px;background:#A0A09B;transform:translateY(-50%);transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,background-color .2s ease;pointer-events:none}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz::after{transform:translateY(-50%) rotate(90deg)}
+.framer-xOudb .framer-gYcYk:hover .framer-1soxdaz::before,.framer-xOudb .framer-gYcYk:hover .framer-1soxdaz::after{background:#B2D96B}
+.framer-xOudb .framer-gYcYk[data-framer-name*="Open"]:not([data-framer-name*="Closed"]) .framer-1soxdaz::before{background:#B2D96B}
+.framer-xOudb .framer-gYcYk[data-framer-name*="Open"]:not([data-framer-name*="Closed"]) .framer-1soxdaz::after{background:#B2D96B;transform:translateY(-50%) rotate(0deg);opacity:0}
+.framer-xOudb .framer-gYcYk .framer-1soxdaz h3{margin:0!important;line-height:1.34!important}
+.framer-xOudb .framer-5sdp3j{width:100%!important;border-top:1px solid #292929}
+.framer-xOudb .framer-gYcYk .framer-1y35yu2{padding-right:32px!important}
+
+/* 3. Mobile vertical rhythm — remove dead black voids & elevate Founder layout */
+@media(max-width:809.98px){
+ .framer-xOudb{--m-sec-y:44px!important}
+ .framer-xOudb .framer-1uw6b7d{min-height:0!important;padding:88px 20px 40px!important;gap:24px!important}
+ .framer-xOudb .framer-1akptoe{padding-bottom:0!important;gap:8px!important}
+ .framer-xOudb .framer-hero-intro-block .framer-hero-intro-title{font-size:clamp(26px,7vw,34px)!important;line-height:1.12!important}
+ .framer-xOudb .framer-hero-intro-block .framer-hero-intro-sub{font-size:16px!important}
+ .framer-xOudb .masshaw-company-section{padding:36px 20px 20px!important}
+ .framer-xOudb .masshaw-brands-section{padding:20px 20px 32px!important}
+ .framer-xOudb .masshaw-brands-grid{row-gap:24px!important}
+
+ /* Sticky scroll-driven reel on mobile with tight, clean vertical gaps */
+ .framer-xOudb .framer-1kqvpvp.masshaw-expertise{height:140vh!important;overflow:visible!important;padding:0!important;border-top:1px solid #292929!important}
+ .framer-xOudb .framer-t7fll7.masshaw-expertise-sticky{position:sticky!important;top:64px!important;height:auto!important;min-height:0!important;padding:24px 20px 24px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:clip!important}
+ .framer-xOudb .masshaw-expertise-shell{flex:none!important;height:auto!important;min-height:0!important;gap:14px!important}
+ .framer-xOudb .masshaw-expertise-header{gap:6px!important}
+ .framer-xOudb .framer-12oqyai-container{flex:none!important;height:auto!important;max-height:none!important;min-height:0!important}
+
+ /* Mobile Founder — Identity → 16:9 Portrait → Story → Actions (premium editorial flow) */
+ .framer-xOudb .masshaw-founder-editorial{padding:32px 20px 36px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-grid{row-gap:20px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-content{display:contents!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-identity{order:1;gap:6px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-name{font-size:clamp(38px,10.5vw,48px)!important;line-height:1.04!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-role{font-size:17px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-company{font-size:15px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait{order:2}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-portrait-frame{border-radius:6px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-story{order:3;margin-top:0!important;gap:10px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-lead{font-size:23px!important;line-height:1.22!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-bio-copy{font-size:15.5px!important;line-height:1.58!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-actions{order:4;margin-top:0!important;padding-top:2px!important;gap:12px 20px!important;align-items:baseline!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-links{gap:12px 20px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-primary,.framer-xOudb .masshaw-founder-editorial .masshaw-founder-social{font-size:15px!important}
+ .framer-xOudb .masshaw-founder-editorial .masshaw-founder-milestones{margin-top:28px!important;padding-top:28px!important;gap:16px!important}
+
+ /* Journey, Featured Work & FAQ compact mobile rhythm */
+ .framer-xOudb #professional-journey{padding:44px 20px!important}
+ .framer-xOudb #professional-journey .framer-47fbwq{gap:24px!important}
+ .framer-xOudb .masshaw-journey-dial{gap:24px!important}
+ .framer-xOudb .masshaw-journey-year{font-size:clamp(64px,18vw,88px)!important}
+ .framer-xOudb .masshaw-featured-work-section{padding:44px 20px!important}
+ .framer-xOudb .masshaw-featured-shell{gap:24px!important}
+ .framer-xOudb .masshaw-featured-grid{row-gap:28px!important}
+ .framer-xOudb .framer-5o3btb{padding:44px 20px!important}
+ .framer-xOudb .framer-rgcau5{row-gap:20px!important}
+ .framer-xOudb .framer-gYcYk .framer-1soxdaz h3{font-size:18px!important}
+}

@@ -1,4 +1,5 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
+import { FooterStageName } from "../stage-footer.mjs";
 import {
   D as t,
   F as n,
@@ -15356,6 +15357,7 @@ function la() {
             layoutId: u,
             variant: ee,
             yYdbyl10B: p,
+            masshawAbout,
             children: re,
             ...ie
           } = oa(e),
@@ -15382,6 +15384,7 @@ function la() {
                   ...ie,
                   className: le(se, `framer-mil5xf`, l),
                   "data-layout-template": !0,
+                  "data-masshaw-about": masshawAbout ? "" : void 0,
                   ref: i,
                   style: { ...c },
                   children: [
@@ -15389,7 +15392,7 @@ function la() {
                     /*#__PURE__*/ d(`div`, { className: `framer-ihe6u3` }),
                     p !== !1 &&
                       /*#__PURE__*/ d(x.footer, {
-                        className: `framer-1oyelzj`,
+                        className: masshawAbout ? `framer-1oyelzj masshaw-site-footer` : `framer-1oyelzj`,
                         "data-framer-name": `Section - Footer`,
                         children: /*#__PURE__*/ f(`div`, {
                           className: `framer-1sr3ypr`,
@@ -15694,7 +15697,7 @@ function la() {
                                 name: `Lit Name`,
                                 nodeId: `PSCI1e1yh`,
                                 scopeId: `gR4t78emg`,
-                                children: /*#__PURE__*/ d(Wi, {
+                                children: masshawAbout ? d(FooterStageName, {}) : /*#__PURE__*/ d(Wi, {
                                   ambient: !0,
                                   color: `#F5F5F3`,
                                   dim: 0.5,
@@ -15730,9 +15733,45 @@ function la() {
                               "data-framer-name": `Foot`,
                               children: [
                                 /*#__PURE__*/ f(`div`, {
-                                  className: `framer-1x7hjxu`,
+                                  className: masshawAbout ? `framer-1x7hjxu masshaw-footer-socials` : `framer-1x7hjxu`,
                                   "data-framer-name": `Social`,
-                                  children: [
+                                  children: masshawAbout ? [
+                                    /*#__PURE__*/ d(`a`, {
+                                      className: `masshaw-footer-social-link`,
+                                      href: `https://www.instagram.com/masshawevents/`,
+                                      target: `_blank`,
+                                      rel: `noopener noreferrer`,
+                                      children: `Masshaw Events`,
+                                    }),
+                                    /*#__PURE__*/ d(`a`, {
+                                      className: `masshaw-footer-social-link`,
+                                      href: `https://www.instagram.com/masshawlive/`,
+                                      target: `_blank`,
+                                      rel: `noopener noreferrer`,
+                                      children: `Masshaw Live`,
+                                    }),
+                                    /*#__PURE__*/ d(`a`, {
+                                      className: `masshaw-footer-social-link`,
+                                      href: `https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr`,
+                                      target: `_blank`,
+                                      rel: `noopener noreferrer`,
+                                      children: `Facebook`,
+                                    }),
+                                    /*#__PURE__*/ d(`a`, {
+                                      className: `masshaw-footer-social-link`,
+                                      href: `https://youtube.com/@masshawevents7057`,
+                                      target: `_blank`,
+                                      rel: `noopener noreferrer`,
+                                      children: `YouTube`,
+                                    }),
+                                    /*#__PURE__*/ d(`a`, {
+                                      className: `masshaw-footer-social-link`,
+                                      href: `https://www.linkedin.com/in/masshaw-events-462543458/`,
+                                      target: `_blank`,
+                                      rel: `noopener noreferrer`,
+                                      children: `LinkedIn`,
+                                    }),
+                                  ] : [
                                     /*#__PURE__*/ d(ge, {
                                       breakpoint: m,
                                       overrides: {

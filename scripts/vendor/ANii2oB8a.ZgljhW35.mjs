@@ -6,11 +6,11 @@ function t(e, t) {
       { hash: `18sfchh`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `1w2ltfd`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Meet the studio behind the work: identities, packaging and websites for brands that want to be looked at for longer.`,
+    description: `Meet MASSHAW, a Hyderabad events and advertising company, and founder Ali Khadar. Explore our expertise, approach and professional journey.`,
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-xOudb`,
-    title: `About Us — Masshaw Live`,
+    title: `About MASSHAW | Events & Advertising, Hyderabad`,
     viewport: `width=device-width`,
   };
 }
