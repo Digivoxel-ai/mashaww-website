@@ -5,6 +5,7 @@ import {
   L as n,
   M as r,
   T as i,
+  b as __useEffect,
   c as a,
   f as o,
   h as s,
@@ -1364,7 +1365,24 @@ function $() {
           },
         ],
       })),
-      (kn = ({ query: e, pageSize: t, children: n }) => n(__applyWorkPageOverrides(Ce(e)))),
+      (kn = ({ query: e, pageSize: t, children: n }) => {
+  __useEffect(() => {
+    const trigger = () => window.dispatchEvent(new Event("resize"));
+    const t1 = setTimeout(trigger, 60);
+    const t2 = setTimeout(trigger, 280);
+    const t3 = setTimeout(trigger, 650);
+    const imgs = [...document.querySelectorAll(".framer-sqjj8q img")];
+    imgs.forEach((img) => {
+      if (!img.complete) img.addEventListener("load", trigger, { once: true });
+    });
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
+  return n(__applyWorkPageOverrides(Ce(e)));
+}),
       (Z = { Desktop: `SEggjHj3y`, Phone: `xFPshVs8c`, Tablet: `Hlmm8E0XZ` }),
       (An = ({ value: e }) =>
         ue()
