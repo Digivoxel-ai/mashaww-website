@@ -1897,7 +1897,7 @@ function Ue() {
                                               layoutId: `r2lFOAgIj`,
                                               qheyygO90: `Founder, creative direction`,
                                               style: { width: `100%` },
-                                              Tr4d_CQMz: `https://www.linkedin.com/`,
+                                              Tr4d_CQMz: `https://www.linkedin.com/in/masshaw-events-462543458/`,
                                               TvEaUPKfQ: `Tomás Reis`,
                                               variant: Y(`bfWyc10kC`),
                                               VGvtuNiOw: X(
@@ -1948,7 +1948,7 @@ function Ue() {
                                               qheyygO90: `Identity and type`,
                                               RsjCIfCTN: `https://www.behance.net/`,
                                               style: { width: `100%` },
-                                              Tr4d_CQMz: `https://www.linkedin.com/`,
+                                              Tr4d_CQMz: `https://www.linkedin.com/in/masshaw-events-462543458/`,
                                               TvEaUPKfQ: `Hugo Marchetti`,
                                               variant: Y(`bfWyc10kC`),
                                               VGvtuNiOw: X(

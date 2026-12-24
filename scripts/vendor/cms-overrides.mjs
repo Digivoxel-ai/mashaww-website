@@ -77,23 +77,23 @@ export const WORK_OVERRIDES = {
 export const WORK_PAGE_OVERRIDES = {
   "velmora": {
     "title": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag",
-    "category": "Live Concert | 23 January 2027",
+    "category": "Concerts",
     "description": "",
     "image": "shreya-ghoshal-vizag-jan-2027.jpg",
-    "alt": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag — Live Concert | 23 January 2027",
+    "alt": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag — Concerts",
     "ratio": "4:5"
   },
   "noctelle": {
     "title": "A. R. Rahman – Live in Hyderabad",
-    "category": "Live Concert, Music & Entertainment Experience",
+    "category": "Concerts",
     "description": "",
     "image": "ar-rahman-live-in-hyderabad.jpg",
-    "alt": "A. R. Rahman – Live in Hyderabad — Live Concert, Music & Entertainment Experience",
+    "alt": "A. R. Rahman – Live in Hyderabad — Concerts",
     "ratio": ""
   },
   "halvane": {
     "title": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
-    "category": "Live Concert, Artist Performance",
+    "category": "Concerts",
     "description": "",
     "image": "ilaiyaraaja-live-in-goa-square.jpg",
     "alt": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
@@ -101,15 +101,15 @@ export const WORK_PAGE_OVERRIDES = {
   },
   "corvelle": {
     "title": "The Beauty Spotlight",
-    "category": "Fashion, Pageantry",
+    "category": "Pageantry",
     "description": "",
     "image": "the-beauty-spotlight.jpg",
-    "alt": "The Beauty Spotlight — Fashion, Pageantry",
+    "alt": "The Beauty Spotlight — Pageantry",
     "ratio": ""
   },
   "ondessa": {
     "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
-    "category": "Cultural Celebration, Rain Dance & Live Music",
+    "category": "Festivals",
     "description": "",
     "image": "holi-bash-2022.jpg",
     "alt": "Holi Bash 2022 – The Ultimate Festival of Colours",
@@ -117,7 +117,7 @@ export const WORK_PAGE_OVERRIDES = {
   },
   "miravel": {
     "title": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
-    "category": "Live Concert, Music & Entertainment Experience",
+    "category": "Concerts",
     "description": "",
     "image": "ar-rahman-grand-concert-night.jpg",
     "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
@@ -125,15 +125,15 @@ export const WORK_PAGE_OVERRIDES = {
   },
   "ventara": {
     "title": "Maha Navratri Utsav 2022",
-    "category": "Cultural Celebration, Garba & Dandiya Night",
+    "category": "Festivals",
     "description": "",
     "image": "maha-navratri-utsav-2022.jpg",
-    "alt": "Maha Navratri Utsav 2022 — Cultural Celebration, Garba & Dandiya Night",
+    "alt": "Maha Navratri Utsav 2022 — Festivals",
     "ratio": ""
   },
   "ombrine": {
     "title": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
-    "category": "Cultural Performance, Classical Dance & Live Entertainment",
+    "category": "Festivals",
     "description": "",
     "image": "divine-rhythms-shiva.jpg",
     "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
@@ -141,50 +141,50 @@ export const WORK_PAGE_OVERRIDES = {
   },
   "lumarie": {
     "title": "Badminton Championship 2024 – Season 2",
-    "category": "Team Masshaw Strikers | TCEI Initiative",
+    "category": "Sports",
     "description": "",
     "image": "badminton-championship-2024-season-2.jpg",
-    "alt": "Badminton Championship 2024 – Season 2 — Team Masshaw Strikers | TCEI Initiative",
+    "alt": "Badminton Championship 2024 – Season 2 — Sports",
     "ratio": ""
   },
   "folienne": {
     "title": "The Grand Stage",
-    "category": "New Year Bash, Live Event Production & Stage Design",
+    "category": "Production",
     "description": "",
     "image": "wonderla-new-year-bash-stage.jpg",
-    "alt": "The Grand Stage — New Year Bash, Live Event Production & Stage Design",
+    "alt": "The Grand Stage — Production",
     "ratio": ""
   },
   "solenne": {
     "title": "The Grand Finale",
-    "category": "Event Celebration, Thank You & Live Entertainment",
+    "category": "Production",
     "description": "",
     "image": "the-grand-finale.jpg",
-    "alt": "The Grand Finale — Event Celebration, Thank You & Live Entertainment",
+    "alt": "The Grand Finale — Production",
     "ratio": ""
   },
   "blanchelle": {
     "title": "Asia’s Biggest New Year Bash 2023",
-    "category": "New Year Bash, Live Performances & DJ Entertainment",
+    "category": "Festivals",
     "description": "",
     "image": "new-year-bash-2023.jpg",
-    "alt": "Asia’s Biggest New Year Bash 2023 — New Year Bash, Live Performances & DJ Entertainment",
+    "alt": "Asia’s Biggest New Year Bash 2023 — Festivals",
     "ratio": ""
   },
   "olivane": {
     "title": "The Beauty Spotlight",
-    "category": "Femina Miss India Telangana 2027, Gifting Partner",
+    "category": "Pageantry",
     "description": "",
     "image": "femina-miss-india-telangana-2027.jpg",
-    "alt": "The Beauty Spotlight — Femina Miss India Telangana 2027, Gifting Partner",
+    "alt": "The Beauty Spotlight — Pageantry",
     "ratio": ""
   },
   "wonderla-live-event-production": {
     "title": "Wonderla Live Event Production",
-    "category": "Stage Setup, LED Displays & Technical Event Management",
+    "category": "Production",
     "description": "",
     "image": "wonderla-live-event-production.jpg",
-    "alt": "Wonderla Live Event Production — Stage Setup, LED Displays & Technical Event Management",
+    "alt": "Wonderla Live Event Production — Production",
     "ratio": "4:3"
   }
 };

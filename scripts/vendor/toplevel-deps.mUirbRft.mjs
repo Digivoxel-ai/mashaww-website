@@ -13803,7 +13803,7 @@ function Si() {
                                           scopeId: `BxTSBIIrd`,
                                           children: /*#__PURE__*/ d(er, {
                                             G_AaOBa69: `LinkedIn`,
-                                            GOyGT9Rwn: `https://www.linkedin.com`,
+                                            GOyGT9Rwn: `https://www.linkedin.com/in/masshaw-events-462543458/`,
                                             height: `100%`,
                                             id: `ZHyCBkg8v`,
                                             layoutId: `ZHyCBkg8v`,
@@ -15773,7 +15773,7 @@ function la() {
                                           scopeId: `gR4t78emg`,
                                           children: /*#__PURE__*/ d(er, {
                                             G_AaOBa69: `LinkedIn`,
-                                            GOyGT9Rwn: `https://www.linkedin.com`,
+                                            GOyGT9Rwn: `https://www.linkedin.com/in/masshaw-events-462543458/`,
                                             height: `100%`,
                                             id: `JGe6XMhOs`,
                                             layoutId: `JGe6XMhOs`,
