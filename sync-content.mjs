@@ -280,6 +280,14 @@ function mapRows(rows, overrides, includeDescription, cache) {
       });
     }
   }
+  if (includeDescription) {
+    const order = Object.keys(overrides);
+    mapped.sort((a, b) => {
+      const ia = a && a.kbOrhagx5 ? order.indexOf(a.kbOrhagx5) : -1;
+      const ib = b && b.kbOrhagx5 ? order.indexOf(b.kbOrhagx5) : -1;
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+  }
   cache.set(rows, mapped);
   return mapped;
 }

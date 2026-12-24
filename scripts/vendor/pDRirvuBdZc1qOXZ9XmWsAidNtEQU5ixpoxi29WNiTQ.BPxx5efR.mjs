@@ -1371,6 +1371,8 @@ function $() {
     const t1 = setTimeout(trigger, 60);
     const t2 = setTimeout(trigger, 280);
     const t3 = setTimeout(trigger, 650);
+    const t4 = setTimeout(trigger, 1100);
+    document.fonts?.ready?.then(trigger).catch(() => {});
     const imgs = [...document.querySelectorAll(".framer-sqjj8q img")];
     imgs.forEach((img) => {
       if (!img.complete) img.addEventListener("load", trigger, { once: true });
@@ -1379,6 +1381,7 @@ function $() {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      clearTimeout(t4);
     };
   }, []);
   return n(__applyWorkPageOverrides(Ce(e)));

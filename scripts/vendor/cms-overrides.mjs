@@ -89,7 +89,7 @@ export const WORK_PAGE_OVERRIDES = {
     "description": "",
     "image": "ar-rahman-live-in-hyderabad.jpg",
     "alt": "A. R. Rahman – Live in Hyderabad — Concerts",
-    "ratio": ""
+    "ratio": "4:5"
   },
   "halvane": {
     "title": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
@@ -97,23 +97,23 @@ export const WORK_PAGE_OVERRIDES = {
     "description": "",
     "image": "ilaiyaraaja-live-in-goa-square.jpg",
     "alt": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
-    "ratio": ""
+    "ratio": "4:5"
   },
-  "corvelle": {
+  "solenne": {
+    "title": "The Grand Finale",
+    "category": "Concerts",
+    "description": "",
+    "image": "the-grand-finale.jpg",
+    "alt": "The Grand Finale — Concerts",
+    "ratio": "4:5"
+  },
+  "olivane": {
     "title": "The Beauty Spotlight",
-    "category": "Pageantry",
+    "category": "Fashion",
     "description": "",
-    "image": "the-beauty-spotlight.jpg",
-    "alt": "The Beauty Spotlight — Pageantry",
-    "ratio": ""
-  },
-  "ondessa": {
-    "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
-    "category": "Festivals",
-    "description": "",
-    "image": "holi-bash-2022.jpg",
-    "alt": "Holi Bash 2022 – The Ultimate Festival of Colours",
-    "ratio": ""
+    "image": "femina-miss-india-telangana-2027.jpg",
+    "alt": "The Beauty Spotlight — Fashion",
+    "ratio": "4:5"
   },
   "miravel": {
     "title": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
@@ -121,23 +121,15 @@ export const WORK_PAGE_OVERRIDES = {
     "description": "",
     "image": "ar-rahman-grand-concert-night.jpg",
     "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
-    "ratio": ""
+    "ratio": "4:5"
   },
-  "ventara": {
-    "title": "Maha Navratri Utsav 2022",
-    "category": "Festivals",
+  "folienne": {
+    "title": "The Grand Stage",
+    "category": "Concerts",
     "description": "",
-    "image": "maha-navratri-utsav-2022.jpg",
-    "alt": "Maha Navratri Utsav 2022 — Festivals",
-    "ratio": ""
-  },
-  "ombrine": {
-    "title": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
-    "category": "Festivals",
-    "description": "",
-    "image": "divine-rhythms-shiva.jpg",
-    "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
-    "ratio": ""
+    "image": "wonderla-new-year-bash-stage.jpg",
+    "alt": "The Grand Stage — Concerts",
+    "ratio": "4:3"
   },
   "lumarie": {
     "title": "Badminton Championship 2024 – Season 2",
@@ -145,23 +137,15 @@ export const WORK_PAGE_OVERRIDES = {
     "description": "",
     "image": "badminton-championship-2024-season-2.jpg",
     "alt": "Badminton Championship 2024 – Season 2 — Sports",
-    "ratio": ""
+    "ratio": "4:3"
   },
-  "folienne": {
-    "title": "The Grand Stage",
-    "category": "Production",
+  "corvelle": {
+    "title": "The Beauty Spotlight",
+    "category": "Fashion",
     "description": "",
-    "image": "wonderla-new-year-bash-stage.jpg",
-    "alt": "The Grand Stage — Production",
-    "ratio": ""
-  },
-  "solenne": {
-    "title": "The Grand Finale",
-    "category": "Production",
-    "description": "",
-    "image": "the-grand-finale.jpg",
-    "alt": "The Grand Finale — Production",
-    "ratio": ""
+    "image": "the-beauty-spotlight.jpg",
+    "alt": "The Beauty Spotlight — Fashion",
+    "ratio": "4:3"
   },
   "blanchelle": {
     "title": "Asia’s Biggest New Year Bash 2023",
@@ -169,22 +153,38 @@ export const WORK_PAGE_OVERRIDES = {
     "description": "",
     "image": "new-year-bash-2023.jpg",
     "alt": "Asia’s Biggest New Year Bash 2023 — Festivals",
-    "ratio": ""
+    "ratio": "4:3"
   },
-  "olivane": {
-    "title": "The Beauty Spotlight",
-    "category": "Pageantry",
+  "ventara": {
+    "title": "Maha Navratri Utsav 2022",
+    "category": "Festivals",
     "description": "",
-    "image": "femina-miss-india-telangana-2027.jpg",
-    "alt": "The Beauty Spotlight — Pageantry",
-    "ratio": ""
+    "image": "maha-navratri-utsav-2022.jpg",
+    "alt": "Maha Navratri Utsav 2022 — Festivals",
+    "ratio": "4:3"
+  },
+  "ombrine": {
+    "title": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
+    "category": "Festivals",
+    "description": "",
+    "image": "divine-rhythms-shiva.jpg",
+    "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
+    "ratio": "4:3"
+  },
+  "ondessa": {
+    "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
+    "category": "Festivals",
+    "description": "",
+    "image": "holi-bash-2022.jpg",
+    "alt": "Holi Bash 2022 – The Ultimate Festival of Colours",
+    "ratio": "4:3"
   },
   "wonderla-live-event-production": {
     "title": "Wonderla Live Event Production",
-    "category": "Production",
+    "category": "Concerts",
     "description": "",
     "image": "wonderla-live-event-production.jpg",
-    "alt": "Wonderla Live Event Production — Production",
+    "alt": "Wonderla Live Event Production — Concerts",
     "ratio": "4:3"
   }
 };
@@ -267,6 +267,14 @@ function mapRows(rows, overrides, includeDescription, cache) {
           : [],
       });
     }
+  }
+  if (includeDescription) {
+    const order = Object.keys(overrides);
+    mapped.sort((a, b) => {
+      const ia = a && a.kbOrhagx5 ? order.indexOf(a.kbOrhagx5) : -1;
+      const ib = b && b.kbOrhagx5 ? order.indexOf(b.kbOrhagx5) : -1;
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
   }
   cache.set(rows, mapped);
   return mapped;

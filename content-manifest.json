@@ -91,6 +91,7 @@
       "category": "Concerts",
       "description": "",
       "image": "ar-rahman-live-in-hyderabad.jpg",
+      "ratio": "4:5",
       "alt": "A. R. Rahman – Live in Hyderabad — Concerts"
     },
     {
@@ -100,25 +101,28 @@
       "category": "Concerts",
       "description": "",
       "image": "ilaiyaraaja-live-in-goa-square.jpg",
+      "ratio": "4:5",
       "alt": "Ilaiyaraaja – Live in Goa | A Musical Celebration"
     },
     {
-      "id": "work-4",
-      "slug": "corvelle",
-      "title": "The Beauty Spotlight",
-      "category": "Pageantry",
+      "id": "work-11",
+      "slug": "solenne",
+      "title": "The Grand Finale",
+      "category": "Concerts",
       "description": "",
-      "image": "the-beauty-spotlight.jpg",
-      "alt": "The Beauty Spotlight — Pageantry"
+      "image": "the-grand-finale.jpg",
+      "ratio": "4:5",
+      "alt": "The Grand Finale — Concerts"
     },
     {
-      "id": "work-5",
-      "slug": "ondessa",
-      "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
-      "category": "Festivals",
+      "id": "work-13",
+      "slug": "olivane",
+      "title": "The Beauty Spotlight",
+      "category": "Fashion",
       "description": "",
-      "image": "holi-bash-2022.jpg",
-      "alt": "Holi Bash 2022 – The Ultimate Festival of Colours"
+      "image": "femina-miss-india-telangana-2027.jpg",
+      "ratio": "4:5",
+      "alt": "The Beauty Spotlight — Fashion"
     },
     {
       "id": "work-6",
@@ -127,7 +131,48 @@
       "category": "Concerts",
       "description": "",
       "image": "ar-rahman-grand-concert-night.jpg",
+      "ratio": "4:5",
       "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night"
+    },
+    {
+      "id": "work-10",
+      "slug": "folienne",
+      "title": "The Grand Stage",
+      "category": "Concerts",
+      "description": "",
+      "image": "wonderla-new-year-bash-stage.jpg",
+      "ratio": "4:3",
+      "alt": "The Grand Stage — Concerts"
+    },
+    {
+      "id": "work-9",
+      "slug": "lumarie",
+      "title": "Badminton Championship 2024 – Season 2",
+      "category": "Sports",
+      "description": "",
+      "image": "badminton-championship-2024-season-2.jpg",
+      "ratio": "4:3",
+      "alt": "Badminton Championship 2024 – Season 2 — Sports"
+    },
+    {
+      "id": "work-4",
+      "slug": "corvelle",
+      "title": "The Beauty Spotlight",
+      "category": "Fashion",
+      "description": "",
+      "image": "the-beauty-spotlight.jpg",
+      "ratio": "4:3",
+      "alt": "The Beauty Spotlight — Fashion"
+    },
+    {
+      "id": "work-12",
+      "slug": "blanchelle",
+      "title": "Asia’s Biggest New Year Bash 2023",
+      "category": "Festivals",
+      "description": "",
+      "image": "new-year-bash-2023.jpg",
+      "ratio": "4:3",
+      "alt": "Asia’s Biggest New Year Bash 2023 — Festivals"
     },
     {
       "id": "work-7",
@@ -136,6 +181,7 @@
       "category": "Festivals",
       "description": "",
       "image": "maha-navratri-utsav-2022.jpg",
+      "ratio": "4:3",
       "alt": "Maha Navratri Utsav 2022 — Festivals"
     },
     {
@@ -145,62 +191,28 @@
       "category": "Festivals",
       "description": "",
       "image": "divine-rhythms-shiva.jpg",
+      "ratio": "4:3",
       "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva"
     },
     {
-      "id": "work-9",
-      "slug": "lumarie",
-      "title": "Badminton Championship 2024 – Season 2",
-      "category": "Sports",
-      "description": "",
-      "image": "badminton-championship-2024-season-2.jpg",
-      "alt": "Badminton Championship 2024 – Season 2 — Sports"
-    },
-    {
-      "id": "work-10",
-      "slug": "folienne",
-      "title": "The Grand Stage",
-      "category": "Production",
-      "description": "",
-      "image": "wonderla-new-year-bash-stage.jpg",
-      "alt": "The Grand Stage — Production"
-    },
-    {
-      "id": "work-11",
-      "slug": "solenne",
-      "title": "The Grand Finale",
-      "category": "Production",
-      "description": "",
-      "image": "the-grand-finale.jpg",
-      "alt": "The Grand Finale — Production"
-    },
-    {
-      "id": "work-12",
-      "slug": "blanchelle",
-      "title": "Asia’s Biggest New Year Bash 2023",
+      "id": "work-5",
+      "slug": "ondessa",
+      "title": "Holi Bash 2022 – The Ultimate Festival of Colours",
       "category": "Festivals",
       "description": "",
-      "image": "new-year-bash-2023.jpg",
-      "alt": "Asia’s Biggest New Year Bash 2023 — Festivals"
-    },
-    {
-      "id": "work-13",
-      "slug": "olivane",
-      "title": "The Beauty Spotlight",
-      "category": "Pageantry",
-      "description": "",
-      "image": "femina-miss-india-telangana-2027.jpg",
-      "alt": "The Beauty Spotlight — Pageantry"
+      "image": "holi-bash-2022.jpg",
+      "ratio": "4:3",
+      "alt": "Holi Bash 2022 – The Ultimate Festival of Colours"
     },
     {
       "id": "work-14",
       "slug": "wonderla-live-event-production",
       "title": "Wonderla Live Event Production",
-      "category": "Production",
+      "category": "Concerts",
       "description": "",
       "image": "wonderla-live-event-production.jpg",
       "ratio": "4:3",
-      "alt": "Wonderla Live Event Production — Production"
+      "alt": "Wonderla Live Event Production — Concerts"
     }
   ]
 }
