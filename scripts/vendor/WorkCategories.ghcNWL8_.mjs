@@ -667,7 +667,7 @@ function Ae(e, t, n) {
     for (let t of s) t[e] && c.push(t[e]);
   let l = n ? `` : Y(),
     u = parseFloat(getComputedStyle(i[0]).rowGap) || 0,
-    d = i[0].offsetWidth,
+    d = h.innerWidth < 810 ? Math.min(i[0].offsetWidth || r.clientWidth, r.clientWidth || h.innerWidth - 32) : i[0].offsetWidth,
     f = i.map((e) => e.offsetLeft),
     p = t;
   (e.taken || ((e.taken = !0), (r.style.height = r.offsetHeight + `px`)),
@@ -721,16 +721,16 @@ function B(e, t) {
   let n = X.get(e);
   n || ((n = { grid: e, taken: !1, ro: null, raf: 0, width: 0 }), X.set(e, n));
   let r = n;
+  (!r.ro &&
+    typeof ResizeObserver < `u` &&
+    ((r.width = e.offsetWidth),
+    (r.ro = new ResizeObserver(() => {
+      e.offsetWidth !== r.width && ((r.width = e.offsetWidth), B(e, !0));
+    })),
+    r.ro.observe(e)),
   (r.taken || Y()) &&
-    (!r.ro &&
-      typeof ResizeObserver < `u` &&
-      ((r.width = e.offsetWidth),
-      (r.ro = new ResizeObserver(() => {
-        e.offsetWidth !== r.width && ((r.width = e.offsetWidth), B(e, !0));
-      })),
-      r.ro.observe(e)),
-    cancelAnimationFrame(r.raf),
-    (r.raf = requestAnimationFrame(() => ke(r, t))));
+    (cancelAnimationFrame(r.raf),
+    (r.raf = requestAnimationFrame(() => ke(r, t)))));
 }
 function je(e) {
   return function (t) {
