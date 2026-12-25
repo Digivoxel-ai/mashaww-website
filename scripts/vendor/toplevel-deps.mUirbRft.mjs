@@ -13663,11 +13663,12 @@ function Si() {
                                         layoutDependency: g,
                                         layoutId: `F0IuwuWlC-container`,
                                         nodeId: `F0IuwuWlC`,
+                                        onClickCapture: () => be?.(),
                                         rendersWithMotion: !0,
                                         scopeId: `BxTSBIIrd`,
                                         children: /*#__PURE__*/ d(er, {
                                           G_AaOBa69: `Start a project`,
-                                          GOyGT9Rwn: `./contact`,
+                                          GOyGT9Rwn: `/contact`,
                                           height: `100%`,
                                           id: `F0IuwuWlC`,
                                           layoutId: `F0IuwuWlC`,
