@@ -65,7 +65,7 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
         FOiDDXKN2: a,
         mjimInFZY: a,
         niqSIuNN8: a,
-        Nx03CcVnU: a,
+        Nx03CcVnU: i,
         UsOKlhnXA: a,
         vitrpl4WO: a,
       }[e] ?? {};
@@ -370,7 +370,7 @@ function $() {
       (G = {
         Nx03CcVnU: {
           elements: {},
-          page: pageWithFooter(() => import(`./5_28-1dCEwX3qAqF4JF-jNKILVOKFsrMpYcoDbL5FVs.Dd9snOZl.mjs`)),
+          page: S(() => import(`./5_28-1dCEwX3qAqF4JF-jNKILVOKFsrMpYcoDbL5FVs.Dd9snOZl.mjs`)),
           path: `/`,
         },
         augiA20Il: {

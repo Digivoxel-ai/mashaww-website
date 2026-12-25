@@ -37,51 +37,14 @@ const output = template.slice(0, startIndex) + "\n" + rootTag + markup + "</div>
 // Keep existing page exports intact and sync each footer with its route's
 // rendered layout, including Framer's active-link attributes.
 const footerPattern = /<footer\b[\s\S]*?<\/footer>/;
-const footerArrowPattern = /<svg id="1175957644"[^>]*>[\s\S]*?<\/svg>/;
-const footerArrow = template.match(footerArrowPattern)?.[0];
 const framerStyles = template.match(/<style data-framer-css-ssr-minified[^>]*>([\s\S]*?)<\/style>/)?.[1];
 const footerButtonStyles = framerStyles?.match(/\.framer-R0KT0[^{}]*\{[^{}]+\}/g)?.join("\n");
-if (!footerArrow || !footerButtonStyles) {
-  throw new Error("Could not find the exported footer button styles and arrow.");
-}
-
-function updateHomeFooter(html, footer) {
-  const spacer = '<div class="framer-ihe6u3"></div>';
-  const svgTemplates = /<div id="svg-templates"[^>]*>/;
-  if (!html.includes(spacer) || !svgTemplates.test(html) || !html.includes("</head>")) {
-    throw new Error("Could not find the Home footer mount and asset containers.");
-  }
-
-  const newline = html.includes("\r\n") ? "\r\n" : "\n";
-  let updated = footerPattern.test(html)
-    ? html.replace(footerPattern, () => footer)
-    : html.replace(spacer, () => spacer + footer);
-  if (!footerArrowPattern.test(updated)) {
-    updated = updated.replace(svgTemplates, (tag) => tag + newline + footerArrow);
-  }
-
-  const link = '<link rel="stylesheet" href="/styles/site-footer.css">';
-  if (!updated.includes(link)) {
-    const footerHead = [
-      link,
-      "<script>",
-      "  if (document.fonts) {",
-      "    Promise.allSettled([",
-      `      document.fonts.load('500 16px "About Inter Display"'),`,
-      `      document.fonts.load('600 16px "About Inter Display"'),`,
-      "    ]);",
-      "  }",
-      "</script>",
-      "</head>",
-    ].join(newline);
-    updated = updated.replace("</head>", () => footerHead);
-  }
-  return updated;
+if (!footerButtonStyles) {
+  throw new Error("Could not find the exported footer button styles.");
 }
 
 const footerPages = [];
 for (const [page, routeId] of [
-  ["index", "Nx03CcVnU"],
   ["work", "niqSIuNN8"],
   ["contact", "vitrpl4WO"],
   ["journal", "UsOKlhnXA"],
@@ -90,12 +53,10 @@ for (const [page, routeId] of [
   const html = readFileSync(path, "utf8");
   const footer = (await renderRoute(routeId)).match(footerPattern)?.[0];
   if (!footer?.includes("masshaw-site-footer") || footer.includes("<!--$!-->") ||
-      (page !== "index" && !footerPattern.test(html))) {
+      !footerPattern.test(html)) {
     throw new Error(`Could not sync the ${page} footer.`);
   }
-  const updated = page === "index"
-    ? updateHomeFooter(html, footer)
-    : html.replace(footerPattern, () => footer);
+  const updated = html.replace(footerPattern, () => footer);
   footerPages.push([path, html, updated]);
 }
 
