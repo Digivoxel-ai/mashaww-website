@@ -657,6 +657,7 @@ function M(e) {
             let v = null,
               b = U[t].video;
             if (b && !de && !s.matches) {
+              g.style.display = `none`;
               ((v = document.createElement(`video`)),
                 (v.muted = !0),
                 (v.loop = !0),
@@ -664,16 +665,16 @@ function M(e) {
                 v.setAttribute(`muted`, ``),
                 v.setAttribute(`playsinline`, ``),
                 v.setAttribute(`aria-hidden`, `true`),
-                (v.preload = `none`),
-                (v.poster = y(c[t], 1200)),
+                (v.preload = `auto`),
                 (v.src = b),
-                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;pointer-events:none`));
+                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .5s ease;pointer-events:none`));
               let e = v;
               (e.addEventListener(`playing`, () => {
                 e.style.opacity = `1`;
               }),
                 e.addEventListener(`error`, () => {
-                  ((e.style.transition = `none`),
+                  ((g.style.opacity = `1`),
+                    (e.style.transition = `none`),
                     (e.style.opacity = `0`),
                     (e.style.display = `none`));
                   let t = Be.find((t) => t.vid === e);
@@ -2357,7 +2358,8 @@ function ce(e) {
                   })
                 ),
                 P = null;
-              i.image &&
+              (!i.video || he) &&
+                i.image &&
                 i.image.src &&
                 ((P = document.createElement(`img`)),
                 (P.src = y(i.image.src, 1024)),
@@ -2378,7 +2380,8 @@ function ce(e) {
                 ((e.muted = !0),
                   (e.loop = !0),
                   (e.playsInline = !0),
-                  (e.preload = `none`),
+                  (e.preload = `auto`),
+                  (e.src = i.video),
                   e.setAttribute(`muted`, ``),
                   e.setAttribute(`playsinline`, ``),
                   e.setAttribute(`aria-hidden`, `true`),
@@ -2389,7 +2392,7 @@ function ce(e) {
                     width: `100%`,
                     height: `100%`,
                     objectFit: `cover`,
-                    opacity: `0`,
+                    opacity: `1`,
                     transition: `opacity .6s ease`,
                     pointerEvents: `none`,
                   }),
@@ -2752,7 +2755,7 @@ function ce(e) {
               n.src ||= R[Y.indexOf(e)].video || ``;
               let t = n.play();
               t && t.catch(() => {});
-            } else ((n.style.opacity = `0`), n.paused || n.pause());
+            } else n.paused || n.pause();
           }
         },
         tt = (e, t, n) => {

@@ -3,42 +3,47 @@
     {
       "id": "card-1",
       "slug": "velmora",
-      "title": "The Grand Stage",
-      "category": "Outdoor Event Production, Stage Setup",
+      "title": "Masshaw Live Showcase",
+      "category": "Live Concerts, Mega Productions",
       "image": "the-grand-stage.jpg",
-      "alt": "The Grand Stage — Outdoor Event Production, Stage Setup"
+      "video": "the-grand-stage.mp4",
+      "alt": "Masshaw Live Showcase — Live Concerts, Mega Productions"
     },
     {
       "id": "card-2",
       "slug": "noctelle",
       "title": "The Unstoppable Tour",
-      "category": "Live Concert, Artist Performance",
+      "category": "Shreya Ghoshal Live in Concert",
       "image": "unstoppable-tour.jpg",
-      "alt": "The Unstoppable Tour — Live Concert, Artist Performance"
+      "video": "unstoppable-tour.mp4",
+      "alt": "The Unstoppable Tour — Shreya Ghoshal Live in Concert"
     },
     {
       "id": "card-3",
       "slug": "halvane",
-      "title": "Midnight Frequency",
-      "category": "New Year Bash, DJ Entertainment",
+      "title": "Ilaiyaraaja Live in Concert",
+      "category": "Maestro’s Musical Celebration",
       "image": "midnight-frequency.jpg",
-      "alt": "Midnight Frequency — New Year Bash, DJ Entertainment"
+      "video": "midnight-frequency.mp4",
+      "alt": "Ilaiyaraaja Live in Concert — Maestro’s Musical Celebration"
     },
     {
       "id": "card-4",
       "slug": "corvelle",
-      "title": "The Beauty Spotlight",
-      "category": "Fashion, Pageantry",
+      "title": "A. R. Rahman Live",
+      "category": "Stadium Concert Experience",
       "image": "the-beauty-spotlight.jpg",
-      "alt": "The Beauty Spotlight — Fashion, Pageantry"
+      "video": "the-beauty-spotlight.mp4",
+      "alt": "A. R. Rahman Live — Stadium Concert Experience"
     },
     {
       "id": "card-5",
       "slug": "ondessa",
-      "title": "Maestro by the Coast",
-      "category": "Live Music, Concert Experience",
+      "title": "Shreya Ghoshal Live",
+      "category": "Live Vocal Performance",
       "image": "maestro-by-the-coast.jpg",
-      "alt": "Maestro by the Coast — Live Music, Concert Experience"
+      "video": "maestro-by-the-coast.mp4",
+      "alt": "Shreya Ghoshal Live — Live Vocal Performance"
     },
     {
       "id": "card-6",
@@ -61,18 +66,20 @@
     {
       "id": "card-7",
       "slug": "ventara",
-      "title": "The Masshaw Identity",
-      "category": "Brand Identity, Events & Experiences",
+      "title": "Ilaiyaraaja – Live in Goa",
+      "category": "Orchestral Concert Production",
       "image": "masshaw-identity-card.jpg",
-      "alt": "The Masshaw Identity — Brand Identity, Events & Experiences"
+      "video": "masshaw-identity.mp4",
+      "alt": "Ilaiyaraaja – Live in Goa — Orchestral Concert Production"
     },
     {
       "id": "card-8",
       "slug": "ombrine",
-      "title": "Rhythms of Navratri",
-      "category": "Cultural Celebration, Garba",
+      "title": "Shreya Ghoshal – The Unstoppable",
+      "category": "All Hearts Tour, Live on Stage",
       "image": "rhythms-of-navratri.jpg",
-      "alt": "Rhythms of Navratri — Cultural Celebration, Garba"
+      "video": "rhythms-of-navratri.mp4",
+      "alt": "Shreya Ghoshal – The Unstoppable — All Hearts Tour, Live on Stage"
     }
   ],
   "workCards": [
