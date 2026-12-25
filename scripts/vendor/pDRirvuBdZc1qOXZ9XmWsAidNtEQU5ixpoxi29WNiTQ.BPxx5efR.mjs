@@ -1367,7 +1367,12 @@ function $() {
       })),
       (kn = ({ query: e, pageSize: t, children: n }) => {
   __useEffect(() => {
-    document.documentElement.setAttribute("data-work-ready", "1");
+    let cancelled = false;
+    const r1 = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!cancelled) document.documentElement.setAttribute("data-work-ready", "1");
+      });
+    });
     const trigger = () => window.dispatchEvent(new Event("resize"));
     const t1 = setTimeout(trigger, 60);
     const t2 = setTimeout(trigger, 280);
@@ -1379,6 +1384,8 @@ function $() {
       if (!img.complete) img.addEventListener("load", trigger, { once: true });
     });
     return () => {
+      cancelled = true;
+      cancelAnimationFrame(r1);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
