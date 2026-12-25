@@ -161,9 +161,7 @@ function $() {
         let i = ne(null),
           o = r ?? i;
         const enquiry = useEnquirySubmission();
-        const introText = enquiry.available
-          ? intro
-          : `${intro}\nOnline submission is temporarily unavailable.`;
+        const introText = intro;
         te();
         let { activeLocale: l, contentLocale: d, setLocale: re } = oe();
         le();
