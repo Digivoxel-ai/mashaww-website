@@ -6,7 +6,7 @@ function t(e, t) {
       { hash: `1su9ob4`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `bviher`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Notes from the studio bench: how we write, cut, print and film the identities we make.`,
+    description: `Notes from MASSHAW LIVE production: stage design, lighting architecture, and experiential craft.`,
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-7PA13`,
