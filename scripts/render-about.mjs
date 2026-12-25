@@ -56,7 +56,7 @@ for (const [page, routeId] of [
   const html = readFileSync(path, "utf8");
   const rendered = await renderRoute(routeId);
   const nav = rendered.match(navPattern)?.[0];
-  if (!nav?.includes("masshaw-nav-bar") || !navPattern.test(html)) {
+  if (!nav?.includes("framer-eTe84") || !navPattern.test(html)) {
     throw new Error(`Could not sync the ${page} navigation.`);
   }
   let updated = html.replace(navPattern, () => nav);

@@ -1,6 +1,5 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
 import { FooterStageName } from "../stage-footer.mjs";
-import { SiteNavigation } from "../site-navigation.mjs";
 import {
   D as t,
   F as n,
@@ -11116,30 +11115,28 @@ function gn(e) {
       if (i) return;
       let e = u.current,
         t = () => vn(l.current.sag ?? 0.06) * Math.min(1, (0.8 * e.W) / Math.max(1, e.H)),
-        n = (n) => {
-          let r = t(),
-            i = (2 * n) / e.W - 1,
-            a = yn(vn((e.q - r * i * i) / (1 - r)));
-          return (e.dir > 0 ? a : 1 - a) * (e.H + 4);
-        },
         r = () => {
-          let t = c.current;
-          if (!t || !e.W) return;
-          let r = [],
-            i = !0,
-            a = !0;
-          for (let t = 48; t >= 0; t--) {
-            let o = (e.W * t) / 48,
-              s = n(o);
-            (s > 0.5 && (i = !1),
-              s < e.H + 2 && (a = !1),
-              r.push(`${o.toFixed(1)},${s.toFixed(1)}`));
+          let path = c.current;
+          if (!path || !e.W) return;
+          let next;
+          if (e.q >= 1) {
+            next = e.dir > 0 ? `M0,0 H${e.W} V${e.H + 4} H0 Z` : ``;
+          } else {
+            const sag = t(), inv = 1 / (1 - sag), height = e.H + 4;
+            const points = [];
+            let empty = !0, full = !0;
+            for (let k = 48; k >= 0; k--) {
+              const x = (e.W * k) / 48;
+              const normalized = (2 * k) / 48 - 1;
+              const progress = yn(vn((e.q - sag * normalized * normalized) * inv));
+              const y = (e.dir > 0 ? progress : 1 - progress) * height;
+              if (y > 0.5) empty = !1;
+              if (y < e.H + 2) full = !1;
+              points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+            }
+            next = empty ? `` : full ? `M0,0 H${e.W} V${e.H + 4} H0 Z` : `M0,0 L${e.W},0 L${points.join(` L`)} Z`;
           }
-          i
-            ? t.setAttribute(`d`, ``)
-            : a
-              ? t.setAttribute(`d`, `M0,0 H${e.W} V${e.H + 4} H0 Z`)
-              : t.setAttribute(`d`, `M0,0 L${e.W},0 L${r.join(` L`)} Z`);
+          if (path.getAttribute(`d`) !== next) path.setAttribute(`d`, next);
         },
         s = () => {
           let t = a.current,
@@ -11155,7 +11152,7 @@ function gn(e) {
         d = (t) => {
           e.raf = 0;
           let n = l.current,
-            i = Math.min(0.05, (t - e.last) / 1e3);
+            i = Math.max(0, (t - e.last) / 1e3);
           ((e.last = t),
             (e.q = vn(e.q + i / Math.max(0.05, e.dir > 0 ? n.openTime : n.closeTime))),
             r(),
@@ -12724,7 +12721,7 @@ function Pr() {
       }),
       (Er = { delay: 0.475, duration: 0.14, ease: [0.4, 0, 0.2, 1], type: `tween` }),
       (Dr = { delay: 0.51, duration: 0.14, ease: [0.4, 0, 0.2, 1], type: `tween` }),
-      (Or = { delay: 0.545, duration: 0.14, ease: [0.4, 0, 0.2, 1], type: `tween` }),
+      (Or = { delay: 0.51, duration: 0.14, ease: [0.4, 0, 0.2, 1], type: `tween` }),
       (kr = { Hidden: `UdxbNffKc`, Shown: `XlWtiHejt` }),
       (Ar = x.create(n)),
       (jr = ({ click: e, height: t, id: n, width: r, ...i }) => ({
@@ -12802,7 +12799,7 @@ function Pr() {
                               y:
                                 (s?.y || 0) +
                                 0 +
-                                (((s?.height || 258) - 0 - 256) / 2 + 0 + 0) +
+                                (((s?.height || 194) - 0 - 192) / 2 + 0 + 0) +
                                 0 +
                                 0,
                               children: /*#__PURE__*/ d(b, {
@@ -12847,7 +12844,7 @@ function Pr() {
                               y:
                                 (s?.y || 0) +
                                 0 +
-                                (((s?.height || 258) - 0 - 256) / 2 + 0 + 0) +
+                                (((s?.height || 194) - 0 - 192) / 2 + 0 + 0) +
                                 0 +
                                 64,
                               children: /*#__PURE__*/ d(b, {
@@ -12879,51 +12876,6 @@ function Pr() {
                         }),
                       }),
                       /*#__PURE__*/ d(Tr, {
-                        value: Dr,
-                        ...hr({ UdxbNffKc: { value: wr } }, ie, se),
-                        children: /*#__PURE__*/ d(ue, {
-                          links: [
-                            { href: { webPageId: `UsOKlhnXA` }, implicitPathVariables: void 0 },
-                            { href: { webPageId: `UsOKlhnXA` }, implicitPathVariables: void 0 },
-                          ],
-                          children: (e) =>
-                            /*#__PURE__*/ d(_, {
-                              height: 64,
-                              y:
-                                (s?.y || 0) +
-                                0 +
-                                (((s?.height || 258) - 0 - 256) / 2 + 0 + 0) +
-                                0 +
-                                128,
-                              children: /*#__PURE__*/ d(b, {
-                                className: `framer-18nk2he-container`,
-                                layoutDependency: pe,
-                                layoutId: `dKnN9Tqih-container`,
-                                nodeId: `dKnN9Tqih`,
-                                rendersWithMotion: !0,
-                                scopeId: `qtlFJDZt9`,
-                                style: { opacity: 0.99 },
-                                variants: { UdxbNffKc: { opacity: 0 } },
-                                children: /*#__PURE__*/ d(pr, {
-                                  gKarjNO9b: e[0],
-                                  height: `100%`,
-                                  id: `dKnN9Tqih`,
-                                  layoutId: `dKnN9Tqih`,
-                                  plHDvtsxT: `Journal`,
-                                  RRHNMAX9Y: ge,
-                                  variant: Cr(`S3xxCDZkR`),
-                                  width: `100%`,
-                                  ...hr(
-                                    { UdxbNffKc: { gKarjNO9b: e[1], variant: Cr(`ST0QxVi0V`) } },
-                                    ie,
-                                    se
-                                  ),
-                                }),
-                              }),
-                            }),
-                        }),
-                      }),
-                      /*#__PURE__*/ d(Tr, {
                         value: Or,
                         ...hr({ UdxbNffKc: { value: wr } }, ie, se),
                         children: /*#__PURE__*/ d(ue, {
@@ -12937,9 +12889,9 @@ function Pr() {
                               y:
                                 (s?.y || 0) +
                                 0 +
-                                (((s?.height || 258) - 0 - 256) / 2 + 0 + 0) +
+                                (((s?.height || 194) - 0 - 192) / 2 + 0 + 0) +
                                 0 +
-                                192,
+                                128,
                               children: /*#__PURE__*/ d(b, {
                                 className: `framer-1avqb2u-container`,
                                 layoutDependency: pe,
@@ -12979,12 +12931,12 @@ function Pr() {
           `.framer-0frwu.framer-1osvdqo, .framer-0frwu .framer-1osvdqo { display: block; }`,
           `.framer-0frwu.framer-gyqk57 { align-content: center; align-items: center; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: center; padding: 0px; position: relative; width: min-content; }`,
           `.framer-0frwu .framer-1thuxsq { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: center; padding: 0px; position: relative; width: min-content; }`,
-          `.framer-0frwu .framer-16xoxge-container, .framer-0frwu .framer-1ic6bm2-container, .framer-0frwu .framer-18nk2he-container, .framer-0frwu .framer-1avqb2u-container { flex: none; height: auto; position: relative; width: auto; }`,
+          `.framer-0frwu .framer-16xoxge-container, .framer-0frwu .framer-1ic6bm2-container, .framer-0frwu .framer-1avqb2u-container { flex: none; height: auto; position: relative; width: auto; }`,
         ],
         `framer-0frwu`
       )),
       (Nr.displayName = `Menu Links`),
-      (Nr.defaultProps = { height: 258, width: 236 }),
+      (Nr.defaultProps = { height: 194, width: 236 }),
       se(Nr, {
         variant: {
           options: [`XlWtiHejt`, `UdxbNffKc`],
@@ -13157,6 +13109,25 @@ var Yr,
   yi,
   bi,
   xi;
+function useMenuLock(open, ref, variant, setVariant) {
+  s(() => {
+    if (!open || !ref.current?.getClientRects().length || typeof document === `undefined`) return;
+    const html = document.documentElement;
+    const overflow = html.style.overflow;
+    html.style.overflow = `hidden`;
+    const keydown = event => {
+      if (event.key !== `Escape`) return;
+      event.preventDefault();
+      setVariant(variant === `xrkJB1sIY` ? `eKv87XjMK` : `hl_s2QU2P`);
+      ref.current?.querySelector(`.framer-123yq9l`)?.focus();
+    };
+    document.addEventListener(`keydown`, keydown);
+    return () => {
+      html.style.overflow = overflow;
+      document.removeEventListener(`keydown`, keydown);
+    };
+  }, [open, variant, ref, setVariant]);
+}
 function Si() {
   return (Si = e(() => {
     (c(),
@@ -13268,7 +13239,13 @@ function Si() {
           Ee = ge(async (...e) => {
             fe(`bmOvtQkK0`);
           }),
-          Oe = () => ![`bmOvtQkK0`, `xrkJB1sIY`, `eKv87XjMK`].includes(m);
+          Oe = () => ![`bmOvtQkK0`, `xrkJB1sIY`, `eKv87XjMK`].includes(m),
+          menuOpen = m === `XIPUtoqnv` || m === `xrkJB1sIY`;
+        // Keep the underlying page still while the original curtain is open.
+        // Only the active responsive instance can acquire the scroll lock.
+        // A layout effect is not necessary; the state is unchanged in SSR.
+        // Note: imported React effect is aliased below because this scope's s is contentLocale.
+        useMenuLock(menuOpen, i, m, fe);
         return (
           me(m, { eKv87XjMK: ye, hl_s2QU2P: ve }),
           /*#__PURE__*/ d(Ne, {
@@ -13292,6 +13269,7 @@ function Si() {
                   ...ie,
                   ...ce,
                   className: le(he, `framer-3k9y02`, ee, oe),
+                  "aria-label": `Main navigation`,
                   "data-framer-name": `Open`,
                   layoutDependency: g,
                   layoutId: `XIPUtoqnv`,
@@ -13523,7 +13501,8 @@ function Si() {
                             }),
                             /*#__PURE__*/ d(x.div, {
                               className: `framer-123yq9l`,
-                              "aria-label": `Toggle menu`,
+                              "aria-label": menuOpen ? `Close menu` : `Open menu`,
+                              "aria-expanded": menuOpen,
                               "data-framer-name": `Menu`,
                               "data-highlight": !0,
                               layoutDependency: g,
@@ -13588,6 +13567,8 @@ function Si() {
                     /*#__PURE__*/ f(x.div, {
                       className: `framer-ike6yu`,
                       "data-framer-name": `Wall`,
+                      inert: menuOpen ? void 0 : ``,
+                      "aria-hidden": !menuOpen,
                       layoutDependency: g,
                       layoutId: `FLZdvqT31`,
                       children: [
@@ -13601,8 +13582,8 @@ function Si() {
                             layoutId: `owRsXKJXI`,
                             children: [
                               /*#__PURE__*/ d(_, {
-                                height: 258,
-                                y: (l?.y || 0) + 375,
+                                height: 194,
+                                y: (l?.y || 0) + 407,
                                 ...Jr(
                                   {
                                     bmOvtQkK0: { y: void 0 },
@@ -13695,32 +13676,6 @@ function Si() {
                                         }),
                                       }),
                                     }),
-                                    Oe() &&
-                                      /*#__PURE__*/ d(ae, {
-                                        __fromCanvasComponent: !0,
-                                        children: /*#__PURE__*/ d(n, {
-                                          children: /*#__PURE__*/ d(x.p, {
-                                            className: `framer-styles-preset-16vyte9`,
-                                            "data-styles-preset": `Ux8syKjd1`,
-                                            dir: `auto`,
-                                            style: {
-                                              "--framer-text-alignment": `start`,
-                                              "--framer-text-color": `var(--extracted-r6o4lv, var(--token-1c54820c-3b59-45d8-bc0a-d96f56d72dd2))`,
-                                            },
-                                            children: `Monday to Friday`,
-                                          }),
-                                        }),
-                                        className: `framer-1sew1mo`,
-                                        fonts: [`Inter`],
-                                        layoutDependency: g,
-                                        layoutId: `jQanJVMeb`,
-                                        style: {
-                                          "--extracted-r6o4lv": `var(--token-1c54820c-3b59-45d8-bc0a-d96f56d72dd2)`,
-                                          opacity: 0.62,
-                                        },
-                                        verticalAlignment: `top`,
-                                        withExternalLayout: !0,
-                                      }),
                                   ],
                                 }),
                               }),
@@ -13839,36 +13794,6 @@ function Si() {
                                             height: `100%`,
                                             id: `T1unG8mjK`,
                                             layoutId: `T1unG8mjK`,
-                                            variant: ci(`AtQciT09i`),
-                                            width: `100%`,
-                                          }),
-                                        }),
-                                      }),
-                                      /*#__PURE__*/ d(_, {
-                                        height: 200,
-                                        y: (l?.y || 0) + 768,
-                                        ...Jr(
-                                          {
-                                            bmOvtQkK0: { y: void 0 },
-                                            eKv87XjMK: { y: void 0 },
-                                            xrkJB1sIY: { y: void 0 },
-                                          },
-                                          m,
-                                          h
-                                        ),
-                                        children: /*#__PURE__*/ d(b, {
-                                          className: `framer-oh1wys-container`,
-                                          layoutDependency: g,
-                                          layoutId: `dwf9Y1ufF-container`,
-                                          nodeId: `dwf9Y1ufF`,
-                                          rendersWithMotion: !0,
-                                          scopeId: `BxTSBIIrd`,
-                                          children: /*#__PURE__*/ d(er, {
-                                            G_AaOBa69: `X`,
-                                            GOyGT9Rwn: `https://x.com`,
-                                            height: `100%`,
-                                            id: `dwf9Y1ufF`,
-                                            layoutId: `dwf9Y1ufF`,
                                             variant: ci(`AtQciT09i`),
                                             width: `100%`,
                                           }),
@@ -15736,7 +15661,7 @@ function la() {
                         children: /*#__PURE__*/ d(ge, {
                           breakpoint: m,
                           overrides: { cuWRV_fbR: { variant: ta(`bmOvtQkK0`) } },
-                          children: /*#__PURE__*/ d(SiteNavigation, {
+                          children: /*#__PURE__*/ d(xi, {
                             height: `100%`,
                             id: `wHvLyVi1w`,
                             layoutId: `wHvLyVi1w`,
