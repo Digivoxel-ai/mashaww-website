@@ -1,5 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": []
+  "rewrites": [],
+  "headers": [
+    {
+      "source": "/assets/misc/:name(about-064b41|asset-5f5b43|contact-db6907|journal-ae30ba|work-0e90dc|canvas-sandbox-on-page)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }

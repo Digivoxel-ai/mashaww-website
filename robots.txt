@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masshaw.com/sitemap.xml
