@@ -234,9 +234,10 @@ function compileShader(gl, type, src){
   return sh;
 }
 
-function mountStageLights(root) {
+export function mountStageLights(root) {
   const letters = [...root.querySelectorAll("[data-letter]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touchFirst = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   const listeners = new AbortController();
   const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: listeners.signal });
   const canvas = root.querySelector(".msf-gl");
@@ -282,9 +283,13 @@ function mountStageLights(root) {
         prog = null;
       }
     }
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
+    if(vs) gl.deleteShader(vs);
+    if(fs) gl.deleteShader(fs);
   }
+
+  // Keep a text-clipped lighting fallback on devices without a working WebGL shader.
+  const fallback = !prog;
+  if(fallback) root.setAttribute("data-msf-fallback", "");
 
   const items = letters.map((letter, idx) => ({
     idx,
@@ -390,6 +395,8 @@ function mountStageLights(root) {
       var cx = (lRect.left + lRect.right) * 0.5 - rRect.left;
       items[i].geom = {
         cx: cx,
+        left: lRect.left - rRect.left,
+        right: lRect.right - rRect.left,
         trussTop: trussTop,
         fixH: fixH,
         lTop: lRect.top - rRect.top,
@@ -416,6 +423,10 @@ function mountStageLights(root) {
       var tiltDeg = -22 + u * 44;
       it.fix.style.setProperty("--msf-i", p.toFixed(4));
       it.fix.style.setProperty("--msf-tilt", tiltDeg.toFixed(2) + "deg");
+      if(fallback){
+        it.letter.style.setProperty("--msf-spot-power", (p * 0.90).toFixed(4));
+        it.letter.style.setProperty("--msf-spot-y", ((-0.25 + u * 1.37) * 100).toFixed(1) + "%");
+      }
 
       // Derive 3D lens position and optical axis from the SAME tilt angle
       var rad = tiltDeg * (Math.PI / 180);
@@ -459,11 +470,27 @@ function mountStageLights(root) {
   var activeIdx = -1;
   var rafId = 0;
   var lastTime = 0;
-  var inView = true;
+  var inView = false;
+  var introStart = null;
+  var introPlayed = false;
+  var touch = null;
+  var touchReleaseTimer = 0;
+  var lastTouchAt = -Infinity;
 
   function tick(now){
     rafId = 0;
     if(!inView) return;
+    // One restrained, touch-only reveal on entering the footer. Manual
+    // interaction always takes priority and cancels this cue.
+    if(introStart !== null){
+      const index = Math.floor((now - introStart) / 950);
+      if(index >= items.length){
+        introStart = null;
+        activeIdx = -1;
+      } else {
+        activeIdx = Math.max(0, index);
+      }
+    }
     var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
     var keepRunning = false;
@@ -523,21 +550,122 @@ function mountStageLights(root) {
     ensureTick();
   }
 
+  function cancelIntro(){
+    introStart = null;
+    introPlayed = true;
+  }
+
+  function clearTouchRelease(){
+    if(touchReleaseTimer){
+      window.clearTimeout(touchReleaseTimer);
+      touchReleaseTimer = 0;
+    }
+  }
+
+  // Pointer capture changes event.target to the initial element. Use the
+  // actual measured letter positions so a single finger can glide M to W.
+  function touchLetterAt(clientX, rootLeft){
+    const x = clientX - rootLeft;
+    let closest = -1;
+    let distance = Infinity;
+    for(const it of items){
+      const { left, right, cx } = it.geom;
+      if(!Number.isFinite(cx)) continue;
+      if(x >= left && x <= right) return it.idx;
+      const d = Math.abs(x - cx);
+      if(d < distance){ distance = d; closest = it.idx; }
+    }
+    return closest;
+  }
+
+  function activateTouch(idx){
+    if(idx < 0){ setActive(-1); return; }
+    if(activeIdx !== idx || !touch?.lit){
+      // A finger moving quickly across the letters must see the beam
+      // immediately, rather than waiting for an entire tilt cycle.
+      const it = items[idx];
+      it.power = Math.max(it.power, 0.55);
+      it.u = Math.max(it.u, 0.56);
+      it.phase = Math.max(it.phase, Math.PI * 0.53);
+    }
+    if(touch) touch.lit = true;
+    setActive(idx);
+    ensureTick();
+  }
+
+  listen(root, "pointerdown", function(e){
+    if(e.pointerType !== "touch" || e.isPrimary === false || touch) return;
+    lastTouchAt = performance.now();
+    cancelIntro();
+    clearTouchRelease();
+    const bounds = root.getBoundingClientRect();
+    touch = { id: e.pointerId, x: e.clientX, y: e.clientY, left: bounds.left, lit: false, scrolling: false };
+    // Capture keeps the horizontal gesture alive across letter boundaries;
+    // pan-y on the stage still allows the browser to take over vertical scrolling.
+    try { root.setPointerCapture?.(e.pointerId); } catch {}
+    activateTouch(touchLetterAt(e.clientX, touch.left));
+  });
+
+  listen(root, "pointermove", function(e){
+    if(e.pointerType !== "touch" || !touch || e.pointerId !== touch.id || touch.scrolling) return;
+    const dx = Math.abs(e.clientX - touch.x);
+    const dy = Math.abs(e.clientY - touch.y);
+    if(dy > 10 && dy > dx * 1.25){
+      touch.scrolling = true;
+      setActive(-1);
+      return;
+    }
+    activateTouch(touchLetterAt(e.clientX, touch.left));
+  });
+
+  function finishTouch(e, cancelled){
+    if(!touch || e.pointerId !== touch.id) return;
+    lastTouchAt = performance.now();
+    const scrolling = touch.scrolling;
+    touch = null;
+    clearTouchRelease();
+    if(cancelled || scrolling){
+      setActive(-1);
+      return;
+    }
+    // Leave a brief afterglow at the last letter, then return to the dark state.
+    touchReleaseTimer = window.setTimeout(() => {
+      touchReleaseTimer = 0;
+      if(!touch) setActive(-1);
+    }, 380);
+  }
+
+  listen(root, "pointerup", function(e){ finishTouch(e, false); });
+  listen(root, "pointercancel", function(e){ finishTouch(e, true); });
+  listen(root, "lostpointercapture", function(e){ finishTouch(e, true); });
+
   items.forEach(function(it){
     listen(it.fix, "pointerenter", function(e){
-      if(e.pointerType !== "touch") setActive(it.idx);
+      if(e.pointerType !== "touch") {
+        lastTouchAt = -Infinity;
+        cancelIntro();
+        clearTouchRelease();
+        setActive(it.idx);
+      }
     });
     listen(it.fix, "pointerleave", function(e){
       if(e.pointerType !== "touch" && activeIdx === it.idx) setActive(-1);
     });
-    listen(it.fix, "click", function(){
+    listen(it.fix, "click", function(e){
+      // Touch already activated the light; ignore the synthetic click.
+      if(e.pointerType === "touch" || e.sourceCapabilities?.firesTouchEvents ||
+          (e.detail > 0 && performance.now() - lastTouchAt < 650)) return;
+      cancelIntro();
+      clearTouchRelease();
       setActive(activeIdx === it.idx ? -1 : it.idx);
     });
     listen(it.letter, "pointerenter", function(e){
-      if(e.pointerType !== "touch") setActive(it.idx);
-    });
-    listen(it.letter, "pointerdown", function(e){
-      if(e.pointerType === "touch") setActive(activeIdx === it.idx ? -1 : it.idx);
+      if(e.pointerType !== "touch") {
+        lastTouchAt = -Infinity;
+        cancelIntro();
+        clearTouchRelease();
+        setActive(it.idx);
+      }
     });
   });
 
@@ -545,18 +673,47 @@ function mountStageLights(root) {
     if(e.pointerType !== "touch") setActive(-1);
   });
   listen(root, "keydown", function(e){
+    if(!["ArrowRight", "ArrowLeft", "Home", "End", "Escape"].includes(e.key)) return;
+    e.preventDefault();
+    cancelIntro();
+    clearTouchRelease();
     if(e.key === "ArrowRight"){ setActive((activeIdx + 1) % 7); }
     else if(e.key === "ArrowLeft"){ setActive((activeIdx - 1 + 7) % 7); }
     else if(e.key === "Home"){ setActive(0); }
     else if(e.key === "End"){ setActive(6); }
     else if(e.key === "Escape"){ setActive(-1); }
   });
-  listen(root, "blur", function(){ setActive(-1); });
+  listen(root, "blur", function(){
+    // A touch on the decorative stage can change focus; do not interrupt it.
+    if(touch) return;
+    cancelIntro();
+    clearTouchRelease();
+    setActive(-1);
+  });
 
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
-    if (inView) ensureTick();
-  });
+    if(!inView){
+      if(rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastTime = 0;
+      introStart = null;
+      introPlayed = false;
+      touch = null;
+      clearTouchRelease();
+      activeIdx = -1;
+      for(const it of items){ it.power = 0; it.u = 0; it.phase = 0; }
+      renderFrame();
+      return;
+    }
+    if(touchFirst && !reduceMotion && !introPlayed && !touch &&
+        entry.intersectionRatio >= 0.35){
+      introPlayed = true;
+      introStart = performance.now();
+      setActive(0);
+    }
+    ensureTick();
+  }, { threshold: [0, 0.35] });
   visibility.observe(root);
 
   const resize = new ResizeObserver(layout);
@@ -569,6 +726,7 @@ function mountStageLights(root) {
 
   return () => {
     listeners.abort();
+    clearTouchRelease();
     visibility.disconnect();
     resize.disconnect();
     cancelAnimationFrame(rafId);

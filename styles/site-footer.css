@@ -179,8 +179,18 @@ footer.masshaw-site-footer .framer-lse58a p{font-size:13px!important;letter-spac
   margin-top:calc(var(--msf-fixture-height) * .95);
   padding:.34em 0 .074em;
   overflow:visible;
-  touch-action:pan-y;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
   user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+/* Suppress mobile selection/callouts only on the decorative stage lettering. */
+.msf-stage .lit-n *{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
 }
 .msf-stage .lit-n:focus-visible{
   outline:2px solid #B2D96B;
@@ -201,6 +211,15 @@ footer.masshaw-site-footer .framer-lse58a p{font-size:13px!important;letter-spac
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
+}
+/* GPU fallback: still illuminate only the glyph where the spotlight lands. */
+.msf-stage [data-msf-fallback] [data-letter]{
+  background-image:
+    radial-gradient(ellipse 38% 32% at 50% var(--msf-spot-y, -25%),
+      rgba(240,255,208,var(--msf-spot-power,0)) 0%,
+      rgba(178,217,107,calc(var(--msf-spot-power,0) * .65)) 40%,
+      transparent 100%),
+    linear-gradient(180deg,#484C42 0%,#3F423A 55%,#30332C 100%);
 }
 /* WebGL physical lighting canvas overlays letters/wall/floor cleanly */
 .msf-gl{
