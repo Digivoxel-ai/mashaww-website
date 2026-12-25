@@ -185,6 +185,7 @@ function toOverrideMap(list) {
         category: card.category,
         description: card.description ?? "",
         image: card.image,
+        video: card.video || "",
         alt: card.alt || card.title,
         ratio: card.ratio || "",
       };
@@ -229,7 +230,7 @@ function mapRows(rows, overrides, includeDescription, cache) {
       ...row,
       KOiwsPZn7: ov.title,
       KKZ6RVjyc: ov.category,
-      DDgYeKk7U: "",
+      DDgYeKk7U: ov.video ? \`assets/videos/\${ov.video}\` : "",
       Zq0UbQTqg: {
         ...(row.Zq0UbQTqg && typeof row.Zq0UbQTqg === "object" ? row.Zq0UbQTqg : {}),
         src: imgPath,
@@ -266,7 +267,7 @@ function mapRows(rows, overrides, includeDescription, cache) {
         KOiwsPZn7: ov.title,
         KKZ6RVjyc: ov.category,
         HlX3VsPjo: ov.description ?? "",
-        DDgYeKk7U: "",
+        DDgYeKk7U: ov.video ? \`assets/videos/\${ov.video}\` : "",
         QG5Si_vb8: (ov.ratio && RATIO_ENUMS[ov.ratio]) || RATIO_ENUMS["4:3"],
         Zq0UbQTqg: {
           ...(template.Zq0UbQTqg && typeof template.Zq0UbQTqg === "object" ? template.Zq0UbQTqg : {}),

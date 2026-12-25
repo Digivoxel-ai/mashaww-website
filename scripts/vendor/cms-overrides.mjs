@@ -5,6 +5,7 @@ export const WORK_OVERRIDES = {
     "category": "Outdoor Event Production, Stage Setup",
     "description": "",
     "image": "the-grand-stage.jpg",
+    "video": "",
     "alt": "The Grand Stage — Outdoor Event Production, Stage Setup",
     "ratio": ""
   },
@@ -13,6 +14,7 @@ export const WORK_OVERRIDES = {
     "category": "Live Concert, Artist Performance",
     "description": "",
     "image": "unstoppable-tour.jpg",
+    "video": "",
     "alt": "The Unstoppable Tour — Live Concert, Artist Performance",
     "ratio": ""
   },
@@ -21,6 +23,7 @@ export const WORK_OVERRIDES = {
     "category": "New Year Bash, DJ Entertainment",
     "description": "",
     "image": "midnight-frequency.jpg",
+    "video": "",
     "alt": "Midnight Frequency — New Year Bash, DJ Entertainment",
     "ratio": ""
   },
@@ -29,6 +32,7 @@ export const WORK_OVERRIDES = {
     "category": "Fashion, Pageantry",
     "description": "",
     "image": "the-beauty-spotlight.jpg",
+    "video": "",
     "alt": "The Beauty Spotlight — Fashion, Pageantry",
     "ratio": ""
   },
@@ -37,6 +41,7 @@ export const WORK_OVERRIDES = {
     "category": "Live Music, Concert Experience",
     "description": "",
     "image": "maestro-by-the-coast.jpg",
+    "video": "",
     "alt": "Maestro by the Coast — Live Music, Concert Experience",
     "ratio": ""
   },
@@ -45,22 +50,25 @@ export const WORK_OVERRIDES = {
     "category": "Cultural Celebration, Garba Festival",
     "description": "",
     "image": "maha-navratri-utsav.jpg",
+    "video": "",
     "alt": "Maha Navratri Utsav — Cultural Celebration, Garba Festival",
     "ratio": ""
   },
   "miravel": {
-    "title": "Maha Navratri Utsav",
-    "category": "Cultural Celebration, Garba Festival",
+    "title": "A. R. Rahman Live in Hyderabad",
+    "category": "Grand Concert Night",
     "description": "",
-    "image": "maha-navratri-utsav.jpg",
-    "alt": "Maha Navratri Utsav — Cultural Celebration, Garba Festival",
-    "ratio": ""
+    "image": "ar-rahman-grand-concert-night.jpg",
+    "video": "ar-rahman-grand-concert-night.mp4",
+    "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
+    "ratio": "9:16"
   },
   "ventara": {
     "title": "The Masshaw Identity",
     "category": "Brand Identity, Events & Experiences",
     "description": "",
     "image": "masshaw-identity-card.jpg",
+    "video": "",
     "alt": "The Masshaw Identity — Brand Identity, Events & Experiences",
     "ratio": ""
   },
@@ -69,6 +77,7 @@ export const WORK_OVERRIDES = {
     "category": "Cultural Celebration, Garba",
     "description": "",
     "image": "rhythms-of-navratri.jpg",
+    "video": "",
     "alt": "Rhythms of Navratri — Cultural Celebration, Garba",
     "ratio": ""
   }
@@ -80,6 +89,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "shreya-ghoshal-vizag-jan-2027.jpg",
+    "video": "",
     "alt": "The Unstoppable Tour – Shreya Ghoshal Live in Vizag — Concerts",
     "ratio": "4:5"
   },
@@ -88,6 +98,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "ar-rahman-live-in-hyderabad.jpg",
+    "video": "",
     "alt": "A. R. Rahman – Live in Hyderabad — Concerts",
     "ratio": "4:5"
   },
@@ -96,6 +107,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "ilaiyaraaja-live-in-goa-square.jpg",
+    "video": "",
     "alt": "Ilaiyaraaja – Live in Goa | A Musical Celebration",
     "ratio": "4:5"
   },
@@ -104,6 +116,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "the-grand-finale.jpg",
+    "video": "",
     "alt": "The Grand Finale — Concerts",
     "ratio": "4:5"
   },
@@ -112,6 +125,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Fashion",
     "description": "",
     "image": "femina-miss-india-telangana-2027.jpg",
+    "video": "",
     "alt": "The Beauty Spotlight — Fashion",
     "ratio": "4:5"
   },
@@ -120,6 +134,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "ar-rahman-grand-concert-night.jpg",
+    "video": "ar-rahman-grand-concert-night.mp4",
     "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
     "ratio": "4:5"
   },
@@ -128,6 +143,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "wonderla-new-year-bash-stage.jpg",
+    "video": "",
     "alt": "The Grand Stage — Concerts",
     "ratio": "4:3"
   },
@@ -136,6 +152,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Sports",
     "description": "",
     "image": "badminton-championship-2024-season-2.jpg",
+    "video": "",
     "alt": "Badminton Championship 2024 – Season 2 — Sports",
     "ratio": "4:3"
   },
@@ -144,6 +161,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Fashion",
     "description": "",
     "image": "the-beauty-spotlight.jpg",
+    "video": "",
     "alt": "The Beauty Spotlight — Fashion",
     "ratio": "4:3"
   },
@@ -152,6 +170,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Festivals",
     "description": "",
     "image": "new-year-bash-2023.jpg",
+    "video": "",
     "alt": "Asia’s Biggest New Year Bash 2023 — Festivals",
     "ratio": "4:3"
   },
@@ -160,6 +179,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Festivals",
     "description": "",
     "image": "maha-navratri-utsav-2022.jpg",
+    "video": "",
     "alt": "Maha Navratri Utsav 2022 — Festivals",
     "ratio": "4:3"
   },
@@ -168,6 +188,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Festivals",
     "description": "",
     "image": "divine-rhythms-shiva.jpg",
+    "video": "",
     "alt": "Divine Rhythms – A Classical Dance Tribute to Lord Shiva",
     "ratio": "4:3"
   }
@@ -201,7 +222,7 @@ function mapRows(rows, overrides, includeDescription, cache) {
       ...row,
       KOiwsPZn7: ov.title,
       KKZ6RVjyc: ov.category,
-      DDgYeKk7U: "",
+      DDgYeKk7U: ov.video ? `assets/videos/${ov.video}` : "",
       Zq0UbQTqg: {
         ...(row.Zq0UbQTqg && typeof row.Zq0UbQTqg === "object" ? row.Zq0UbQTqg : {}),
         src: imgPath,
@@ -238,7 +259,7 @@ function mapRows(rows, overrides, includeDescription, cache) {
         KOiwsPZn7: ov.title,
         KKZ6RVjyc: ov.category,
         HlX3VsPjo: ov.description ?? "",
-        DDgYeKk7U: "",
+        DDgYeKk7U: ov.video ? `assets/videos/${ov.video}` : "",
         QG5Si_vb8: (ov.ratio && RATIO_ENUMS[ov.ratio]) || RATIO_ENUMS["4:3"],
         Zq0UbQTqg: {
           ...(template.Zq0UbQTqg && typeof template.Zq0UbQTqg === "object" ? template.Zq0UbQTqg : {}),

@@ -51,10 +51,12 @@
     {
       "id": "card-6-hall",
       "slug": "miravel",
-      "title": "Maha Navratri Utsav",
-      "category": "Cultural Celebration, Garba Festival",
-      "image": "maha-navratri-utsav.jpg",
-      "alt": "Maha Navratri Utsav — Cultural Celebration, Garba Festival"
+      "title": "A. R. Rahman Live in Hyderabad",
+      "category": "Grand Concert Night",
+      "image": "ar-rahman-grand-concert-night.jpg",
+      "video": "ar-rahman-grand-concert-night.mp4",
+      "ratio": "9:16",
+      "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night"
     },
     {
       "id": "card-7",
@@ -131,6 +133,7 @@
       "category": "Concerts",
       "description": "",
       "image": "ar-rahman-grand-concert-night.jpg",
+      "video": "ar-rahman-grand-concert-night.mp4",
       "ratio": "4:5",
       "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night"
     },
