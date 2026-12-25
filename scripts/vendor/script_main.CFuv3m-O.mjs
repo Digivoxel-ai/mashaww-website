@@ -65,7 +65,7 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
         FOiDDXKN2: a,
         mjimInFZY: a,
         niqSIuNN8: a,
-        Nx03CcVnU: i,
+        Nx03CcVnU: a,
         UsOKlhnXA: a,
         vitrpl4WO: a,
       }[e] ?? {};
@@ -370,7 +370,7 @@ function $() {
       (G = {
         Nx03CcVnU: {
           elements: {},
-          page: S(() => import(`./5_28-1dCEwX3qAqF4JF-jNKILVOKFsrMpYcoDbL5FVs.Dd9snOZl.mjs`)),
+          page: pageWithFooter(() => import(`./5_28-1dCEwX3qAqF4JF-jNKILVOKFsrMpYcoDbL5FVs.Dd9snOZl.mjs`)),
           path: `/`,
         },
         augiA20Il: {
@@ -388,17 +388,17 @@ function $() {
         },
         niqSIuNN8: {
           elements: {},
-          page: S(() => import(`./pDRirvuBdZc1qOXZ9XmWsAidNtEQU5ixpoxi29WNiTQ.BPxx5efR.mjs`)),
+          page: pageWithFooter(() => import(`./pDRirvuBdZc1qOXZ9XmWsAidNtEQU5ixpoxi29WNiTQ.BPxx5efR.mjs`)),
           path: `/work`,
         },
         FOiDDXKN2: {
           elements: {},
-          page: S(() => import(`./yzXQSNDQX7l855wxfLE54ZfE05r3Wr-Nb9Z2cGcAl9I.O5Y2KeeE.mjs`)),
+          page: pageWithFooter(() => import(`./yzXQSNDQX7l855wxfLE54ZfE05r3Wr-Nb9Z2cGcAl9I.O5Y2KeeE.mjs`)),
           path: `/design-system`,
         },
         vitrpl4WO: {
           elements: {},
-          page: S(() => import(`./St6J-C8HpzaqaGFc1J824d6Ljk52PTcugcezEHPo7Rk.BjHJABO6.mjs`)),
+          page: pageWithFooter(() => import(`./St6J-C8HpzaqaGFc1J824d6Ljk52PTcugcezEHPo7Rk.BjHJABO6.mjs`)),
           path: `/contact`,
         },
         duYWADDwN: {
@@ -408,7 +408,7 @@ function $() {
         },
         UsOKlhnXA: {
           elements: {},
-          page: S(() => import(`./QM1VaZGukR7xcvelSx-gY3AK_l8q90KV9rahfcT-y2w.Cu4jshYA.mjs`)),
+          page: pageWithFooter(() => import(`./QM1VaZGukR7xcvelSx-gY3AK_l8q90KV9rahfcT-y2w.Cu4jshYA.mjs`)),
           path: `/journal`,
         },
         JBJZbgRJf: {
@@ -418,7 +418,7 @@ function $() {
         },
         mjimInFZY: {
           elements: {},
-          page: S(() => import(`./yzXQSNDQX7l855wxfLE54ZfE05r3Wr-Nb9Z2cGcAl9I.O5Y2KeeE.mjs`)),
+          page: pageWithFooter(() => import(`./yzXQSNDQX7l855wxfLE54ZfE05r3Wr-Nb9Z2cGcAl9I.O5Y2KeeE.mjs`)),
           path: `/journal/:Ne2x0TKzV`,
         },
       }),

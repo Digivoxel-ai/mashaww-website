@@ -40,6 +40,22 @@
   src: url("/assets/misc/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2") format("woff2");
 }
 
+/* BEGIN GENERATED FOOTER BUTTON STYLES */
+.framer-R0KT0.framer-121d120,.framer-R0KT0 .framer-121d120{display:block}
+.framer-R0KT0.framer-csoyo9{cursor:pointer;height:min-content;overflow:var(--overflow-clip-fallback,clip);will-change:var(--framer-will-change-override,transform);flex-flow:row;place-content:center;align-items:center;gap:4px;width:min-content;padding:10px 10px 10px 12px;text-decoration:none;display:flex;position:relative}
+.framer-R0KT0 .framer-a17isf,.framer-R0KT0 .framer-wejlbc,.framer-R0KT0 .framer-swahb9{pointer-events:none;flex-flow:column;flex:none;place-content:center;align-items:center;gap:0;width:100%;height:100%;padding:0;display:flex;position:absolute;top:0;left:0}
+.framer-R0KT0 .framer-1x2im7u,.framer-R0KT0 .framer-60gpgn{flex:none;width:260px;height:260px;position:relative}
+.framer-R0KT0 .framer-1urxq9x{pointer-events:none;flex-flow:column;flex:none;place-content:center;align-items:center;gap:0;width:100%;height:100%;padding:1px;display:flex;position:absolute;top:0;left:0}
+.framer-R0KT0 .framer-im5nm4{height:100%;overflow:var(--overflow-clip-fallback,clip);will-change:var(--framer-will-change-override,transform);flex-flow:column;flex:none;place-content:center;align-items:center;gap:0;width:100%;padding:0;display:flex;position:relative}
+.framer-R0KT0 .framer-11k252t,.framer-R0KT0 .framer-1pnms3q,.framer-R0KT0 .framer-vyhcgo{white-space:pre;flex:none;width:auto;height:auto;position:relative}
+.framer-R0KT0 .framer-x7p56s,.framer-R0KT0 .framer-bjko0b,.framer-R0KT0 .framer-1sry9mk{flex:none;width:13px;height:auto;position:relative}
+.framer-R0KT0 .framer-4qls5a{flex-flow:column;flex:none;place-content:center;align-items:center;gap:0;width:260px;height:260px;padding:0;display:flex;position:relative}
+.framer-R0KT0 .framer-1b58xb0{flex-flow:row;flex:none;place-content:center;align-items:center;gap:4px;width:min-content;height:min-content;padding:0 10px 0 12px;display:flex;position:relative}
+.framer-R0KT0 .framer-1whojch{height:0;overflow:var(--overflow-clip-fallback,clip);flex-flow:column;flex:none;place-content:center;align-items:center;gap:0;width:100%;padding:0;display:flex;position:relative}
+.framer-R0KT0 .framer-l8eqy7{flex-flow:row;flex:none;place-content:center;align-items:center;gap:4px;width:100%;height:40px;padding:0 10px 0 12px;display:flex;position:relative}
+.framer-R0KT0.framer-v-csoyo9.hover .framer-1whojch,.framer-R0KT0.framer-v-1hdl04o.hover .framer-1whojch{height:100%}
+/* END GENERATED FOOTER BUTTON STYLES */
+
 footer.framer-1oyelzj .masshaw-footer-socials {
   align-items: baseline;
   flex-wrap: wrap;

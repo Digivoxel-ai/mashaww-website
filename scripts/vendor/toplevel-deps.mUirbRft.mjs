@@ -15392,7 +15392,7 @@ function la() {
                     /*#__PURE__*/ d(`div`, { className: `framer-ihe6u3` }),
                     p !== !1 &&
                       /*#__PURE__*/ d(x.footer, {
-                        className: masshawAbout ? `framer-1oyelzj masshaw-site-footer` : `framer-1oyelzj`,
+                        className: `framer-1oyelzj masshaw-site-footer`,
                         "data-framer-name": `Section - Footer`,
                         children: /*#__PURE__*/ f(`div`, {
                           className: `framer-1sr3ypr`,
@@ -15697,35 +15697,7 @@ function la() {
                                 name: `Lit Name`,
                                 nodeId: `PSCI1e1yh`,
                                 scopeId: `gR4t78emg`,
-                                children: masshawAbout ? d(FooterStageName, {}) : /*#__PURE__*/ d(Wi, {
-                                  ambient: !0,
-                                  color: `#F5F5F3`,
-                                  dim: 0.5,
-                                  entrance: !0,
-                                  fade: 0.7,
-                                  floor: !0,
-                                  floorFade: 100,
-                                  floorHeight: 21,
-                                  font: {
-                                    fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
-                                    fontSize: `200px`,
-                                    fontStyle: `normal`,
-                                    fontWeight: 600,
-                                    letterSpacing: `-0.015em`,
-                                    lineHeight: `1em`,
-                                    textAlign: `left`,
-                                  },
-                                  height: `100%`,
-                                  hold: 0.9,
-                                  id: `PSCI1e1yh`,
-                                  lamp: `#A8EA18`,
-                                  layoutId: `PSCI1e1yh`,
-                                  name: `Lit Name`,
-                                  reflection: !0,
-                                  style: { width: `100%` },
-                                  text: `MASSHAW`,
-                                  width: `100%`,
-                                }),
+                                children: d(FooterStageName, {}),
                               }),
                             }),
                             /*#__PURE__*/ f(`div`, {
@@ -15733,121 +15705,23 @@ function la() {
                               "data-framer-name": `Foot`,
                               children: [
                                 /*#__PURE__*/ f(`div`, {
-                                  className: masshawAbout ? `framer-1x7hjxu masshaw-footer-socials` : `framer-1x7hjxu`,
+                                  className: `framer-1x7hjxu masshaw-footer-socials`,
                                   "data-framer-name": `Social`,
-                                  children: masshawAbout ? [
+                                  children: [
+                                    [`Masshaw Events`, `https://www.instagram.com/masshawevents/`],
+                                    [`Masshaw Live`, `https://www.instagram.com/masshawlive/`],
+                                    [`Facebook`, `https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr`],
+                                    [`YouTube`, `https://youtube.com/@masshawevents7057`],
+                                    [`LinkedIn`, `https://www.linkedin.com/in/masshaw-events-462543458/`],
+                                  ].map(([label, href]) =>
                                     /*#__PURE__*/ d(`a`, {
                                       className: `masshaw-footer-social-link`,
-                                      href: `https://www.instagram.com/masshawevents/`,
+                                      href,
                                       target: `_blank`,
                                       rel: `noopener noreferrer`,
-                                      children: `Masshaw Events`,
-                                    }),
-                                    /*#__PURE__*/ d(`a`, {
-                                      className: `masshaw-footer-social-link`,
-                                      href: `https://www.instagram.com/masshawlive/`,
-                                      target: `_blank`,
-                                      rel: `noopener noreferrer`,
-                                      children: `Masshaw Live`,
-                                    }),
-                                    /*#__PURE__*/ d(`a`, {
-                                      className: `masshaw-footer-social-link`,
-                                      href: `https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr`,
-                                      target: `_blank`,
-                                      rel: `noopener noreferrer`,
-                                      children: `Facebook`,
-                                    }),
-                                    /*#__PURE__*/ d(`a`, {
-                                      className: `masshaw-footer-social-link`,
-                                      href: `https://youtube.com/@masshawevents7057`,
-                                      target: `_blank`,
-                                      rel: `noopener noreferrer`,
-                                      children: `YouTube`,
-                                    }),
-                                    /*#__PURE__*/ d(`a`, {
-                                      className: `masshaw-footer-social-link`,
-                                      href: `https://www.linkedin.com/in/masshaw-events-462543458/`,
-                                      target: `_blank`,
-                                      rel: `noopener noreferrer`,
-                                      children: `LinkedIn`,
-                                    }),
-                                  ] : [
-                                    /*#__PURE__*/ d(ge, {
-                                      breakpoint: m,
-                                      overrides: {
-                                        cuWRV_fbR: { y: void 0 },
-                                        Tf0PjfvKN: { y: 1696.4 },
-                                      },
-                                      children: /*#__PURE__*/ d(_, {
-                                        height: 200,
-                                        y: 1600,
-                                        children: /*#__PURE__*/ d(he, {
-                                          className: `framer-ra2214-container`,
-                                          nodeId: `tRq6JHdWS`,
-                                          scopeId: `gR4t78emg`,
-                                          children: /*#__PURE__*/ d(er, {
-                                            G_AaOBa69: `Instagram`,
-                                            GOyGT9Rwn: `https://www.instagram.com/masshawevents/`,
-                                            height: `100%`,
-                                            id: `tRq6JHdWS`,
-                                            layoutId: `tRq6JHdWS`,
-                                            variant: ta(`Ja0CGsIU3`),
-                                            width: `100%`,
-                                          }),
-                                        }),
-                                      }),
-                                    }),
-                                    /*#__PURE__*/ d(ge, {
-                                      breakpoint: m,
-                                      overrides: {
-                                        cuWRV_fbR: { y: void 0 },
-                                        Tf0PjfvKN: { y: 1696.4 },
-                                      },
-                                      children: /*#__PURE__*/ d(_, {
-                                        height: 200,
-                                        y: 1600,
-                                        children: /*#__PURE__*/ d(he, {
-                                          className: `framer-cxy43j-container`,
-                                          nodeId: `JGe6XMhOs`,
-                                          scopeId: `gR4t78emg`,
-                                          children: /*#__PURE__*/ d(er, {
-                                            G_AaOBa69: `LinkedIn`,
-                                            GOyGT9Rwn: `https://www.linkedin.com/in/masshaw-events-462543458/`,
-                                            height: `100%`,
-                                            id: `JGe6XMhOs`,
-                                            layoutId: `JGe6XMhOs`,
-                                            variant: ta(`Ja0CGsIU3`),
-                                            width: `100%`,
-                                          }),
-                                        }),
-                                      }),
-                                    }),
-                                    /*#__PURE__*/ d(ge, {
-                                      breakpoint: m,
-                                      overrides: {
-                                        cuWRV_fbR: { y: void 0 },
-                                        Tf0PjfvKN: { y: 1696.4 },
-                                      },
-                                      children: /*#__PURE__*/ d(_, {
-                                        height: 200,
-                                        y: 1600,
-                                        children: /*#__PURE__*/ d(he, {
-                                          className: `framer-3ht77c-container`,
-                                          nodeId: `Kkt8tdkLa`,
-                                          scopeId: `gR4t78emg`,
-                                          children: /*#__PURE__*/ d(er, {
-                                            G_AaOBa69: `Behance`,
-                                            GOyGT9Rwn: `https://www.behance.net`,
-                                            height: `100%`,
-                                            id: `Kkt8tdkLa`,
-                                            layoutId: `Kkt8tdkLa`,
-                                            variant: ta(`Ja0CGsIU3`),
-                                            width: `100%`,
-                                          }),
-                                        }),
-                                      }),
-                                    }),
-                                  ],
+                                      children: label,
+                                    }, href),
+                                  ),
                                 }),
                                 /*#__PURE__*/ f(`div`, {
                                   className: `framer-lse58a`,

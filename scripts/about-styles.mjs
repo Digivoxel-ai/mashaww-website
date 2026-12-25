@@ -33,8 +33,6 @@ export async function loadAboutStyles() {
   if (document.fonts && !document.querySelector("[data-masshaw-about]")) {
     // On client navigation, make the same local faces available before the first layout.
     const fonts = [
-      '500 16px "About Inter Display"',
-      '600 16px "About Inter Display"',
       '700 16px "About Inter Display"',
       '400 16px "About Inter"',
       '700 16px "About Inter"',

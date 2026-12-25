@@ -5306,6 +5306,7 @@ function Gn() {
 function Kn(e) {
   let {
       entries: n = [],
+      growthPeriod,
       startAt: r = `First`,
       yearSpacing: i = 140,
       quarterTicks: a = !0,
@@ -5338,11 +5339,35 @@ function Kn(e) {
     z = m(null),
     B = m(null),
     V = m(null),
+    growthLine = m(null),
+    [growthVisible, setGrowthVisible] = f(false),
     H = Math.max(40, i),
     U = n.map((e) => Number(e.year) || 0),
     W = (e) => (e.ongoing ? N : Number(e.to) > Number(e.year) ? Number(e.to) : Number(e.year)),
     G = M ? Math.min(...U) : N,
     K = M ? Math.max(...n.map(W)) : N,
+    // Fit the decade inside either half of the dial without changing the
+    // spacing of the milestones before and after it.
+    growthYears = growthPeriod ? growthPeriod.to - growthPeriod.from : 0,
+    growthShare = (year) => growthPeriod
+      ? Math.min(1, Math.max(0, (year - growthPeriod.from) / growthYears))
+      : 0,
+    axisDistance = (from, to, measuredGrowthWidth) => {
+      const share = growthShare(to) - growthShare(from);
+      const base = (to - from - share * growthYears) * H;
+      if (!share) return base;
+      return measuredGrowthWidth === undefined
+        ? `calc(${base}px + ${share} * var(--journey-growth-width))`
+        : base + share * measuredGrowthWidth;
+    },
+    yearAtOffset = (offset, measuredGrowthWidth) => {
+      if (!growthPeriod || !measuredGrowthWidth) return G + offset / H;
+      const start = (growthPeriod.from - G) * H;
+      const end = start + measuredGrowthWidth;
+      if (offset <= start) return G + offset / H;
+      if (offset >= end) return growthPeriod.to + (offset - end) / H;
+      return growthPeriod.from + ((offset - start) / measuredGrowthWidth) * growthYears;
+    },
     q = m({
       pos: U[P] ?? N,
       vel: 0,
@@ -5352,11 +5377,10 @@ function Kn(e) {
       targetIndex: P,
       moved: !1,
       drag: null,
-      PY: H,
       y0: G,
       years: U,
     });
-  ((q.current.PY = H), (q.current.y0 = G), (q.current.years = U));
+  ((q.current.y0 = G), (q.current.years = U));
   let J = (e) => {
       let t = q.current.years,
         n = 0,
@@ -5369,7 +5393,10 @@ function Kn(e) {
         n
       );
     },
-    te = (e) => `translate3d(${(-(e - q.current.y0) * q.current.PY).toFixed(2)}px,0,0)`,
+    te = (year) => {
+      const offset = axisDistance(year, G);
+      return `translate3d(${typeof offset === "number" ? `${offset}px` : offset},0,0)`;
+    },
     Y = () => {
       let e = q.current;
       V.current && (V.current.style.transform = te(e.pos));
@@ -5407,9 +5434,17 @@ function Kn(e) {
           ? ((t.pos = t.target), (t.vel = 0), Y())
           : X());
     },
-    ne = m({ go: Z, run: X, paint: Y, nearest: J });
-  ne.current = { go: Z, run: X, paint: Y, nearest: J };
+    ne = m(null);
+  ne.current = { go: Z, run: X, nearest: J, axisDistance, yearAtOffset };
   let re = JSON.stringify([U, P]);
+  o(() => {
+    if (j || !growthLine.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setGrowthVisible(entry.intersectionRatio >= 0.9);
+    }, { threshold: 0.9 });
+    observer.observe(growthLine.current);
+    return () => observer.disconnect();
+  }, [j, growthPeriod]);
   if (
     (t(() => {
       let e = q.current;
@@ -5422,7 +5457,7 @@ function Kn(e) {
     }, [re]),
     t(() => {
       V.current && (V.current.style.transform = te(q.current.pos));
-    }, [H, G]),
+    }, [H, G, growthPeriod]),
     o(() => {
       let e = z.current;
       if (!e || typeof ResizeObserver > `u`) return;
@@ -5434,11 +5469,18 @@ function Kn(e) {
       if (!e || j) return;
       let t = q.current,
         n = (n) => {
-          n.button === 0 &&
-            ((t.drag = { x: n.clientX, pos: t.pos, t: performance.now(), lx: n.clientX, v: 0 }),
-            (t.moved = !1),
-            (e.style.cursor = `grabbing`),
-            ne.current.run());
+          if (n.button !== 0) return;
+          const width = growthLine.current?.getBoundingClientRect().width;
+          t.drag = {
+            x: n.clientX,
+            offset: ne.current.axisDistance(t.y0, t.pos, width),
+            width,
+            t: performance.now(),
+            v: 0,
+          };
+          t.moved = false;
+          e.style.cursor = "grabbing";
+          ne.current.run();
         },
         r = (e) => {
           let n = t.drag;
@@ -5446,10 +5488,10 @@ function Kn(e) {
           let r = e.clientX - n.x;
           Math.abs(r) > 4 && (t.moved = !0);
           let i = performance.now();
-          ((n.v = (n.lx - e.clientX) / t.PY / Math.max(0.001, (i - n.t) / 1e3)),
+          const pos = ne.current.yearAtOffset(n.offset - r, n.width);
+          ((n.v = (pos - t.pos) / Math.max(0.001, (i - n.t) / 1e3)),
             (n.t = i),
-            (n.lx = e.clientX),
-            (t.pos = n.pos - r / t.PY));
+            (t.pos = pos));
         },
         i = () => {
           let n = t.drag;
@@ -5518,8 +5560,9 @@ function Kn(e) {
     se = [],
     activeYear = Number(ie?.year ?? NaN);
   for (let e = G; e <= K; e++) {
-    let t = (e - G) * H,
-      isCur = e === activeYear;
+    let t = axisDistance(G, e),
+      isCur = e === activeYear,
+      growthTick = growthPeriod && e > growthPeriod.from && e < growthPeriod.to;
     if (
       (se.push(
         /*#__PURE__*/ u(
@@ -5530,9 +5573,9 @@ function Kn(e) {
               left: t,
               top: Xn,
               width: 1,
-              height: isCur ? 22 : 18,
+              height: isCur ? 22 : growthTick ? 11 : 18,
               transform: `translateX(-50%)`,
-              background: isCur ? k : D,
+              background: isCur ? k : growthTick ? "rgba(178, 217, 107, .24)" : D,
               opacity: 1,
               transition: `background .3s ease, height .3s ease`,
             },
@@ -5544,6 +5587,7 @@ function Kn(e) {
         /*#__PURE__*/ u(
           `span`,
           {
+            className: growthTick ? "masshaw-growth-year" : undefined,
             style: {
               ...oe,
               position: `absolute`,
@@ -5562,7 +5606,7 @@ function Kn(e) {
           `l` + e
         )
       ),
-      a && e < K)
+      a && e < K && !(growthPeriod && e >= growthPeriod.from && e < growthPeriod.to))
     )
       for (let n = 1; n < 4; n++)
         se.push(
@@ -5571,7 +5615,7 @@ function Kn(e) {
             {
               style: {
                 position: `absolute`,
-                left: t + (n * H) / 4,
+                left: axisDistance(G, e + n / 4),
                 top: Xn,
                 width: 1,
                 height: 7,
@@ -5730,6 +5774,7 @@ function Kn(e) {
         style: {
           position: `relative`,
           height: Yn,
+          containerType: growthPeriod ? "inline-size" : undefined,
           overflow: `hidden`,
           cursor: `grab`,
           touchAction: `pan-y`,
@@ -5748,7 +5793,8 @@ function Kn(e) {
               left: `50%`,
               top: 0,
               height: `100%`,
-              width: (K - G) * H,
+              width: axisDistance(G, K),
+              "--journey-growth-width": growthPeriod ? `min(${growthYears * H}px, 38cqw)` : undefined,
               transform: te(q.current.pos),
               willChange: `transform`,
             },
@@ -5764,8 +5810,25 @@ function Kn(e) {
                 },
               }),
               se,
+              growthPeriod && /*#__PURE__*/ d("span", {
+                ref: growthLine,
+                className: "masshaw-growth-period",
+                role: "img",
+                "aria-label": `${growthPeriod.from}–${growthPeriod.to}: ${growthPeriod.label}`,
+                style: { left: axisDistance(G, growthPeriod.from), top: Xn },
+                children: [
+                  /*#__PURE__*/ u("span", {
+                    className: "masshaw-growth-label",
+                    children: growthPeriod.label,
+                  }),
+                  /*#__PURE__*/ u("span", {
+                    className: "masshaw-growth-light",
+                    "data-visible": growthVisible || undefined,
+                  }, activeYear),
+                ],
+              }),
               n.map((e, t) => {
-                let n = (Number(e.year) - G) * H,
+                let n = axisDistance(G, Number(e.year)),
                   r = W(e),
                   i = t === F;
                 return /*#__PURE__*/ d(
@@ -5779,7 +5842,7 @@ function Kn(e) {
                               left: n,
                               top: 94,
                               height: 4,
-                              width: (r - Number(e.year)) * H,
+                              width: axisDistance(Number(e.year), r),
                               background: O,
                               opacity: i ? 0.9 : 0.18,
                               transition: `opacity .5s ease`,
@@ -5806,7 +5869,7 @@ function Kn(e) {
                         style: {
                           ...oe,
                           position: `absolute`,
-                          left: n + 10,
+                          left: typeof n === "number" ? n + 10 : `calc(${n} + 10px)`,
                           bottom: 54 + (t % 2 ? 34 : 8),
                           padding: 0,
                           margin: 0,

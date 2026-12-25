@@ -144,7 +144,7 @@ function Y() {
                       layoutDependency: N,
                       layoutId: `WClrZqxcG`,
                       style: {
-                        "--framer-input-boolean-checked-background": `var(--token-de8a898b-6e5c-428e-a93e-3e4f85ab4784)`,
+                        "--framer-input-boolean-checked-background": `#B2D96B`,
                         "--framer-input-border-bottom-width": `1px`,
                         "--framer-input-border-color": `var(--token-1baed765-9a81-4889-b244-7d195e2226c1)`,
                         "--framer-input-border-left-width": `1px`,
@@ -626,7 +626,8 @@ function $(e) {
   let i = n || t ? ye(e.timeZone, n || /* @__PURE__ */ new Date()) : null,
     a = !!i && (i.weekday === `Sat` || i.weekday === `Sun`),
     o = !!i && (e.weekends || !a) && i.mins >= e.opens * 60 && i.mins < e.closes * 60,
-    c = i ? `${i.label} in ${e.city}, ${o ? e.openLabel : e.closedLabel}` : `${e.city} time`;
+    c = i ? `${i.label} in ${e.city}` : `${e.city} time`;
+  if (i && e.showStatus !== false) c += `, ${o ? e.openLabel : e.closedLabel}`;
   return /*#__PURE__*/ p(`div`, {
     style: {
       ...e.style,
@@ -636,7 +637,7 @@ function $(e) {
       whiteSpace: `nowrap`,
     },
     children: [
-      /*#__PURE__*/ f(`span`, {
+      e.showStatus !== false && /*#__PURE__*/ f(`span`, {
         "aria-hidden": !0,
         style: {
           flex: `none`,

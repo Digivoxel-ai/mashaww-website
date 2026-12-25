@@ -58,9 +58,60 @@ import {
   s as A,
   t as j,
 } from "./Contact.BTvZOEqA.mjs";
-import { n as Ce, t as M } from "./FPGlJ98Px.CcuV9vCm.mjs";
 import { n as we, r as Te } from "./vitrpl4WO.Bqe9OPvf.mjs";
-var N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q;
+import {
+  contactEnquiryStyles,
+  EnquiryAction,
+  EnquiryInput,
+  instagramUrl,
+  submitEnquiryOnEnter,
+  useEnquirySubmission,
+} from "../contact-enquiry.mjs";
+
+const eventCategories = [
+  ["Event Management", "framer-1xd8ag0-container", "Z9ySglP4g"],
+  ["Live Production", "framer-1k0jd3z-container", "unKKutind"],
+  ["Concerts & Entertainment", "framer-tw0pmz-container", "ZsyDbYHPX"],
+  ["Corporate Events", "framer-wxzq7e-container", "wIOnUGP9h"],
+  ["Weddings & Social Celebrations", "framer-ieomfx-container", "eswaR_1jG"],
+  ["Advertising & Promotions", "masshaw-contact-chip", "masshaw-advertising"],
+  ["Other", "masshaw-contact-chip", "masshaw-other"],
+];
+
+const eventBudgets = [
+  ["Under ₹1 lakh", "framer-12ay2pl-container", "yolZlywHA"],
+  ["₹1–5 lakhs", "framer-n2jipo-container", "ixxrhOELx"],
+  ["₹5–10 lakhs", "framer-1oyfzpx-container", "RyPgOSPOa"],
+  ["₹10 lakhs+", "framer-gxviyy-container", "VJHVGO4kx"],
+  ["To be discussed", "masshaw-contact-chip", "masshaw-budget-discussion"],
+];
+
+const intro = "Tell us what you’re planning.\nLet’s bring your event to life.";
+const phonePattern = String.raw` *\+?(?:[ .\(\)\-]*[0-9]){7,15}[ \)]*`;
+
+function enquiryOptions(options, variant, fieldName) {
+  return options.map(([label, className, nodeId]) =>
+    s(S, {
+      height: 200,
+      children: s(v, {
+        className,
+        nodeId,
+        scopeId: "vitrpl4WO",
+        children: s(A, {
+          fieldName: fieldName(label),
+          label,
+          height: "100%",
+          id: nodeId,
+          layoutId: nodeId,
+          variant,
+          width: "100%",
+        }),
+      }),
+    }, nodeId),
+  );
+}
+
+var N, F, I, L, R, z, B, V, H, U, W, K, q, J, Y, X, Z, Q;
 function $() {
   return ($ = e(() => {
     (i(),
@@ -68,14 +119,12 @@ function $() {
       pe(),
       r(),
       ye(),
-      Ce(),
       xe(),
       be(),
       O(),
       T(),
       we(),
       (N = f(A)),
-      (P = f(M)),
       (F = f(k)),
       (I = d(k, { nodeId: `Luuk87L9E`, override: Se, scopeId: `vitrpl4WO` })),
       (L = re(I, ve)),
@@ -96,20 +145,6 @@ function $() {
       (W = (...e) => {
         for (let t of e) if (t && typeof t == `string`) return t;
       }),
-      (G = (e, t, n) => {
-        switch (e.state) {
-          case `success`:
-            return t.success ?? n;
-          case `pending`:
-            return t.pending ?? n;
-          case `error`:
-            return t.error ?? n;
-          case `incomplete`:
-            return t.incomplete ?? n;
-          default:
-            return n;
-        }
-      }),
       (K = { Desktop: `um7RKIIXs`, Phone: `hxuTIxMP7`, Tablet: `sQeoZ57nh` }),
       (q = ({ value: e }) =>
         x()
@@ -125,6 +160,10 @@ function $() {
       (Y = /*#__PURE__*/ o(function (e, r) {
         let i = ne(null),
           o = r ?? i;
+        const enquiry = useEnquirySubmission();
+        const introText = enquiry.available
+          ? intro
+          : `${intro}\nOnline submission is temporarily unavailable.`;
         te();
         let { activeLocale: l, contentLocale: d, setLocale: re } = oe();
         le();
@@ -198,7 +237,7 @@ function $() {
                                     style: {
                                       "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                     },
-                                    children: `Live Entertainment Studio`,
+                                    children: `Events & Advertising`,
                                   }),
                                 }),
                                 className: `framer-1cabp3p`,
@@ -223,7 +262,7 @@ function $() {
                                       "--framer-text-alignment": `start`,
                                       "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                     },
-                                    children: `Start a project`,
+                                    children: `Plan your next event.`,
                                   }),
                                 }),
                                 className: `framer-rkbody`,
@@ -244,7 +283,7 @@ function $() {
                                           "--framer-text-alignment": `start`,
                                           "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                         },
-                                        children: `Tell us what you’re making. We answer every brief within two working days.`,
+                                        children: introText,
                                       }),
                                     }),
                                   },
@@ -259,7 +298,7 @@ function $() {
                                       style: {
                                         "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                       },
-                                      children: `Tell us what you’re making. We answer every brief within two working days.`,
+                                      children: introText,
                                     }),
                                   }),
                                   className: `framer-k4v85g`,
@@ -271,12 +310,15 @@ function $() {
                             ],
                           }),
                           /*#__PURE__*/ s(se, {
-                            action: `https://api.framer.com/forms/v1/forms/1fb11b1d-9ec2-4b69-a367-26776656ef99/submit`,
                             className: `framer-1q19v6r`,
                             "data-border": !0,
-                            "data-framer-name": `Form (Click and from the right panel change destination)`,
+                            "data-framer-name": `Event enquiry form`,
+                            "aria-label": `Event enquiry`,
+                            "aria-busy": enquiry.state === "pending" || undefined,
+                            onSubmitCapture: enquiry.submit,
+                            onKeyDownCapture: submitEnquiryOnEnter,
                             nodeId: `CMFt96yMC`,
-                            children: (e) =>
+                            children: () =>
                               /*#__PURE__*/ c(ee, {
                                 children: [
                                   /*#__PURE__*/ c(`div`, {
@@ -298,7 +340,7 @@ function $() {
                                                 style: {
                                                   "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                                 },
-                                                children: `Your name`,
+                                                children: `Full name`,
                                               }),
                                             }),
                                             className: `framer-7jk3x6`,
@@ -306,13 +348,15 @@ function $() {
                                             verticalAlignment: `top`,
                                             withExternalLayout: !0,
                                           }),
-                                          /*#__PURE__*/ s(C, {
+                                          /*#__PURE__*/ s(EnquiryInput, {
                                             className: `framer-8nwfc5`,
                                             "data-framer-name": `Name Input`,
-                                            inputName: `Name`,
+                                            name: `Name`,
                                             placeholder: `Your name`,
                                             required: !0,
                                             type: `text`,
+                                            autoComplete: `name`,
+                                            pattern: String.raw`.*\S.*`,
                                           }),
                                         ],
                                       }),
@@ -331,7 +375,7 @@ function $() {
                                                 style: {
                                                   "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                                 },
-                                                children: `Email`,
+                                                children: `Email address`,
                                               }),
                                             }),
                                             className: `framer-p389e`,
@@ -339,13 +383,14 @@ function $() {
                                             verticalAlignment: `top`,
                                             withExternalLayout: !0,
                                           }),
-                                          /*#__PURE__*/ s(C, {
+                                          /*#__PURE__*/ s(EnquiryInput, {
                                             className: `framer-txj0n0`,
                                             "data-framer-name": `Email Input`,
-                                            inputName: `Email`,
-                                            placeholder: `you@company.com`,
+                                            name: `Email`,
+                                            placeholder: `you@example.com`,
                                             required: !0,
                                             type: `email`,
+                                            autoComplete: `email`,
                                           }),
                                         ],
                                       }),
@@ -353,12 +398,12 @@ function $() {
                                   }),
                                   /*#__PURE__*/ c(`div`, {
                                     className: `framer-1q2hm6d`,
-                                    "data-framer-name": `Row - Company`,
+                                    "data-framer-name": `Row - Phone and date`,
                                     children: [
                                       /*#__PURE__*/ c(`label`, {
                                         className: `framer-1aib1yq`,
                                         "data-border": !0,
-                                        "data-framer-name": `Field - Company`,
+                                        "data-framer-name": `Field - Phone`,
                                         children: [
                                           /*#__PURE__*/ s(u, {
                                             __fromCanvasComponent: !0,
@@ -370,7 +415,7 @@ function $() {
                                                 style: {
                                                   "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                                 },
-                                                children: `Company`,
+                                                children: `Phone number`,
                                               }),
                                             }),
                                             className: `framer-pr28pn`,
@@ -378,19 +423,23 @@ function $() {
                                             verticalAlignment: `top`,
                                             withExternalLayout: !0,
                                           }),
-                                          /*#__PURE__*/ s(C, {
+                                          /*#__PURE__*/ s(EnquiryInput, {
                                             className: `framer-138xf84`,
-                                            "data-framer-name": `Company Input`,
-                                            inputName: `Company`,
-                                            placeholder: `Optional`,
-                                            type: `text`,
+                                            "data-framer-name": `Phone Input`,
+                                            name: `Phone`,
+                                            placeholder: `+91`,
+                                            type: `tel`,
+                                            autoComplete: `tel`,
+                                            required: !0,
+                                            pattern: phonePattern,
+                                            title: `Enter a phone number with 7 to 15 digits, including your country code if needed.`,
                                           }),
                                         ],
                                       }),
                                       /*#__PURE__*/ c(`label`, {
                                         className: `framer-15g1wbk`,
                                         "data-border": !0,
-                                        "data-framer-name": `Field - Start`,
+                                        "data-framer-name": `Field - Event date`,
                                         children: [
                                           /*#__PURE__*/ s(u, {
                                             __fromCanvasComponent: !0,
@@ -402,7 +451,7 @@ function $() {
                                                 style: {
                                                   "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                                 },
-                                                children: `When would you like to start`,
+                                                children: `Expected event date`,
                                               }),
                                             }),
                                             className: `framer-q6om8w`,
@@ -410,12 +459,12 @@ function $() {
                                             verticalAlignment: `top`,
                                             withExternalLayout: !0,
                                           }),
-                                          /*#__PURE__*/ s(C, {
+                                          /*#__PURE__*/ s(EnquiryInput, {
                                             className: `framer-1vje5n`,
-                                            "data-framer-name": `Start Input`,
-                                            inputName: `Start`,
-                                            placeholder: `This spring`,
-                                            type: `text`,
+                                            "data-framer-name": `Event Date Input`,
+                                            name: `Event date`,
+                                            placeholder: `Select a date`,
+                                            type: `date`,
                                           }),
                                         ],
                                       }),
@@ -439,7 +488,8 @@ function $() {
                                               style: {
                                                 "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                               },
-                                              children: `What do you need`,
+                                              id: `contact-event-requirements`,
+                                              children: `What are you planning?`,
                                             }),
                                           }),
                                           className: `framer-1s16qhk`,
@@ -450,93 +500,9 @@ function $() {
                                         /*#__PURE__*/ c(`div`, {
                                           className: `framer-1e2rucj`,
                                           "data-framer-name": `Chips`,
-                                          children: [
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-1xd8ag0-container`,
-                                                nodeId: `Z9ySglP4g`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Need: A film`,
-                                                  height: `100%`,
-                                                  id: `Z9ySglP4g`,
-                                                  layoutId: `Z9ySglP4g`,
-                                                  variant: W(`oV8Ygbj8M`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `A film`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-1k0jd3z-container`,
-                                                nodeId: `unKKutind`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Need: Photography`,
-                                                  height: `100%`,
-                                                  id: `unKKutind`,
-                                                  layoutId: `unKKutind`,
-                                                  variant: W(`oV8Ygbj8M`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `Photography`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-tw0pmz-container`,
-                                                nodeId: `ZsyDbYHPX`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Need: An identity`,
-                                                  height: `100%`,
-                                                  id: `ZsyDbYHPX`,
-                                                  layoutId: `ZsyDbYHPX`,
-                                                  variant: W(`oV8Ygbj8M`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `An identity`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-wxzq7e-container`,
-                                                nodeId: `wIOnUGP9h`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Need: A website`,
-                                                  height: `100%`,
-                                                  id: `wIOnUGP9h`,
-                                                  layoutId: `wIOnUGP9h`,
-                                                  variant: W(`oV8Ygbj8M`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `A website`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-ieomfx-container`,
-                                                nodeId: `eswaR_1jG`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Need: Something else`,
-                                                  height: `100%`,
-                                                  id: `eswaR_1jG`,
-                                                  layoutId: `eswaR_1jG`,
-                                                  variant: W(`oV8Ygbj8M`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `Something else`,
-                                                }),
-                                              }),
-                                            }),
-                                          ],
+                                          role: `group`,
+                                          "aria-labelledby": `contact-event-requirements`,
+                                          children: enquiryOptions(eventCategories, W(`oV8Ygbj8M`), (label) => `Event: ${label}`),
                                         }),
                                       ],
                                     }),
@@ -559,7 +525,8 @@ function $() {
                                               style: {
                                                 "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                               },
-                                              children: `Budget`,
+                                              id: `contact-budget`,
+                                              children: `Estimated budget (Optional)`,
                                             }),
                                           }),
                                           className: `framer-1uzv823`,
@@ -570,76 +537,9 @@ function $() {
                                         /*#__PURE__*/ c(`div`, {
                                           className: `framer-zp04km`,
                                           "data-framer-name": `Chips`,
-                                          children: [
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-12ay2pl-container`,
-                                                nodeId: `yolZlywHA`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Budget`,
-                                                  height: `100%`,
-                                                  id: `yolZlywHA`,
-                                                  layoutId: `yolZlywHA`,
-                                                  variant: W(`p8qA6ZhKc`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `Under €10k`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-n2jipo-container`,
-                                                nodeId: `ixxrhOELx`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Budget`,
-                                                  height: `100%`,
-                                                  id: `ixxrhOELx`,
-                                                  layoutId: `ixxrhOELx`,
-                                                  variant: W(`p8qA6ZhKc`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `€10k to €25k`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-1oyfzpx-container`,
-                                                nodeId: `RyPgOSPOa`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Budget`,
-                                                  height: `100%`,
-                                                  id: `RyPgOSPOa`,
-                                                  layoutId: `RyPgOSPOa`,
-                                                  variant: W(`p8qA6ZhKc`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `€25k to €50k`,
-                                                }),
-                                              }),
-                                            }),
-                                            /*#__PURE__*/ s(S, {
-                                              height: 200,
-                                              children: /*#__PURE__*/ s(v, {
-                                                className: `framer-gxviyy-container`,
-                                                nodeId: `VJHVGO4kx`,
-                                                scopeId: `vitrpl4WO`,
-                                                children: /*#__PURE__*/ s(A, {
-                                                  bMSspNpRp: `Budget`,
-                                                  height: `100%`,
-                                                  id: `VJHVGO4kx`,
-                                                  layoutId: `VJHVGO4kx`,
-                                                  variant: W(`p8qA6ZhKc`),
-                                                  width: `100%`,
-                                                  xuyyGOzUC: `Over €50k`,
-                                                }),
-                                              }),
-                                            }),
-                                          ],
+                                          role: `radiogroup`,
+                                          "aria-labelledby": `contact-budget`,
+                                          children: enquiryOptions(eventBudgets, W(`p8qA6ZhKc`), () => `Budget`),
                                         }),
                                       ],
                                     }),
@@ -662,7 +562,7 @@ function $() {
                                               style: {
                                                 "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                               },
-                                              children: `Tell us about it`,
+                                              children: `Tell us about your event`,
                                             }),
                                           }),
                                           className: `framer-1equwp4`,
@@ -674,7 +574,7 @@ function $() {
                                           className: `framer-ksreho`,
                                           "data-framer-name": `Message Input`,
                                           inputName: `Message`,
-                                          placeholder: `A few lines are enough`,
+                                          placeholder: `Share your event requirements...`,
                                           type: `textarea`,
                                         }),
                                       ],
@@ -688,45 +588,22 @@ function $() {
                                       "data-border": !0,
                                       "data-framer-name": `Send Row`,
                                       children: [
-                                        /*#__PURE__*/ s(S, {
-                                          height: 200,
-                                          children: /*#__PURE__*/ s(v, {
-                                            className: `framer-a4q91e-container`,
-                                            nodeId: `O1O_ClLJd`,
-                                            scopeId: `vitrpl4WO`,
-                                            children: /*#__PURE__*/ s(M, {
-                                              b0C3WMp_e: `Send it`,
-                                              height: `100%`,
-                                              i5IH6q2Ak: `That didn’t send. Try again, or write to us`,
-                                              id: `O1O_ClLJd`,
-                                              K6mvt4pS2: `Sending`,
-                                              layoutId: `O1O_ClLJd`,
-                                              muTbMpuJk: `Thank you, we’ll write back soon`,
-                                              type: `submit`,
-                                              variant: G(
-                                                e,
-                                                {
-                                                  error: `EkfdTJ7xS`,
-                                                  pending: `zP39LVV8t`,
-                                                  success: `FhOYdzOIq`,
-                                                },
-                                                W(`lTb4PQe1g`)
-                                              ),
-                                              width: `100%`,
-                                            }),
-                                          }),
+                                        /*#__PURE__*/ s(EnquiryAction, {
+                                          available: enquiry.available,
+                                          state: enquiry.state,
                                         }),
-                                        /*#__PURE__*/ s(u, {
+                                        enquiry.available && /*#__PURE__*/ s(u, {
                                           __fromCanvasComponent: !0,
                                           children: /*#__PURE__*/ s(t, {
                                             children: /*#__PURE__*/ s(`p`, {
                                               className: `framer-styles-preset-16vyte9`,
                                               "data-styles-preset": `Ux8syKjd1`,
                                               dir: `auto`,
+                                              role: `status`,
                                               style: {
                                                 "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                               },
-                                              children: `We answer every brief within two working days.`,
+                                              children: enquiry.status,
                                             }),
                                           }),
                                           className: `framer-1jwxexk`,
@@ -759,7 +636,7 @@ function $() {
                                         style: {
                                           "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                         },
-                                        children: `Write to us`,
+                                        children: `Connect with us`,
                                       }),
                                     }),
                                     className: `framer-3gv7ld`,
@@ -779,7 +656,7 @@ function $() {
                                       children: /*#__PURE__*/ s(L, {
                                         height: `100%`,
                                         id: `Luuk87L9E`,
-                                        k9Smrwc05: `https://www.instagram.com/masshawevents/`,
+                                        k9Smrwc05: instagramUrl,
                                         layoutId: `Luuk87L9E`,
                                         name: `Copy Email`,
                                         u4uiL68KW: `@masshawevents`,
@@ -804,7 +681,7 @@ function $() {
                                         style: {
                                           "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                         },
-                                        children: `Studio`,
+                                        children: `Location`,
                                       }),
                                     }),
                                     className: `framer-1gbma45`,
@@ -822,7 +699,7 @@ function $() {
                                         style: {
                                           "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                         },
-                                        children: `Available by inquiry`,
+                                        children: `Hyderabad, India`,
                                       }),
                                     }),
                                     className: `framer-11e807r`,
@@ -834,7 +711,7 @@ function $() {
                               }),
                               /*#__PURE__*/ c(`div`, {
                                 className: `framer-s1p8e`,
-                                "data-framer-name": `Hours`,
+                                "data-framer-name": `Local time`,
                                 children: [
                                   /*#__PURE__*/ s(u, {
                                     __fromCanvasComponent: !0,
@@ -846,28 +723,10 @@ function $() {
                                         style: {
                                           "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                         },
-                                        children: `Hours`,
+                                        children: `Local time`,
                                       }),
                                     }),
                                     className: `framer-1uhwhn4`,
-                                    fonts: [`Inter`],
-                                    verticalAlignment: `top`,
-                                    withExternalLayout: !0,
-                                  }),
-                                  /*#__PURE__*/ s(u, {
-                                    __fromCanvasComponent: !0,
-                                    children: /*#__PURE__*/ s(t, {
-                                      children: /*#__PURE__*/ s(`p`, {
-                                        className: `framer-styles-preset-16vyte9`,
-                                        "data-styles-preset": `Ux8syKjd1`,
-                                        dir: `auto`,
-                                        style: {
-                                          "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                        },
-                                        children: `Monday to Friday, 10:00 to 19:00`,
-                                      }),
-                                    }),
-                                    className: `framer-bauwkg`,
                                     fonts: [`Inter`],
                                     verticalAlignment: `top`,
                                     withExternalLayout: !0,
@@ -883,8 +742,6 @@ function $() {
                                       scopeId: `vitrpl4WO`,
                                       children: /*#__PURE__*/ s(j, {
                                         city: `Hyderabad`,
-                                        closedLabel: `closed now`,
-                                        closes: 19,
                                         dot: `var(--token-de8a898b-6e5c-428e-a93e-3e4f85ab4784)`,
                                         font: {
                                           fontFamily: `"Inter Display", "Inter Display Placeholder", sans-serif`,
@@ -899,11 +756,9 @@ function $() {
                                         id: `fympxLORU`,
                                         layoutId: `fympxLORU`,
                                         name: `Local Time`,
-                                        openLabel: `open now`,
-                                        opens: 10,
+                                        showStatus: false,
                                         text: `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
-                                        timeZone: `Europe/Brussels`,
-                                        weekends: !1,
+                                        timeZone: `Asia/Kolkata`,
                                         width: `100%`,
                                       }),
                                     }),
@@ -924,6 +779,7 @@ function $() {
         );
       })),
       (X = [
+        ...contactEnquiryStyles,
         `.framer-D0hAW.framer-qta4rh, .framer-D0hAW .framer-qta4rh { display: block; }`,
         `.framer-D0hAW.framer-1cffdcv { align-content: center; align-items: center; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: flex-start; overflow: var(--overflow-clip-fallback, clip); padding: 0px; position: relative; width: 1200px; }`,
         `.framer-D0hAW .framer-1d3l3d9 { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: flex-start; padding: 0px; position: relative; width: 100%; }`,
@@ -1090,7 +946,6 @@ function $() {
             ],
           },
           ...N,
-          ...P,
           ...F,
           ...R,
           ...m(_e),
@@ -1099,7 +954,7 @@ function $() {
         { supportsExplicitInterCodegen: !0 }
       ),
       (Z.loader = {
-        load: (e, t) => b([() => l(A, {}, t), () => l(M, {}, t), () => l(k, {}, t)], t),
+        load: (e, t) => b([() => l(A, {}, t), () => l(k, {}, t)], t),
       }),
       (Q = {
         exports: {

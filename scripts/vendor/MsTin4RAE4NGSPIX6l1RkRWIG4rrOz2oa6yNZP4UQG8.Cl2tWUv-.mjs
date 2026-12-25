@@ -447,11 +447,13 @@ function Ue() {
                                                                 /*#__PURE__*/ o(`p`, {
                                   className: `framer-text framer-styles-preset-1tnw7uc framer-hero-intro-title`,
                                   dir: `auto`,
+                                  style: { "--framer-text-alignment": "center", textAlign: "center" },
                                   children: `Events. Advertising. Meaningful experiences.`,
                                 }),
                                 /*#__PURE__*/ o(`p`, {
                                   className: `framer-text framer-styles-preset-16vyte9 framer-hero-intro-sub`,
                                   dir: `auto`,
+                                  style: { "--framer-text-alignment": "center", textAlign: "center" },
                                   children: `Bringing brands and audiences together.`,
                                 }),
                               ],
@@ -947,12 +949,10 @@ function Ue() {
                                     "className": "masshaw-founder-portrait-frame",
                                     children: /*#__PURE__*/ o("img", {
                                       "className": "masshaw-founder-image",
-                                      "src": "/assets/images/ali-khadar-founder-1672.webp",
-                                      "srcSet": "/assets/images/ali-khadar-founder-768.webp 768w, /assets/images/ali-khadar-founder-1200.webp 1200w, /assets/images/ali-khadar-founder-1672.webp 1672w",
-                                      "sizes": "(max-width: 809px) 100vw, 50vw",
-                                      "alt": "Ali Khadar in a maroon blazer in front of the MASSHAW logo wall",
-                                      "width": 1672,
-                                      "height": 941,
+                                      "src": "/assets/images/masshaw-founder-corporate-portrait.png",
+                                      "alt": "Ali Khadar in a beige suit in front of the MASSHAW logo wall",
+                                      "width": 1415,
+                                      "height": 1111,
                                       "decoding": "async",
                                       "loading": "lazy",
                                     }),
@@ -1193,6 +1193,7 @@ function Ue() {
                                     buttons: !0,
                                     color: `#F2F1ED`,
                                     earlier: `Earlier`,
+                                    growthPeriod: { from: 2008, to: 2018, label: "Professional Growth" },
                                     entries: [
                                       {
                                         id: `ak2006`,
