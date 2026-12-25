@@ -1,5 +1,6 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
 import { FooterStageName } from "../stage-footer.mjs";
+import { SiteNavigation } from "../site-navigation.mjs";
 import {
   D as t,
   F as n,
@@ -13834,7 +13835,7 @@ function Si() {
                                           scopeId: `BxTSBIIrd`,
                                           children: /*#__PURE__*/ d(er, {
                                             G_AaOBa69: `YouTube`,
-                                            GOyGT9Rwn: `https://www.youtube.com`,
+                                            GOyGT9Rwn: `https://www.youtube.com/@masshawevents7057`,
                                             height: `100%`,
                                             id: `T1unG8mjK`,
                                             layoutId: `T1unG8mjK`,
@@ -15583,55 +15584,6 @@ function la() {
                                         /*#__PURE__*/ d(ue, {
                                           links: [
                                             {
-                                              href: { webPageId: `UsOKlhnXA` },
-                                              implicitPathVariables: void 0,
-                                            },
-                                            {
-                                              href: { webPageId: `UsOKlhnXA` },
-                                              implicitPathVariables: void 0,
-                                            },
-                                            {
-                                              href: { webPageId: `UsOKlhnXA` },
-                                              implicitPathVariables: void 0,
-                                            },
-                                          ],
-                                          children: (e) =>
-                                            /*#__PURE__*/ d(ge, {
-                                              breakpoint: m,
-                                              overrides: {
-                                                cuWRV_fbR: { y: void 0 },
-                                                Tf0PjfvKN: { y: 1218.4 },
-                                              },
-                                              children: /*#__PURE__*/ d(_, {
-                                                height: 200,
-                                                y: 1138,
-                                                children: /*#__PURE__*/ d(he, {
-                                                  className: `framer-ia2a6d-container`,
-                                                  nodeId: `IXitPFZt0`,
-                                                  scopeId: `gR4t78emg`,
-                                                  children: /*#__PURE__*/ d(ge, {
-                                                    breakpoint: m,
-                                                    overrides: {
-                                                      cuWRV_fbR: { GOyGT9Rwn: e[2] },
-                                                      Tf0PjfvKN: { GOyGT9Rwn: e[1] },
-                                                    },
-                                                    children: /*#__PURE__*/ d(er, {
-                                                      G_AaOBa69: `Journal`,
-                                                      GOyGT9Rwn: e[0],
-                                                      height: `100%`,
-                                                      id: `IXitPFZt0`,
-                                                      layoutId: `IXitPFZt0`,
-                                                      variant: ta(`Ja0CGsIU3`),
-                                                      width: `100%`,
-                                                    }),
-                                                  }),
-                                                }),
-                                              }),
-                                            }),
-                                        }),
-                                        /*#__PURE__*/ d(ue, {
-                                          links: [
-                                            {
                                               href: { webPageId: `vitrpl4WO` },
                                               implicitPathVariables: void 0,
                                             },
@@ -15711,7 +15663,7 @@ function la() {
                                     [`Masshaw Events`, `https://www.instagram.com/masshawevents/`],
                                     [`Masshaw Live`, `https://www.instagram.com/masshawlive/`],
                                     [`Facebook`, `https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr`],
-                                    [`YouTube`, `https://youtube.com/@masshawevents7057`],
+                                    [`YouTube`, `https://www.youtube.com/@masshawevents7057`],
                                     [`LinkedIn`, `https://www.linkedin.com/in/masshaw-events-462543458/`],
                                   ].map(([label, href]) =>
                                     /*#__PURE__*/ d(`a`, {
@@ -15784,7 +15736,7 @@ function la() {
                         children: /*#__PURE__*/ d(ge, {
                           breakpoint: m,
                           overrides: { cuWRV_fbR: { variant: ta(`bmOvtQkK0`) } },
-                          children: /*#__PURE__*/ d(xi, {
+                          children: /*#__PURE__*/ d(SiteNavigation, {
                             height: `100%`,
                             id: `wHvLyVi1w`,
                             layoutId: `wHvLyVi1w`,
@@ -15807,7 +15759,7 @@ function la() {
                         nodeId: `hqHGCskgE`,
                         scopeId: `gR4t78emg`,
                         children: /*#__PURE__*/ d(pn, {
-                          enabled: !0,
+                          enabled: p === !1,
                           height: `100%`,
                           id: `hqHGCskgE`,
                           intensity: 70,

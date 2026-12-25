@@ -6,11 +6,11 @@ function t(e, t) {
       { hash: `1a0hgdf`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `crsehb`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Identities, packaging and websites we made for fashion, culture and hospitality brands. Point at a title to see the work.`,
+    description: `Explore MASSHAW’s selected concerts, event productions, cultural celebrations and entertainment collaborations.`,
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-vtt3E`,
-    title: `Our Work — Masshaw Live`,
+    title: `Event Portfolio | MASSHAW LIVE, Hyderabad`,
     viewport: `width=device-width`,
   };
 }

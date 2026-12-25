@@ -3,7 +3,20 @@ import { A as React } from "./vendor/react.CH8lQWY-.mjs";
 export function FooterStageName() {
   const { createElement: h, useEffect, useRef } = React;
   const stage = useRef(null);
-  useEffect(() => mountStageLights(stage.current), []);
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") return mountStageLights(element);
+    let dispose;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        dispose = mountStageLights(element);
+      }
+    }, { rootMargin: "160px" });
+    observer.observe(element);
+    return () => { observer.disconnect(); dispose?.(); };
+  }, []);
 
   return h("div", { className: "msf-stage" },
     h("div", {

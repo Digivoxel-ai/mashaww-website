@@ -1,11 +1,11 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
 function t(e, t) {
   return {
-    description: `Masshaw Live — Live Events, Concerts, and Experiential Production.`,
+    description: `MASSHAW brings event planning, live entertainment, production support and advertising together in Hyderabad.`,
     favicon: `assets/images/masshaw-favicon.png`,
     robots: `max-image-preview:large`,
     socialImage: `assets/images/masshaw-og.png`,
-    title: `Masshaw Live`,
+    title: `MASSHAW | Events & Advertising Company in Hyderabad`,
   };
 }
 function n() {

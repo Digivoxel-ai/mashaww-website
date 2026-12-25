@@ -6,11 +6,11 @@ function t(e, t) {
       { hash: `5y7deu`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `be6pw2`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Write to the studio: tell us about your project, your timing and what you need from us.`,
+    description: `Discuss your event, live production, concert collaboration or advertising requirements with MASSHAW in Hyderabad.`,
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-D0hAW`,
-    title: `Contact Us — Masshaw Live`,
+    title: `Contact MASSHAW | Event Enquiries in Hyderabad`,
     viewport: `width=device-width`,
   };
 }

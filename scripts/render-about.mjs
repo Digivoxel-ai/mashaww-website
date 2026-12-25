@@ -43,20 +43,30 @@ if (!footerButtonStyles) {
   throw new Error("Could not find the exported footer button styles.");
 }
 
+const navPattern = /<div class="framer-qhzoac-container"[\s\S]*?(?=<div class="framer-1xm1k3b-container")/;
 const footerPages = [];
 for (const [page, routeId] of [
   ["work", "niqSIuNN8"],
   ["contact", "vitrpl4WO"],
   ["journal", "UsOKlhnXA"],
+  ["index", "Nx03CcVnU"],
+  ["404", "duYWADDwN"],
 ]) {
   const path = new URL(`../${page}.html`, import.meta.url);
   const html = readFileSync(path, "utf8");
-  const footer = (await renderRoute(routeId)).match(footerPattern)?.[0];
-  if (!footer?.includes("masshaw-site-footer") || footer.includes("<!--$!-->") ||
-      !footerPattern.test(html)) {
-    throw new Error(`Could not sync the ${page} footer.`);
+  const rendered = await renderRoute(routeId);
+  const nav = rendered.match(navPattern)?.[0];
+  if (!nav?.includes("masshaw-nav-bar") || !navPattern.test(html)) {
+    throw new Error(`Could not sync the ${page} navigation.`);
   }
-  const updated = html.replace(footerPattern, () => footer);
+  let updated = html.replace(navPattern, () => nav);
+  if (page !== "index" && page !== "404") {
+    const footer = rendered.match(footerPattern)?.[0];
+    if (!footer?.includes("masshaw-site-footer") || footer.includes("<!--$!-->") || !footerPattern.test(html)) {
+      throw new Error(`Could not sync the ${page} footer.`);
+    }
+    updated = updated.replace(footerPattern, () => footer);
+  }
   footerPages.push([path, html, updated]);
 }
 
