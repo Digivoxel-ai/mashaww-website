@@ -237,7 +237,6 @@ function compileShader(gl, type, src){
 export function mountStageLights(root) {
   const letters = [...root.querySelectorAll("[data-letter]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const touchFirst = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   const listeners = new AbortController();
   const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: listeners.signal });
   const canvas = root.querySelector(".msf-gl");
@@ -471,60 +470,161 @@ export function mountStageLights(root) {
   var rafId = 0;
   var lastTime = 0;
   var inView = false;
+  var isPageVisible = !document.hidden;
   var introStart = null;
   var introPlayed = false;
   var touch = null;
   var touchReleaseTimer = 0;
   var lastTouchAt = -Infinity;
+  var lastManualAt = -Infinity;
+  var ambientTimer = 0;
+  var ambientCues = [];
+  var ambientStep = 0;
+
+  var AMBIENT_PATTERNS = [
+    [{ idx: 1, delay: 0, dur: 2400, peak: 0.52 }, { idx: 5, delay: 380, dur: 2400, peak: 0.48 }],
+    [{ idx: 3, delay: 0, dur: 2600, peak: 0.58 }],
+    [{ idx: 0, delay: 0, dur: 2300, peak: 0.50 }, { idx: 4, delay: 420, dur: 2300, peak: 0.50 }],
+    [{ idx: 2, delay: 0, dur: 2400, peak: 0.48 }, { idx: 6, delay: 360, dur: 2500, peak: 0.54 }],
+    [{ idx: 4, delay: 0, dur: 2200, peak: 0.52 }, { idx: 1, delay: 440, dur: 2200, peak: 0.46 }],
+    [{ idx: 0, delay: 0, dur: 2500, peak: 0.50 }, { idx: 6, delay: 320, dur: 2500, peak: 0.50 }],
+  ];
+
+  function clearAmbientTimer(){
+    if(ambientTimer){
+      window.clearTimeout(ambientTimer);
+      ambientTimer = 0;
+    }
+  }
+
+  function clearAmbient(){
+    clearAmbientTimer();
+    ambientCues = [];
+  }
+
+  function canRunAuto(){
+    return inView && isPageVisible && !reduceMotion && activeIdx < 0 && !touch && introStart === null;
+  }
+
+  function scheduleAmbient(delayMs){
+    clearAmbientTimer();
+    if(!canRunAuto() || !introPlayed) return;
+    var wait = typeof delayMs === "number" ? delayMs : (1500 + Math.round(Math.random() * 900));
+    ambientTimer = window.setTimeout(function(){
+      ambientTimer = 0;
+      if(!canRunAuto()) return;
+      var now = performance.now();
+      if(now - lastManualAt < 2400){
+        scheduleAmbient(2400 - (now - lastManualAt));
+        return;
+      }
+      var pattern = AMBIENT_PATTERNS[ambientStep % AMBIENT_PATTERNS.length];
+      ambientStep++;
+      ambientCues = pattern.map(function(spec, k){
+        return {
+          idx: spec.idx,
+          start: now + spec.delay,
+          duration: spec.dur,
+          peak: spec.peak,
+          uMin: 0.24 + (k % 2) * 0.05,
+          uMax: 0.58 + (k % 2) * 0.06,
+        };
+      });
+      ensureTick();
+    }, wait);
+  }
 
   function tick(now){
     rafId = 0;
-    if(!inView) return;
-    // One restrained, touch-only reveal on entering the footer. Manual
-    // interaction always takes priority and cancels this cue.
-    if(introStart !== null){
-      const index = Math.floor((now - introStart) / 950);
-      if(index >= items.length){
-        introStart = null;
-        activeIdx = -1;
-      } else {
-        activeIdx = Math.max(0, index);
-      }
-    }
+    if(!inView || (!isPageVisible && activeIdx < 0 && !touch)) return;
+
     var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
     var keepRunning = false;
+    var hasManual = activeIdx >= 0;
+
+    // 1. Scroll-triggered once-per-visit concert introduction across all 7 spotlights
+    var introRunning = !hasManual && introStart !== null && !reduceMotion && isPageVisible;
+    var introT = introRunning ? (now - introStart) / 1000 : -1;
+    var INTRO_STAGGER = 0.18;
+    var INTRO_HOLD = 1.05;
+    var INTRO_TOTAL = (items.length - 1) * INTRO_STAGGER + INTRO_HOLD;
+    if(introRunning && introT >= INTRO_TOTAL){
+      introStart = null;
+      introRunning = false;
+      scheduleAmbient(1900);
+    }
+
+    // 2. Ambient staggered cues when idle in the footer
+    if(!hasManual && !introRunning && ambientCues.length){
+      ambientCues = ambientCues.filter(function(c){ return now < c.start + c.duration; });
+      if(!ambientCues.length){
+        scheduleAmbient();
+      }
+    }
 
     for(var i = 0; i < items.length; i++){
       var it = items[i];
-      var isActive = (i === activeIdx);
-      var targetPower = isActive ? 1 : 0;
+      var isManual = (i === activeIdx);
+      var targetPower = 0;
+      var targetU = 0;
 
-      if(reduceMotion){
-        it.power = targetPower;
-        it.u = isActive ? 0.56 : 0;
-        continue;
+      if(hasManual){
+        targetPower = isManual ? 1 : 0;
+        if(reduceMotion){
+          it.power = targetPower;
+          it.u = isManual ? 0.56 : 0;
+          continue;
+        }
+        if(isManual){
+          it.phase += dt * 2.25;
+          targetU = 0.52 - Math.cos(it.phase) * 0.42;
+          keepRunning = true;
+        } else {
+          it.phase = 0;
+        }
+      } else if(introRunning){
+        var localT = introT - i * INTRO_STAGGER;
+        if(localT > 0 && localT < INTRO_HOLD){
+          var pNorm = localT / INTRO_HOLD;
+          var env = Math.pow(Math.sin(Math.PI * pNorm), 0.78);
+          targetPower = env * 0.88;
+          targetU = 0.20 + 0.46 * Math.sin(Math.PI * pNorm);
+        }
+        keepRunning = true;
+      } else if(ambientCues.length && !reduceMotion && isPageVisible){
+        var cue = null;
+        for(var cIdx = 0; cIdx < ambientCues.length; cIdx++){
+          if(ambientCues[cIdx].idx === i){ cue = ambientCues[cIdx]; break; }
+        }
+        if(cue){
+          keepRunning = true;
+          if(now >= cue.start){
+            var aNorm = (now - cue.start) / cue.duration;
+            var aEnv = Math.sin(Math.PI * aNorm);
+            targetPower = aEnv * cue.peak;
+            targetU = cue.uMin + (cue.uMax - cue.uMin) * (0.5 - 0.5 * Math.cos(aNorm * Math.PI));
+          }
+        }
+        it.phase = 0;
+      } else {
+        it.phase = 0;
+        if(reduceMotion){
+          it.power = 0;
+          it.u = 0;
+          continue;
+        }
       }
 
-      var pSpeed = isActive ? 8.5 : 4.6;
+      var pSpeed = targetPower > it.power ? (hasManual ? 8.5 : 6.2) : 4.2;
       it.power += (targetPower - it.power) * (1 - Math.exp(-pSpeed * dt));
       if(Math.abs(targetPower - it.power) < 0.002) it.power = targetPower;
 
-      var targetU;
-      if(isActive){
-        it.phase += dt * 2.25;
-        targetU = 0.52 - Math.cos(it.phase) * 0.42;
-        keepRunning = true;
-      } else {
-        targetU = 0;
-        it.phase = 0;
-      }
-
-      var uSpeed = isActive ? 6.8 : 3.8;
+      var uSpeed = targetU > 0 ? (hasManual ? 6.8 : 4.6) : 3.4;
       it.u += (targetU - it.u) * (1 - Math.exp(-uSpeed * dt));
-      if(!isActive && it.u < 0.002 && it.power === 0){
+      if(targetPower === 0 && it.power === 0 && it.u < 0.002){
         it.u = 0;
-      } else if(isActive || it.power > 0 || it.u > 0.002){
+      } else if(targetPower > 0 || it.power > 0 || it.u > 0.002){
         keepRunning = true;
       }
     }
@@ -538,7 +638,7 @@ export function mountStageLights(root) {
   }
 
   function ensureTick(){
-    if(!rafId && inView){
+    if(!rafId && inView && (isPageVisible || activeIdx >= 0 || touch)){
       lastTime = 0;
       rafId = window.requestAnimationFrame(tick);
     }
@@ -546,13 +646,22 @@ export function mountStageLights(root) {
 
   function setActive(idx){
     if(activeIdx === idx) return;
+    var prev = activeIdx;
     activeIdx = idx;
+    if(idx >= 0){
+      clearAmbient();
+    } else if(prev >= 0){
+      lastManualAt = performance.now();
+      scheduleAmbient(2500);
+    }
     ensureTick();
   }
 
   function cancelIntro(){
     introStart = null;
     introPlayed = true;
+    lastManualAt = performance.now();
+    clearAmbient();
   }
 
   function clearTouchRelease(){
@@ -691,6 +800,36 @@ export function mountStageLights(root) {
     setActive(-1);
   });
 
+  listen(document, "visibilitychange", function(){
+    isPageVisible = !document.hidden;
+    if(!isPageVisible){
+      if(rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastTime = 0;
+      clearAmbient();
+      introStart = null;
+      if(activeIdx < 0 && !touch){
+        for(var i = 0; i < items.length; i++){
+          items[i].power = 0;
+          items[i].u = 0;
+          items[i].phase = 0;
+        }
+        renderFrame();
+      }
+      return;
+    }
+    if(inView){
+      if(!reduceMotion && !introPlayed && !touch && activeIdx < 0){
+        introPlayed = true;
+        introStart = performance.now();
+        ensureTick();
+      } else {
+        scheduleAmbient(1400);
+        ensureTick();
+      }
+    }
+  });
+
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     if(!inView){
@@ -698,7 +837,7 @@ export function mountStageLights(root) {
       rafId = 0;
       lastTime = 0;
       introStart = null;
-      introPlayed = false;
+      clearAmbient();
       touch = null;
       clearTouchRelease();
       activeIdx = -1;
@@ -706,11 +845,15 @@ export function mountStageLights(root) {
       renderFrame();
       return;
     }
-    if(touchFirst && !reduceMotion && !introPlayed && !touch &&
+    if(!reduceMotion && isPageVisible && !introPlayed && !touch && activeIdx < 0 &&
         entry.intersectionRatio >= 0.35){
       introPlayed = true;
       introStart = performance.now();
-      setActive(0);
+      ensureTick();
+      return;
+    }
+    if(introPlayed && !reduceMotion && isPageVisible && !touch && activeIdx < 0 && introStart === null){
+      scheduleAmbient(1400);
     }
     ensureTick();
   }, { threshold: [0, 0.35] });
@@ -727,6 +870,7 @@ export function mountStageLights(root) {
   return () => {
     listeners.abort();
     clearTouchRelease();
+    clearAmbient();
     visibility.disconnect();
     resize.disconnect();
     cancelAnimationFrame(rafId);
