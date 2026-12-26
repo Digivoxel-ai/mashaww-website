@@ -12840,6 +12840,96 @@ function Pr() {
                         ...hr({ UdxbNffKc: { value: wr } }, ie, se),
                         children: /*#__PURE__*/ d(ue, {
                           links: [
+                            { href: { webPageId: `ANii2oB8a` }, implicitPathVariables: void 0 },
+                            { href: { webPageId: `ANii2oB8a` }, implicitPathVariables: void 0 },
+                          ],
+                          children: (e) =>
+                            /*#__PURE__*/ d(_, {
+                              height: 64,
+                              y:
+                                (s?.y || 0) +
+                                0 +
+                                (((s?.height || 264) - 0 - 256) / 2 + 0 + 0) +
+                                0 +
+                                64,
+                              children: /*#__PURE__*/ d(b, {
+                                className: `framer-1ic6bm2-container`,
+                                layoutDependency: pe,
+                                layoutId: `bZwa0VIKH-container`,
+                                nodeId: `bZwa0VIKH`,
+                                rendersWithMotion: !0,
+                                scopeId: `qtlFJDZt9`,
+                                style: { opacity: 0.99 },
+                                variants: { UdxbNffKc: { opacity: 0 } },
+                                children: /*#__PURE__*/ d(pr, {
+                                  gKarjNO9b: e[0],
+                                  height: `100%`,
+                                  id: `bZwa0VIKH`,
+                                  layoutId: `bZwa0VIKH`,
+                                  plHDvtsxT: `About`,
+                                  RRHNMAX9Y: ge,
+                                  variant: Cr(`S3xxCDZkR`),
+                                  width: `100%`,
+                                  ...hr(
+                                    { UdxbNffKc: { gKarjNO9b: e[1], variant: Cr(`ST0QxVi0V`) } },
+                                    ie,
+                                    se
+                                  ),
+                                }),
+                              }),
+                            }),
+                        }),
+                      }),
+                      /*#__PURE__*/ d(Tr, {
+                        value: Dr,
+                        ...hr({ UdxbNffKc: { value: wr } }, ie, se),
+                        children: /*#__PURE__*/ d(ue, {
+                          links: [
+                            { href: { webPageId: `vitrpl4WO` }, implicitPathVariables: void 0 },
+                            { href: { webPageId: `vitrpl4WO` }, implicitPathVariables: void 0 },
+                          ],
+                          children: (e) =>
+                            /*#__PURE__*/ d(_, {
+                              height: 64,
+                              y:
+                                (s?.y || 0) +
+                                0 +
+                                (((s?.height || 264) - 0 - 256) / 2 + 0 + 0) +
+                                0 +
+                                128,
+                              children: /*#__PURE__*/ d(b, {
+                                className: `framer-1avqb2u-container`,
+                                layoutDependency: pe,
+                                layoutId: `IDSzy2_dA-container`,
+                                nodeId: `IDSzy2_dA`,
+                                rendersWithMotion: !0,
+                                scopeId: `qtlFJDZt9`,
+                                style: { opacity: 0.99 },
+                                variants: { UdxbNffKc: { opacity: 0 } },
+                                children: /*#__PURE__*/ d(pr, {
+                                  gKarjNO9b: e[0],
+                                  height: `100%`,
+                                  id: `IDSzy2_dA`,
+                                  layoutId: `IDSzy2_dA`,
+                                  plHDvtsxT: `Contact`,
+                                  RRHNMAX9Y: ge,
+                                  variant: Cr(`S3xxCDZkR`),
+                                  width: `100%`,
+                                  ...hr(
+                                    { UdxbNffKc: { gKarjNO9b: e[1], variant: Cr(`ST0QxVi0V`) } },
+                                    ie,
+                                    se
+                                  ),
+                                }),
+                              }),
+                            }),
+                        }),
+                      }),
+                      /*#__PURE__*/ d(Tr, {
+                        value: Or,
+                        ...hr({ UdxbNffKc: { value: wr } }, ie, se),
+                        children: /*#__PURE__*/ d(ue, {
+                          links: [
                             { href: { webPageId: `evtsMshw1` }, implicitPathVariables: void 0 },
                             { href: { webPageId: `evtsMshw1` }, implicitPathVariables: void 0 },
                           ],
@@ -12851,7 +12941,7 @@ function Pr() {
                                 0 +
                                 (((s?.height || 264) - 0 - 256) / 2 + 0 + 0) +
                                 0 +
-                                64,
+                                192,
                               children: /*#__PURE__*/ d(b, {
                                 className: `framer-1evtsm1-container masshaw-nav-events-item`,
                                 layoutDependency: pe,
@@ -12885,96 +12975,6 @@ function Pr() {
                                         "aria-hidden": `true`,
                                       }),
                                   ],
-                                }),
-                              }),
-                            }),
-                        }),
-                      }),
-                      /*#__PURE__*/ d(Tr, {
-                        value: Dr,
-                        ...hr({ UdxbNffKc: { value: wr } }, ie, se),
-                        children: /*#__PURE__*/ d(ue, {
-                          links: [
-                            { href: { webPageId: `ANii2oB8a` }, implicitPathVariables: void 0 },
-                            { href: { webPageId: `ANii2oB8a` }, implicitPathVariables: void 0 },
-                          ],
-                          children: (e) =>
-                            /*#__PURE__*/ d(_, {
-                              height: 64,
-                              y:
-                                (s?.y || 0) +
-                                0 +
-                                (((s?.height || 264) - 0 - 256) / 2 + 0 + 0) +
-                                0 +
-                                128,
-                              children: /*#__PURE__*/ d(b, {
-                                className: `framer-1ic6bm2-container`,
-                                layoutDependency: pe,
-                                layoutId: `bZwa0VIKH-container`,
-                                nodeId: `bZwa0VIKH`,
-                                rendersWithMotion: !0,
-                                scopeId: `qtlFJDZt9`,
-                                style: { opacity: 0.99 },
-                                variants: { UdxbNffKc: { opacity: 0 } },
-                                children: /*#__PURE__*/ d(pr, {
-                                  gKarjNO9b: e[0],
-                                  height: `100%`,
-                                  id: `bZwa0VIKH`,
-                                  layoutId: `bZwa0VIKH`,
-                                  plHDvtsxT: `About`,
-                                  RRHNMAX9Y: ge,
-                                  variant: Cr(`S3xxCDZkR`),
-                                  width: `100%`,
-                                  ...hr(
-                                    { UdxbNffKc: { gKarjNO9b: e[1], variant: Cr(`ST0QxVi0V`) } },
-                                    ie,
-                                    se
-                                  ),
-                                }),
-                              }),
-                            }),
-                        }),
-                      }),
-                      /*#__PURE__*/ d(Tr, {
-                        value: Or,
-                        ...hr({ UdxbNffKc: { value: wr } }, ie, se),
-                        children: /*#__PURE__*/ d(ue, {
-                          links: [
-                            { href: { webPageId: `vitrpl4WO` }, implicitPathVariables: void 0 },
-                            { href: { webPageId: `vitrpl4WO` }, implicitPathVariables: void 0 },
-                          ],
-                          children: (e) =>
-                            /*#__PURE__*/ d(_, {
-                              height: 64,
-                              y:
-                                (s?.y || 0) +
-                                0 +
-                                (((s?.height || 264) - 0 - 256) / 2 + 0 + 0) +
-                                0 +
-                                192,
-                              children: /*#__PURE__*/ d(b, {
-                                className: `framer-1avqb2u-container`,
-                                layoutDependency: pe,
-                                layoutId: `IDSzy2_dA-container`,
-                                nodeId: `IDSzy2_dA`,
-                                rendersWithMotion: !0,
-                                scopeId: `qtlFJDZt9`,
-                                style: { opacity: 0.99 },
-                                variants: { UdxbNffKc: { opacity: 0 } },
-                                children: /*#__PURE__*/ d(pr, {
-                                  gKarjNO9b: e[0],
-                                  height: `100%`,
-                                  id: `IDSzy2_dA`,
-                                  layoutId: `IDSzy2_dA`,
-                                  plHDvtsxT: `Contact`,
-                                  RRHNMAX9Y: ge,
-                                  variant: Cr(`S3xxCDZkR`),
-                                  width: `100%`,
-                                  ...hr(
-                                    { UdxbNffKc: { gKarjNO9b: e[1], variant: Cr(`ST0QxVi0V`) } },
-                                    ie,
-                                    se
-                                  ),
                                 }),
                               }),
                             }),
@@ -13185,7 +13185,7 @@ function useMenuLock(open, ref, variant, setVariant) {
   s(() => {
     if (!open || !ref.current?.getClientRects().length || typeof document === `undefined`) return;
     const html = document.documentElement;
-    const overflow = html.style.overflow;
+    const prevOverflow = html.style.overflow;
     html.style.overflow = `hidden`;
     const keydown = event => {
       if (event.key !== `Escape`) return;
@@ -13195,7 +13195,8 @@ function useMenuLock(open, ref, variant, setVariant) {
     };
     document.addEventListener(`keydown`, keydown);
     return () => {
-      html.style.overflow = overflow;
+      // Never restore a stale hidden lock if another route transition raced during unmount.
+      html.style.overflow = prevOverflow === `hidden` ? `` : prevOverflow;
       document.removeEventListener(`keydown`, keydown);
     };
   }, [open, variant, ref, setVariant]);
@@ -13293,11 +13294,28 @@ function Si() {
           ye = ge(async (...e) => {
             await _e(() => fe(`bmOvtQkK0`, !0), 1300);
           }),
+          markLogoHome = (event) => {
+            try {
+              sessionStorage.setItem(`lacquer-hall-entered`, `1`);
+              sessionStorage.setItem(`lacquer-hall-at`, `0`);
+            } catch {}
+            if (typeof window !== `undefined`) {
+              const onHome = window.location.pathname === `/` || window.location.pathname === ``;
+              if (onHome) {
+                event?.preventDefault?.();
+                window.dispatchEvent(new CustomEvent(`masshaw:logo-home`, { detail: { mode: `reset` } }));
+              } else {
+                window.dispatchEvent(new CustomEvent(`masshaw:logo-home`, { detail: { mode: `enter` } }));
+              }
+            }
+          },
           be = ge(async (...e) => {
-            fe(`hl_s2QU2P`);
+            markLogoHome(e[0]);
+            if (m === `XIPUtoqnv`) fe(`hl_s2QU2P`);
           }),
           Ce = ge(async (...e) => {
-            fe(`eKv87XjMK`);
+            markLogoHome(e[0]);
+            if (m === `xrkJB1sIY`) fe(`eKv87XjMK`);
           }),
           v = ge(async (...e) => {
             fe(`XIPUtoqnv`);
@@ -13467,6 +13485,7 @@ function Si() {
                                 "data-highlight": !0,
                                 layoutDependency: g,
                                 layoutId: `DQB9ZmNBv`,
+                                onClick: (e) => markLogoHome(e),
                                 onTap: be,
                                 ...Jr(
                                   {
@@ -13735,7 +13754,7 @@ function Si() {
                                         layoutDependency: g,
                                         layoutId: `F0IuwuWlC-container`,
                                         nodeId: `F0IuwuWlC`,
-                                        onClickCapture: () => be?.(),
+                                        onClickCapture: () => { be?.(); Ce?.(); },
                                         rendersWithMotion: !0,
                                         scopeId: `BxTSBIIrd`,
                                         children: /*#__PURE__*/ d(er, {

@@ -3,47 +3,47 @@
     {
       "id": "card-1",
       "slug": "velmora",
-      "title": "Masshaw Live Showcase",
-      "category": "Live Concerts, Mega Productions",
+      "title": "Icons of Music",
+      "category": "Legendary Artists, Timeless Moments",
       "image": "the-grand-stage.jpg",
-      "video": "the-grand-stage.mp4",
-      "alt": "Masshaw Live Showcase — Live Concerts, Mega Productions"
+      "video": "icons_of_music.mp4",
+      "alt": "Icons of Music — Legendary Artists, Timeless Moments"
     },
     {
       "id": "card-2",
       "slug": "noctelle",
-      "title": "The Unstoppable Tour",
-      "category": "Shreya Ghoshal Live in Concert",
+      "title": "Shreya Ghoshal Live in Concert",
+      "category": "Voice of Grace • Live Performances, Timeless Vocals",
       "image": "unstoppable-tour.jpg",
-      "video": "unstoppable-tour.mp4",
-      "alt": "The Unstoppable Tour — Shreya Ghoshal Live in Concert"
+      "video": "shreya-ghoshal-live-in-concert.mp4",
+      "alt": "Shreya Ghoshal Live in Concert — Voice of Grace • Live Performances, Timeless Vocals"
     },
     {
       "id": "card-3",
       "slug": "halvane",
       "title": "Ilaiyaraaja Live in Concert",
-      "category": "Maestro’s Musical Celebration",
+      "category": "Maestro’s Grace, Crowd’s Roar",
       "image": "midnight-frequency.jpg",
-      "video": "midnight-frequency.mp4",
-      "alt": "Ilaiyaraaja Live in Concert — Maestro’s Musical Celebration"
+      "video": "ilaiyaraaja-live-in-concert.mp4",
+      "alt": "Ilaiyaraaja Live in Concert — Maestro’s Grace, Crowd’s Roar"
     },
     {
       "id": "card-4",
       "slug": "corvelle",
-      "title": "A. R. Rahman Live",
-      "category": "Stadium Concert Experience",
+      "title": "A. R. Rahman Live in Concert",
+      "category": "Stadium Magic, Electric Nights",
       "image": "the-beauty-spotlight.jpg",
-      "video": "the-beauty-spotlight.mp4",
-      "alt": "A. R. Rahman Live — Stadium Concert Experience"
+      "video": "ar_rehman_live_concert.mp4",
+      "alt": "A. R. Rahman Live in Concert — Stadium Magic, Electric Nights"
     },
     {
       "id": "card-5",
       "slug": "ondessa",
-      "title": "Shreya Ghoshal Live",
-      "category": "Live Vocal Performance",
+      "title": "Melody Queen on Stage",
+      "category": "Soulful Vocals, Pure Emotion",
       "image": "maestro-by-the-coast.jpg",
-      "video": "maestro-by-the-coast.mp4",
-      "alt": "Shreya Ghoshal Live — Live Vocal Performance"
+      "video": "melody-queen-on-stage.mp4",
+      "alt": "Melody Queen on Stage — Soulful Vocals, Pure Emotion"
     },
     {
       "id": "card-6",
@@ -66,20 +66,20 @@
     {
       "id": "card-7",
       "slug": "ventara",
-      "title": "Ilaiyaraaja – Live in Goa",
-      "category": "Orchestral Concert Production",
+      "title": "Symphony of a Legend",
+      "category": "Orchestral Magic, Timeless Compositions",
       "image": "masshaw-identity-card.jpg",
-      "video": "masshaw-identity.mp4",
-      "alt": "Ilaiyaraaja – Live in Goa — Orchestral Concert Production"
+      "video": "symphony-of-a-legend.mp4",
+      "alt": "Symphony of a Legend — Orchestral Magic, Timeless Compositions"
     },
     {
       "id": "card-8",
       "slug": "ombrine",
-      "title": "Shreya Ghoshal – The Unstoppable",
-      "category": "All Hearts Tour, Live on Stage",
+      "title": "Golden Stage Presence",
+      "category": "All Hearts Tour, Live Emotion",
       "image": "rhythms-of-navratri.jpg",
-      "video": "rhythms-of-navratri.mp4",
-      "alt": "Shreya Ghoshal – The Unstoppable — All Hearts Tour, Live on Stage"
+      "video": "sreya_goushal_2.mp4",
+      "alt": "Golden Stage Presence — All Hearts Tour, Live Emotion"
     }
   ],
   "workCards": [
@@ -140,7 +140,6 @@
       "category": "Concerts",
       "description": "",
       "image": "ar-rahman-grand-concert-night.jpg",
-      "video": "ar-rahman-grand-concert-night.mp4",
       "ratio": "4:5",
       "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night"
     },

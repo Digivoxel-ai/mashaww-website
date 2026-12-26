@@ -23,6 +23,451 @@ function y(e, t) {
     ? e
     : e.split(`?`)[0] + `?scale-down-to=` + t;
 }
+function openVideoModal(src, title, subtitle) {
+  if (!src || typeof document === "undefined") return;
+  const existing = document.getElementById("msf-video-modal");
+  if (existing) existing.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "msf-video-modal";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  Object.assign(overlay.style, {
+    position: "fixed",
+    inset: "0",
+    zIndex: "999999",
+    background: "rgba(7, 9, 7, 0.96)",
+    backdropFilter: "blur(14px)",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "20px 24px 24px",
+    boxSizing: "border-box",
+    color: "#f2f4ef",
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+  });
+
+  const stop = (ev) => ev.stopPropagation();
+  overlay.addEventListener("wheel", stop, { passive: false });
+  overlay.addEventListener("pointerdown", stop);
+  overlay.addEventListener("pointermove", stop);
+
+  const topBar = document.createElement("div");
+  Object.assign(topBar.style, {
+    width: "100%",
+    maxWidth: "1200px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "16px",
+    zIndex: "2",
+  });
+
+  const meta = document.createElement("div");
+  Object.assign(meta.style, { minWidth: "0" });
+  const hTitle = document.createElement("div");
+  hTitle.textContent = title || "";
+  Object.assign(hTitle.style, {
+    fontSize: "16px",
+    fontWeight: "600",
+    letterSpacing: "-0.01em",
+    color: "#ffffff",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  });
+  const hSub = document.createElement("div");
+  hSub.textContent = subtitle || "";
+  Object.assign(hSub.style, {
+    fontSize: "13px",
+    color: "rgba(242, 244, 239, 0.62)",
+    marginTop: "2px",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  });
+  meta.append(hTitle, hSub);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "Close video");
+  closeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+  Object.assign(closeBtn.style, {
+    width: "40px",
+    height: "40px",
+    borderRadius: "999px",
+    border: "1px solid rgba(255,255,255,0.16)",
+    background: "rgba(255,255,255,0.08)",
+    color: "#ffffff",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    flexShrink: "0",
+  });
+  topBar.append(meta, closeBtn);
+
+  const stage = document.createElement("div");
+  Object.assign(stage.style, {
+    flex: "1 1 auto",
+    width: "100%",
+    maxWidth: "1200px",
+    minHeight: "0",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "14px 0",
+  });
+
+  const vid = document.createElement("video");
+  vid.src = src;
+  vid.preload = "auto";
+  vid.muted = false;
+  vid.loop = true;
+  vid.autoplay = true;
+  vid.playsInline = true;
+  vid.setAttribute("playsinline", "");
+  Object.assign(vid.style, {
+    maxWidth: "100%",
+    maxHeight: "100%",
+    borderRadius: "10px",
+    boxShadow: "0 24px 80px rgba(0, 0, 0, 0.7)",
+    background: "transparent",
+    opacity: "0",
+    transition: "opacity 0.18s ease",
+    cursor: "pointer",
+    objectFit: "contain",
+  });
+  const revealVideo = () => {
+    vid.style.opacity = "1";
+  };
+  vid.addEventListener("loadeddata", revealVideo, { once: true });
+  vid.addEventListener("playing", revealVideo, { once: true });
+  stage.appendChild(vid);
+
+  const controls = document.createElement("div");
+  Object.assign(controls.style, {
+    width: "100%",
+    maxWidth: "760px",
+    background: "rgba(22, 26, 22, 0.9)",
+    border: "1px solid rgba(255, 255, 255, 0.12)",
+    borderRadius: "14px",
+    padding: "10px 14px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    boxShadow: "0 12px 40px rgba(0, 0, 0, 0.45)",
+  });
+
+  const row = document.createElement("div");
+  Object.assign(row.style, {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+  });
+
+  const leftGroup = document.createElement("div");
+  Object.assign(leftGroup.style, { display: "flex", alignItems: "center", gap: "10px" });
+
+  const iconBtnStyle = {
+    background: "transparent",
+    border: "none",
+    color: "#f2f4ef",
+    cursor: "pointer",
+    padding: "6px",
+    borderRadius: "8px",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "13px",
+    fontWeight: "600",
+  };
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.setAttribute("aria-label", "Play or pause");
+  Object.assign(playBtn.style, iconBtnStyle);
+
+  const timeEl = document.createElement("span");
+  Object.assign(timeEl.style, {
+    fontSize: "13px",
+    fontVariantNumeric: "tabular-nums",
+    color: "rgba(242, 244, 239, 0.85)",
+  });
+  timeEl.textContent = "0:00 / 0:00";
+
+  leftGroup.append(playBtn, timeEl);
+
+  const rightGroup = document.createElement("div");
+  Object.assign(rightGroup.style, { display: "flex", alignItems: "center", gap: "8px" });
+
+  const speeds = [1, 1.25, 1.5, 2, 0.5];
+  let speedIdx = 0;
+  const speedBtn = document.createElement("button");
+  speedBtn.type = "button";
+  speedBtn.setAttribute("aria-label", "Playback speed");
+  speedBtn.textContent = "1×";
+  Object.assign(speedBtn.style, { ...iconBtnStyle, minWidth: "36px" });
+
+  const muteBtn = document.createElement("button");
+  muteBtn.type = "button";
+  muteBtn.setAttribute("aria-label", "Mute or unmute");
+  Object.assign(muteBtn.style, iconBtnStyle);
+
+  const fsBtn = document.createElement("button");
+  fsBtn.type = "button";
+  fsBtn.setAttribute("aria-label", "Toggle fullscreen");
+  fsBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+  Object.assign(fsBtn.style, iconBtnStyle);
+
+  rightGroup.append(speedBtn, muteBtn, fsBtn);
+  row.append(leftGroup, rightGroup);
+
+  const scrubber = document.createElement("input");
+  scrubber.type = "range";
+  scrubber.min = "0";
+  scrubber.max = "1000";
+  scrubber.value = "0";
+  scrubber.setAttribute("aria-label", "Seek video");
+  Object.assign(scrubber.style, {
+    width: "100%",
+    accentColor: "#b2d96b",
+    cursor: "pointer",
+    height: "4px",
+    margin: "2px 0 0",
+  });
+
+  controls.append(row, scrubber);
+  overlay.append(topBar, stage, controls);
+  document.body.appendChild(overlay);
+
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? "0" : ""}${r}`;
+  };
+
+  const syncPlayIcon = () => {
+    playBtn.innerHTML = vid.paused
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`;
+  };
+
+  const syncMuteIcon = () => {
+    muteBtn.innerHTML = vid.muted
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  };
+
+  const syncTime = () => {
+    const dur = vid.duration || 0;
+    timeEl.textContent = `${fmt(vid.currentTime)} / ${fmt(dur)}`;
+    if (dur > 0 && !scrubbing) {
+      scrubber.value = String(Math.round((vid.currentTime / dur) * 1000));
+    }
+  };
+
+  let scrubbing = false;
+  scrubber.addEventListener("input", () => {
+    scrubbing = true;
+    if (vid.duration > 0) {
+      vid.currentTime = (Number(scrubber.value) / 1000) * vid.duration;
+      syncTime();
+    }
+  });
+  scrubber.addEventListener("change", () => { scrubbing = false; });
+
+  const togglePlay = () => {
+    if (vid.paused) vid.play().catch(() => {});
+    else vid.pause();
+  };
+  playBtn.addEventListener("click", togglePlay);
+  vid.addEventListener("click", togglePlay);
+
+  speedBtn.addEventListener("click", () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    vid.playbackRate = speeds[speedIdx];
+    speedBtn.textContent = `${speeds[speedIdx]}×`;
+  });
+
+  muteBtn.addEventListener("click", () => {
+    vid.muted = !vid.muted;
+    syncMuteIcon();
+  });
+
+  fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else {
+      (overlay.requestFullscreen ? overlay.requestFullscreen() : vid.requestFullscreen?.())?.catch?.(() => {});
+    }
+  });
+
+  const close = () => {
+    window.removeEventListener("keydown", onKey, true);
+    if (document.fullscreenElement === overlay) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    vid.pause();
+    vid.removeAttribute("src");
+    overlay.remove();
+    window.__msfResumeHallAudio?.();
+  };
+
+  const onKey = (ev) => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      close();
+    } else if (ev.key === " ") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      togglePlay();
+    }
+  };
+  window.addEventListener("keydown", onKey, true);
+
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", (ev) => {
+    if (ev.target === overlay || ev.target === stage) close();
+  });
+
+  vid.addEventListener("play", syncPlayIcon);
+  vid.addEventListener("pause", syncPlayIcon);
+  vid.addEventListener("timeupdate", syncTime);
+  vid.addEventListener("loadedmetadata", syncTime);
+
+  syncPlayIcon();
+  syncMuteIcon();
+  window.__msfPauseHallAudio?.();
+  const tryModalPlay = () => {
+    vid.play().catch(() => {
+      vid.muted = true;
+      syncMuteIcon();
+      vid.play().catch(() => {});
+    });
+  };
+  vid.addEventListener("canplay", () => {
+    if (vid.paused && document.body.contains(overlay)) tryModalPlay();
+  }, { once: true });
+  tryModalPlay();
+}
+let __hallSoundOn = true;
+let __activeHallVid = null;
+function __cardSoundSvg(on) {
+  return on
+    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+function __syncHallSoundBtn() {
+  if (typeof document === "undefined") return;
+  const svg = __cardSoundSvg(__hallSoundOn);
+  document.querySelectorAll(".msf-card-sound").forEach((btn) => {
+    btn.innerHTML = svg;
+    btn.setAttribute("aria-label", __hallSoundOn ? "Mute video" : "Unmute video");
+  });
+}
+function __createCardSoundBtn(vid) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "msf-card-sound";
+  btn.setAttribute("aria-label", __hallSoundOn ? "Mute video" : "Unmute video");
+  btn.innerHTML = __cardSoundSvg(__hallSoundOn);
+  Object.assign(btn.style, {
+    position: "absolute",
+    right: "10px",
+    bottom: "10px",
+    zIndex: "6",
+    width: "28px",
+    height: "28px",
+    padding: "0",
+    borderRadius: "999px",
+    border: "none",
+    background: "rgba(0, 0, 0, 0.58)",
+    backdropFilter: "blur(6px)",
+    color: "#ffffff",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    pointerEvents: "auto",
+  });
+  btn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+  btn.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    __hallSoundOn = !__hallSoundOn;
+    if (__activeHallVid) {
+      __activeHallVid.muted = !__hallSoundOn;
+      if (__hallSoundOn && __activeHallVid.paused) {
+        __activeHallVid.play().catch(() => {});
+      }
+    } else if (vid) {
+      vid.muted = !__hallSoundOn;
+    }
+    __syncHallSoundBtn();
+  });
+  return btn;
+}
+let __hallUnlockBound = false;
+function __ensureHallSoundBtn() {
+  if (typeof window === "undefined" || __hallUnlockBound) return;
+  __hallUnlockBound = true;
+  const unlock = () => {
+    if (__hallSoundOn && __activeHallVid && __activeHallVid.muted && !document.getElementById("msf-video-modal")) {
+      __activeHallVid.muted = false;
+      __activeHallVid.play().catch(() => {});
+    }
+  };
+  window.addEventListener("pointerdown", unlock, { passive: true });
+  window.addEventListener("click", unlock, { passive: true });
+  window.addEventListener("keydown", unlock, { passive: true });
+}
+window.__msfPauseHallAudio = () => {
+  if (__activeHallVid) {
+    __activeHallVid.muted = true;
+    __activeHallVid.pause();
+  }
+};
+window.__msfResumeHallAudio = () => {
+  if (__activeHallVid) {
+    __activeHallVid.muted = !__hallSoundOn;
+    __activeHallVid.play().catch(() => {
+      __activeHallVid.muted = true;
+      __activeHallVid.play().catch(() => {});
+    });
+  }
+};
+function __playHallVideo(vid, active) {
+  __ensureHallSoundBtn();
+  if (active) {
+    __activeHallVid = vid;
+    if (document.getElementById("msf-video-modal")) return;
+    vid.muted = !__hallSoundOn;
+    const tryHallPlay = () => {
+      if (__activeHallVid !== vid || document.getElementById("msf-video-modal")) return;
+      const p = vid.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          vid.muted = true;
+          vid.play().catch(() => {});
+        });
+      }
+    };
+    if (vid.readyState < 2) {
+      vid.addEventListener("canplay", tryHallPlay, { once: true });
+    }
+    tryHallPlay();
+  } else {
+    if (__activeHallVid === vid) __activeHallVid = null;
+    vid.muted = true;
+    if (!vid.paused) vid.pause();
+  }
+}
 function b() {
   ke ||
     ((ke = !0),
@@ -680,7 +1125,8 @@ function M(e) {
                   let t = Be.find((t) => t.vid === e);
                   t && ((t.vid = null), (t.playing = !1));
                 }),
-                m.appendChild(e));
+                m.appendChild(e),
+                m.appendChild(__createCardSoundBtn(e)));
             }
             let x = document.createElement(`i`);
             ((x.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,rgba(252,252,252,.12) 0%,rgba(252,252,252,.035) 24%,rgba(252,252,252,0) 44%,rgba(0,0,0,0) 60%,rgba(0,0,0,.24) 100%)`),
@@ -831,9 +1277,8 @@ function M(e) {
               let e = (K ? c < 0.02 && !Z && Math.abs(X - J) < 2 : c < 0.9) && Ze;
               if (e && !r.playing) {
                 ((r.playing = !0), (r.vid.preload = `auto`));
-                let e = r.vid.play();
-                e && e.catch(() => (r.playing = !1));
-              } else !e && r.playing && ((r.playing = !1), r.vid.pause());
+                __playHallVideo(r.vid, true);
+              } else !e && r.playing && ((r.playing = !1), __playHallVideo(r.vid, false));
             }
           }
           let r = e.D / 2,
@@ -1024,8 +1469,14 @@ function M(e) {
           return e >= r.left && e <= r.right && t >= r.top && t <= r.bottom ? n : -1;
         },
         Et = (t) => {
-          let r = U[t] && U[t].link;
-          if (!r || d.__lqZoom) return;
+          let item = U[t];
+          if (!item || d.__lqZoom) return;
+          if (item.video) {
+            openVideoModal(item.video, item.title, item.line);
+            return;
+          }
+          let r = item.link;
+          if (!r) return;
           S(t);
           let i = () => {
               let n = e.querySelector(`[data-hall-go="${t}"]`);
@@ -1313,6 +1764,8 @@ function M(e) {
             ft && ft.disconnect(),
             Rt && Rt.disconnect(),
             e.removeEventListener(`click`, Pt),
+            document.getElementById("msf-hall-sound-btn")?.remove(),
+            (__activeHallVid = null),
             e.removeEventListener(`wheel`, ht),
             e.removeEventListener(`pointerdown`, Dt),
             e.removeEventListener(`pointermove`, Ot),
@@ -2403,6 +2856,7 @@ function ce(e) {
                     ((e.style.opacity = `0`), e.setAttribute(`data-failed`, ``));
                   }),
                   ne.appendChild(e),
+                  ne.appendChild(__createCardSoundBtn(e)),
                   (ue = e));
               }
               let fe = x(ae, {
@@ -2753,9 +3207,8 @@ function ce(e) {
           if (n && !n.hasAttribute(`data-failed`)) {
             if (t && !r.matches) {
               n.src ||= R[Y.indexOf(e)].video || ``;
-              let t = n.play();
-              t && t.catch(() => {});
-            } else n.paused || n.pause();
+              __playHallVideo(n, true);
+            } else __playHallVideo(n, false);
           }
         },
         tt = (e, t, n) => {
@@ -3136,6 +3589,7 @@ function ce(e) {
             (Fe = 1),
             (Ie = 0),
             k.end && e === k.stops.length - 1 && ((I = 1), (B = De()), (Ee = !0)));
+          Y[e] && tt(Y[e], !0, !0);
         },
         vt = () => {
           A === `intro` &&
@@ -3267,8 +3721,12 @@ function ce(e) {
           if (A !== `free` || Ue > 6) return;
           let n = e.target instanceof Element ? e.target.closest(`[data-gw-work]`) : null;
           if (!n) return;
-          // Glide to the chosen work only. Showcase items never open a project page.
+          // Glide to the chosen work, or open full-screen video player when it has a video.
           let r = parseInt(n.getAttribute(`data-gw-work`) || `-1`, 10);
+          if (r >= 0 && R[r]?.video) {
+            openVideoModal(R[r].video, R[r].title, R[r].line);
+            return;
+          }
           r < 0 || wt(k.stops[r] - V);
         },
         It = (e) => {
@@ -3359,6 +3817,8 @@ function ce(e) {
             d.removeEventListener(`pointerup`, Mt),
             d.removeEventListener(`pointercancel`, Mt),
             e.removeEventListener(`click`, Ft),
+            document.getElementById("msf-hall-sound-btn")?.remove(),
+            (__activeHallVid = null),
             e.removeEventListener(`keydown`, It),
             qe.forEach((e, t) => {
               ((t.style.transform = ``), (t.style.visibility = ``));

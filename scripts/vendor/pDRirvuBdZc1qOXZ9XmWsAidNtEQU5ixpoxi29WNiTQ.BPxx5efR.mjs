@@ -1368,6 +1368,12 @@ function $() {
       (kn = ({ query: e, pageSize: t, children: n }) => {
   __useEffect(() => {
     let cancelled = false;
+    if (!document.getElementById("work-no-hover-style")) {
+      const st = document.createElement("style");
+      st.id = "work-no-hover-style";
+      st.textContent = `.framer-sqjj8q .framer-ht4aec-container a, .framer-sqjj8q [data-framer-name="Work Item"] a { pointer-events: none !important; cursor: default !important; }`;
+      document.head.appendChild(st);
+    }
     const r1 = requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (!cancelled) document.documentElement.setAttribute("data-work-ready", "1");
