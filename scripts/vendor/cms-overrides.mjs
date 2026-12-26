@@ -134,7 +134,7 @@ export const WORK_PAGE_OVERRIDES = {
     "category": "Concerts",
     "description": "",
     "image": "ar-rahman-grand-concert-night.jpg",
-    "video": "ar-rahman-grand-concert-night.mp4",
+    "video": "",
     "alt": "A. R. Rahman Live in Hyderabad – Grand Concert Night",
     "ratio": "4:5"
   },
