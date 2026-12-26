@@ -1,5 +1,6 @@
 import { t as e } from "./rolldown-runtime.CsN_8e7u.mjs";
 import { applyWorkOverrides as __applyWorkOverrides } from "./cms-overrides.mjs";
+import { hasActiveUpcomingEvents as __hasUpcomingEvents, hasLiveNowEvent as __hasLiveNowEvent } from "../events-data.mjs";
 import {
   A as t,
   C as n,
@@ -1979,64 +1980,31 @@ function Gn() {
                                               id: `VVL_X9Br_-${n}`,
                                               children: /*#__PURE__*/ m(ue.Provider, {
                                                 value: { kbOrhagx5: r },
-                                                children: /*#__PURE__*/ m(O, {
-                                                  links: [
-                                                    {
-                                                      href: {
-                                                        pathVariables: { kbOrhagx5: r },
-                                                        webPageId: `JBJZbgRJf`,
+                                                children: /*#__PURE__*/ m(z, {
+                                                  children: /*#__PURE__*/ m(N, {
+                                                    className: `framer-149szhf-container`,
+                                                    "data-code-component-plugin-id": `api`,
+                                                    isAuthoredByUser: !0,
+                                                    nodeId: `RXVHPtdxs`,
+                                                    scopeId: `Nx03CcVnU`,
+                                                    children: /*#__PURE__*/ m(Fe, {
+                                                      height: `100%`,
+                                                      id: `RXVHPtdxs`,
+                                                      image: In(c),
+                                                      layoutId: `RXVHPtdxs`,
+                                                      line: t,
+                                                      link: ``,
+                                                      ratio: ze.QG5Si_vb8?.(o, s),
+                                                      services: i,
+                                                      style: {
+                                                        height: `100%`,
+                                                        width: `100%`,
                                                       },
-                                                      implicitPathVariables: void 0,
-                                                    },
-                                                    {
-                                                      href: {
-                                                        pathVariables: { kbOrhagx5: r },
-                                                        webPageId: `JBJZbgRJf`,
-                                                      },
-                                                      implicitPathVariables: void 0,
-                                                    },
-                                                    {
-                                                      href: {
-                                                        pathVariables: { kbOrhagx5: r },
-                                                        webPageId: `JBJZbgRJf`,
-                                                      },
-                                                      implicitPathVariables: void 0,
-                                                    },
-                                                  ],
-                                                  children: (n) =>
-                                                    /*#__PURE__*/ m(z, {
-                                                      children: /*#__PURE__*/ m(N, {
-                                                        className: `framer-149szhf-container`,
-                                                        "data-code-component-plugin-id": `api`,
-                                                        isAuthoredByUser: !0,
-                                                        nodeId: `RXVHPtdxs`,
-                                                        scopeId: `Nx03CcVnU`,
-                                                        children: /*#__PURE__*/ m(P, {
-                                                          breakpoint: C,
-                                                          overrides: {
-                                                            KSuiYtjgG: { link: n[1] },
-                                                            Q4QhPLCnN: { link: n[2] },
-                                                          },
-                                                          children: /*#__PURE__*/ m(Fe, {
-                                                            height: `100%`,
-                                                            id: `RXVHPtdxs`,
-                                                            image: In(c),
-                                                            layoutId: `RXVHPtdxs`,
-                                                            line: t,
-                                                            link: n[0],
-                                                            ratio: ze.QG5Si_vb8?.(o, s),
-                                                            services: i,
-                                                            style: {
-                                                              height: `100%`,
-                                                              width: `100%`,
-                                                            },
-                                                            title: a,
-                                                            video: e,
-                                                            width: `100%`,
-                                                          }),
-                                                        }),
-                                                      }),
+                                                      title: a,
+                                                      video: e,
+                                                      width: `100%`,
                                                     }),
+                                                  }),
                                                 }),
                                               }),
                                             },
@@ -2049,6 +2017,26 @@ function Gn() {
                               }),
                             }),
                           }),
+                          __hasUpcomingEvents() &&
+                            /*#__PURE__*/ h(`a`, {
+                              className: `masshaw-home-events-chip`,
+                              href: `/events`,
+                              "aria-label": __hasLiveNowEvent() ? `Live now — view upcoming events` : `Upcoming events`,
+                              children: [
+                                /*#__PURE__*/ m(`span`, {
+                                  className: `masshaw-home-events-dot`,
+                                  "aria-hidden": `true`,
+                                }),
+                                /*#__PURE__*/ m(`span`, {
+                                  children: __hasLiveNowEvent() ? `Live now` : `Upcoming events`,
+                                }),
+                                /*#__PURE__*/ m(`span`, {
+                                  className: `masshaw-home-events-arrow`,
+                                  "aria-hidden": `true`,
+                                  children: `↗`,
+                                }),
+                              ],
+                            }),
                         ],
                       }),
                     }),
@@ -2087,6 +2075,16 @@ function Gn() {
         `.framer-vBlo5 .framer-gnytut { align-content: flex-start; align-items: flex-start; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 0px; height: min-content; justify-content: flex-start; padding: 0px; position: relative; width: 200px; }`,
         `.framer-vBlo5 .framer-149szhf-container { flex: none; height: 40px; position: relative; width: 100%; }`,
         `.framer-vBlo5 .framer-1sj5u9r-container { bottom: 60px; flex: none; height: auto; position: fixed; right: 20px; width: 160px; z-index: 10; }`,
+        `.framer-vBlo5 .masshaw-home-events-chip { position: fixed; right: max(clamp(20px, 2.5vw, 32px), env(safe-area-inset-right)); bottom: max(clamp(20px, 2.8vh, 30px), env(safe-area-inset-bottom)); z-index: 9; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px 19px; border-radius: 5px; background: rgba(18, 22, 18, 0.94); border: 1px solid #454E42; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05); color: #F5F5F3; font-family: "Inter Display", "Inter Display Placeholder", sans-serif; font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease; }`,
+        `.framer-vBlo5 .masshaw-home-events-chip:hover, .framer-vBlo5 .masshaw-home-events-chip:focus-visible { border-color: #B2D96B; background: rgba(24, 29, 23, 0.96); color: #FFFFFF; outline: none; }`,
+        `.framer-vBlo5 .masshaw-home-events-chip:focus-visible { outline: 2px solid #B2D96B; outline-offset: 3px; }`,
+        `.framer-vBlo5 .masshaw-home-events-dot { position: relative; width: 12px; height: 12px; border-radius: 999px; background: #FF263B; opacity: 1; flex: none; }`,
+        `.framer-vBlo5 .masshaw-home-events-dot::after { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid #FF263B; opacity: 0; transform: scale(1); animation: masshaw-home-ev-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite; pointer-events: none; }`,
+        `@keyframes masshaw-home-ev-pulse { 0% { opacity: 0.72; transform: scale(1); } 80% { opacity: 0; transform: scale(2.05); } 100% { opacity: 0; transform: scale(2.05); } }`,
+        `.framer-vBlo5 .masshaw-home-events-arrow { color: #B2D96B; font-size: 13px; line-height: 1; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }`,
+        `.framer-vBlo5 .masshaw-home-events-chip:hover .masshaw-home-events-arrow { transform: translate(2px, -2px); }`,
+        `@media (max-width: 809.98px) { .framer-vBlo5 .masshaw-home-events-chip { right: auto; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom)); min-height: 44px; padding: 12px 17px; gap: 11px; font-size: 13px; max-width: calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)); } .framer-vBlo5 .masshaw-home-events-dot { width: 10px; height: 10px; } .framer-vBlo5 .masshaw-home-events-arrow { font-size: 12.5px; } }`,
+        `@media (prefers-reduced-motion: reduce) { .framer-vBlo5 .masshaw-home-events-dot::after { animation: none !important; opacity: 0 !important; } .framer-vBlo5 .masshaw-home-events-chip, .framer-vBlo5 .masshaw-home-events-arrow { transition: none !important; } }`,
         ...ve,
         ...Se,
         `@media (min-width: 810px) and (max-width: 1199.98px) { .framer-vBlo5.framer-1op3zfg { width: 810px; } .framer-vBlo5 .framer-birynh { gap: 32px; } .framer-vBlo5 .framer-gxg7jp, .framer-vBlo5 .framer-wegpvv { width: 612px; }}`,

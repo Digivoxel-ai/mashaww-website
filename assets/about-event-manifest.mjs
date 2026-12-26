@@ -213,9 +213,8 @@ export const aboutEventManifest = [
     date: "23 January 2027",
     location: "Indira Priya Darshini Stadium, Vizag",
     organiser: "BAE / Before Anyone Else",
-    masshawRole: "Local partner, alongside Dakshin Stories",
-    description:
-      "Masshaw Live is announced as a local partner for the Vizag edition, organised by WhatsOnBae, alongside Dakshin Stories.",
+    masshawRole: null,
+    description: "The Vizag date of Shreya Ghoshal's The Unstoppable India Tour.",
     poster: "/assets/images/about-events/shreya-ghoshal-vizag.webp",
     approvedMedia: true,
     mediaType: "poster",

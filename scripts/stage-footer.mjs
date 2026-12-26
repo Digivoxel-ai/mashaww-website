@@ -13,7 +13,7 @@ export function FooterStageName() {
         observer.disconnect();
         dispose = mountStageLights(element);
       }
-    }, { rootMargin: "160px" });
+    }, { rootMargin: "200px" });
     observer.observe(element);
     return () => { observer.disconnect(); dispose?.(); };
   }, []);
@@ -22,9 +22,8 @@ export function FooterStageName() {
     h("div", {
       ref: stage,
       className: "lit-n",
-      tabIndex: 0,
       role: "img",
-      "aria-label": "MASSHAW spotlight wordmark. Use the arrow keys to move the light.",
+      "aria-label": "MASSHAW animated concert spotlight wordmark.",
     },
       h("canvas", { className: "msf-gl", "aria-hidden": true }),
       h("div", { className: "msf-word", "aria-hidden": true },
@@ -305,9 +304,18 @@ export function mountStageLights(root) {
   var dirArr = new Float32Array(21);
   var powArr = new Float32Array(7);
 
+  function getRenderDpr(){
+    var raw = window.devicePixelRatio || 1;
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var narrow = window.innerWidth <= 809;
+    return Math.min(coarse || narrow ? 1.5 : 2, raw);
+  }
+
+  var contextLost = false;
+
   // Rasterize actual MASSHAW glyphs into offscreen texture so negative spaces & holes are exact
   function buildGlyphTexture(w, h, offX, offY){
-    if(!gl || !glyphTex) return;
+    if(!gl || !glyphTex || contextLost) return;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var off = document.createElement("canvas");
     off.width = Math.max(1, Math.round(w * dpr));
@@ -373,10 +381,10 @@ export function mountStageLights(root) {
     canvas.style.width = cWidth + "px";
     canvas.style.height = cHeight + "px";
 
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var dpr = getRenderDpr();
     canvas.width = Math.max(1, Math.round(cWidth * dpr));
     canvas.height = Math.max(1, Math.round(cHeight * dpr));
-    if(gl){
+    if(gl && !contextLost){
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
 
@@ -415,6 +423,7 @@ export function mountStageLights(root) {
     for(var i = 0; i < items.length; i++){
       var it = items[i];
       var g = it.geom;
+      if(!Number.isFinite(g.cx)) continue;
       var u = it.u;       // 0 = tilted back (misses letter), 1 = tilted down toward lower letter/floor
       var p = it.power;
 
@@ -422,7 +431,7 @@ export function mountStageLights(root) {
       var tiltDeg = -22 + u * 44;
       it.fix.style.setProperty("--msf-i", p.toFixed(4));
       it.fix.style.setProperty("--msf-tilt", tiltDeg.toFixed(2) + "deg");
-      if(fallback){
+      if(fallback || contextLost){
         it.letter.style.setProperty("--msf-spot-power", (p * 0.90).toFixed(4));
         it.letter.style.setProperty("--msf-spot-y", ((-0.25 + u * 1.37) * 100).toFixed(1) + "%");
       }
@@ -452,7 +461,7 @@ export function mountStageLights(root) {
       powArr[i]     = p;
     }
 
-    if(gl && prog){
+    if(gl && prog && !contextLost){
       gl.useProgram(prog);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -466,338 +475,236 @@ export function mountStageLights(root) {
     }
   }
 
-  var activeIdx = -1;
   var rafId = 0;
   var lastTime = 0;
   var inView = false;
   var isPageVisible = !document.hidden;
-  var introStart = null;
-  var introPlayed = false;
-  var touch = null;
-  var touchReleaseTimer = 0;
-  var lastTouchAt = -Infinity;
-  var lastManualAt = -Infinity;
-  var ambientTimer = 0;
-  var ambientCues = [];
-  var ambientStep = 0;
+  var showTime = 0;
+  var lastCueId = "";
 
-  var AMBIENT_PATTERNS = [
-    [{ idx: 1, delay: 0, dur: 2400, peak: 0.52 }, { idx: 5, delay: 380, dur: 2400, peak: 0.48 }],
-    [{ idx: 3, delay: 0, dur: 2600, peak: 0.58 }],
-    [{ idx: 0, delay: 0, dur: 2300, peak: 0.50 }, { idx: 4, delay: 420, dur: 2300, peak: 0.50 }],
-    [{ idx: 2, delay: 0, dur: 2400, peak: 0.48 }, { idx: 6, delay: 360, dur: 2500, peak: 0.54 }],
-    [{ idx: 4, delay: 0, dur: 2200, peak: 0.52 }, { idx: 1, delay: 440, dur: 2200, peak: 0.46 }],
-    [{ idx: 0, delay: 0, dur: 2500, peak: 0.50 }, { idx: 6, delay: 320, dur: 2500, peak: 0.50 }],
+  // --- Deterministic 60-Second Automatic Concert Lighting Choreography ---
+  // Controls the locked WebGL spotlight renderer exclusively through each
+  // fixture's existing power (0..1) and tilt (u: 0..1) inputs.
+  // Fixtures 1..7 map to indices 0..6 (M A S S H A W).
+  // Manual hover, cursor, click, touch, and keyboard activation are removed.
+  var FIXTURE_COUNT = items.length;
+  var clamp01 = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var smooth01 = function(v){ var t = clamp01(v); return t * t * (3 - 2 * t); };
+  var cosine01 = function(v){ return 0.5 - 0.5 * Math.cos(Math.PI * clamp01(v)); };
+  var raisedPulse = function(x, center, halfWidth, exp){
+    var d = Math.abs(x - center) / halfWidth;
+    if(d >= 1) return 0;
+    return Math.pow(0.5 + 0.5 * Math.cos(Math.PI * d), exp);
+  };
+
+  var STEP = 6.0;
+  var XFADE = 1.2;
+  var SHOW_CUES = [
+    { id: "pattern-a-forward-chase",            start: 0,  dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-b-reverse-chase",            start: 6,  dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-c-centre-out",               start: 12, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-d-outside-in",               start: 18, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-e-alternating-rhythm",       start: 24, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-f-double-running-chase",     start: 30, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-g-mirrored-crossover",       start: 36, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-h-rolling-wave",             start: 42, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-i-progressive-stage-reveal", start: 48, dur: STEP + XFADE, xfade: XFADE },
+    { id: "pattern-j-grand-finale",             start: 54, dur: STEP + XFADE, xfade: XFADE },
   ];
+  var CYCLE_DUR = 60.0;
 
-  function clearAmbientTimer(){
-    if(ambientTimer){
-      window.clearTimeout(ambientTimer);
-      ambientTimer = 0;
+  // Restrained static composition used when prefers-reduced-motion: reduce
+  var STATIC_REDUCED_POWER = [0.24, 0.36, 0.48, 0.62, 0.48, 0.36, 0.24];
+  var STATIC_REDUCED_U     = [0.46, 0.48, 0.50, 0.52, 0.50, 0.48, 0.46];
+
+  var cueP = new Float32Array(FIXTURE_COUNT);
+  var cueU = new Float32Array(FIXTURE_COUNT);
+  var targetPow = new Float32Array(FIXTURE_COUNT);
+  var targetTilt = new Float32Array(FIXTURE_COUNT);
+
+  function evalCue(id, p, outP, outU){
+    var midIdx = (FIXTURE_COUNT - 1) * 0.5; // Fixture 4 (index 3, centre S)
+    for(var i = 0; i < FIXTURE_COUNT; i++){
+      var dist = Math.abs(i - midIdx);
+      var pw = 0;
+      var u = 0.50;
+
+      if(id === "pattern-a-forward-chase"){
+        // Pattern A: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+        var headA = -0.3 + p * 6.6;
+        var beamA = raisedPulse(i, headA, 1.75, 1.35);
+        var trailA = raisedPulse(i, headA - 2.0, 1.9, 1.7) * 0.22;
+        pw = Math.min(0.92, Math.max(beamA * 0.90, trailA));
+        u = 0.24 + 0.58 * smooth01(clamp01((headA - i + 1.6) / 3.2));
+      } else if(id === "pattern-b-reverse-chase"){
+        // Pattern B: 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1
+        var headB = 6.3 - p * 6.6;
+        var beamB = raisedPulse(i, headB, 1.75, 1.35);
+        var trailB = raisedPulse(i, headB + 2.0, 1.9, 1.7) * 0.22;
+        pw = Math.min(0.92, Math.max(beamB * 0.90, trailB));
+        u = 0.26 + 0.56 * smooth01(clamp01((i - headB + 1.6) / 3.2));
+      } else if(id === "pattern-c-centre-out"){
+        // Pattern C: 4 -> (3,5) -> (2,6) -> (1,7)
+        var radiusC = p * 3.6;
+        var waveC = raisedPulse(dist, radiusC, 1.6, 1.35);
+        var anchorC = dist === 0 ? 0.30 * (1 - p * 0.4) : 0.14 * Math.sin(Math.PI * p);
+        pw = Math.min(0.92, Math.max(waveC * 0.90, anchorC));
+        u = 0.28 + 0.52 * smooth01(clamp01((radiusC - dist + 0.9) / 1.8));
+      } else if(id === "pattern-d-outside-in"){
+        // Pattern D: (1,7) -> (2,6) -> (3,5) -> 4
+        var radiusD = 3.3 - p * 3.6;
+        var waveD = raisedPulse(dist, radiusD, 1.6, 1.35);
+        var gatherD = dist === 0 ? 0.30 * smooth01((p - 0.45) * 1.8) : 0;
+        var edgeD = dist === midIdx ? 0.26 * (1 - smooth01(p * 1.3)) : 0;
+        pw = Math.min(0.92, Math.max(waveD * 0.90, gatherD, edgeD));
+        u = 0.28 + 0.54 * smooth01(clamp01(p * 1.1 - (midIdx - dist) * 0.08));
+      } else if(id === "pattern-e-alternating-rhythm"){
+        // Pattern E: (1,3,5,7) <-> (2,4,6)
+        var isOddGroup = (i % 2 === 0);
+        var ph = p * Math.PI * 2 * 1.5;
+        var waveE = 0.5 + 0.5 * Math.cos(ph + (isOddGroup ? 0 : Math.PI));
+        pw = 0.12 + 0.72 * Math.pow(waveE, 1.15);
+        u = isOddGroup
+          ? 0.28 + 0.52 * (0.5 - 0.5 * Math.sin(ph))
+          : 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(ph));
+      } else if(id === "pattern-f-double-running-chase"){
+        // Pattern F: (1,4) -> (2,5) -> (3,6) -> (4,7)
+        var lead = -0.15 + p * 3.3;
+        var w1 = raisedPulse(i, lead, 1.3, 1.35);
+        var w2 = raisedPulse(i, lead + 3.0, 1.3, 1.35);
+        pw = Math.min(0.90, 1 - (1 - w1 * 0.86) * (1 - w2 * 0.86));
+        var local1 = clamp01((lead - i + 1.3) / 2.6);
+        var local2 = clamp01((lead + 3.0 - i + 1.3) / 2.6);
+        var damp = 0.18;
+        var blendLocal = (local1 * w1 + local2 * w2 + 0.5 * damp) / (w1 + w2 + damp);
+        u = 0.26 + 0.54 * smooth01(blendLocal);
+      } else if(id === "pattern-g-mirrored-crossover"){
+        // Pattern G: (1,7) -> (2,6) -> (3,5) -> 4 -> (3,5) -> (2,6) -> (1,7)
+        var radiusG = p < 0.5 ? midIdx * (1 - p * 2) : midIdx * ((p - 0.5) * 2);
+        var waveG = raisedPulse(dist, radiusG, 1.45, 1.35);
+        var glowG = 0.14 * (1 - dist / 4);
+        pw = Math.min(0.92, Math.max(waveG * 0.90, glowG));
+        u = 0.30 + 0.48 * (0.5 + 0.5 * Math.sin(p * Math.PI * 2 - dist * 0.55));
+      } else if(id === "pattern-h-rolling-wave"){
+        // Pattern H: (1,2,3) -> (2,3,4) -> (3,4,5) -> (4,5,6) -> (5,6,7)
+        var centerH = 1.0 + p * 4.0;
+        var dH = Math.abs(i - centerH);
+        var triad = dH <= 0.75 ? 1.0 : dH >= 2.15 ? 0.0 : 0.5 + 0.5 * Math.cos(Math.PI * ((dH - 0.75) / 1.4));
+        pw = 0.10 + 0.76 * triad;
+        u = 0.28 + 0.52 * smooth01(clamp01((centerH - i + 2.0) / 4.0));
+      } else if(id === "pattern-i-progressive-stage-reveal"){
+        // Pattern I: 4 -> (3,4,5) -> (2,3,4,5,6) -> all seven
+        var span = 0.2 + p * 3.45;
+        var reveal = smooth01(clamp01((span - dist + 0.75) / 1.0));
+        var baseI = 0.80 - dist * 0.04;
+        pw = Math.max(dist === 0 ? 0.65 : 0.06, baseI * reveal);
+        u = 0.32 + 0.38 * smooth01(clamp01((p - dist * 0.14) / 0.6));
+      } else {
+        // Pattern J: Grand Finale — coordinated all-seven composition looping into Pattern A
+        var stagger = i * 0.032;
+        var rise = smooth01(clamp01((p - stagger) / 0.22));
+        var crest = 0.85 + 0.15 * Math.sin(p * Math.PI * 2 + i * 0.45);
+        var level = 0.82 - dist * 0.035;
+        pw = clamp01(level * (0.48 + 0.52 * rise) * crest);
+        u = 0.32 + 0.46 * smooth01(p) + (i % 2 === 0 ? -0.07 : 0.07);
+      }
+
+      outP[i] = clamp01(pw);
+      outU[i] = clamp01(u);
     }
   }
 
-  function clearAmbient(){
-    clearAmbientTimer();
-    ambientCues = [];
-  }
+  function evaluateShow(tSec, outP, outU){
+    for(var z = 0; z < FIXTURE_COUNT; z++){ outP[z] = 0; outU[z] = 0; }
+    var localT = ((tSec % CYCLE_DUR) + CYCLE_DUR) % CYCLE_DUR;
+    var totalW = 0;
+    var dominant = SHOW_CUES[0].id;
+    var dominantW = -1;
 
-  function canRunAuto(){
-    return inView && isPageVisible && !reduceMotion && activeIdx < 0 && !touch && introStart === null;
-  }
-
-  function scheduleAmbient(delayMs){
-    clearAmbientTimer();
-    if(!canRunAuto() || !introPlayed) return;
-    var wait = typeof delayMs === "number" ? delayMs : (1500 + Math.round(Math.random() * 900));
-    ambientTimer = window.setTimeout(function(){
-      ambientTimer = 0;
-      if(!canRunAuto()) return;
-      var now = performance.now();
-      if(now - lastManualAt < 2400){
-        scheduleAmbient(2400 - (now - lastManualAt));
-        return;
+    for(var offset = -1; offset <= 1; offset++){
+      for(var cIdx = 0; cIdx < SHOW_CUES.length; cIdx++){
+        var cue = SHOW_CUES[cIdx];
+        var dt = localT - (cue.start + offset * CYCLE_DUR);
+        if(dt < 0 || dt > cue.dur) continue;
+        var w = 1;
+        if(dt < cue.xfade) w = cosine01(dt / cue.xfade);
+        else if(dt > cue.dur - cue.xfade) w = cosine01((cue.dur - dt) / cue.xfade);
+        if(w <= 0.0001) continue;
+        if(w > dominantW){ dominantW = w; dominant = cue.id; }
+        evalCue(cue.id, dt / cue.dur, cueP, cueU);
+        totalW += w;
+        for(var i = 0; i < FIXTURE_COUNT; i++){
+          outP[i] += cueP[i] * w;
+          outU[i] += cueU[i] * w;
+        }
       }
-      var pattern = AMBIENT_PATTERNS[ambientStep % AMBIENT_PATTERNS.length];
-      ambientStep++;
-      ambientCues = pattern.map(function(spec, k){
-        return {
-          idx: spec.idx,
-          start: now + spec.delay,
-          duration: spec.dur,
-          peak: spec.peak,
-          uMin: 0.24 + (k % 2) * 0.05,
-          uMax: 0.58 + (k % 2) * 0.06,
-        };
-      });
-      ensureTick();
-    }, wait);
+    }
+
+    if(totalW > 0){
+      for(var j = 0; j < FIXTURE_COUNT; j++){
+        outP[j] /= totalW;
+        outU[j] /= totalW;
+      }
+    }
+    return dominant;
+  }
+
+  function applyStaticReducedComposition(){
+    for(var i = 0; i < FIXTURE_COUNT; i++){
+      items[i].power = STATIC_REDUCED_POWER[i] ?? 0.35;
+      items[i].u = STATIC_REDUCED_U[i] ?? 0.50;
+      items[i].phase = 0;
+    }
+    root.setAttribute("data-msf-pattern", "reduced-motion-static");
   }
 
   function tick(now){
     rafId = 0;
-    if(!inView || (!isPageVisible && activeIdx < 0 && !touch)) return;
+    if(!inView || !isPageVisible || reduceMotion) return;
 
     var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
-    var keepRunning = false;
-    var hasManual = activeIdx >= 0;
+    showTime += dt;
 
-    // 1. Scroll-triggered once-per-visit concert introduction across all 7 spotlights
-    var introRunning = !hasManual && introStart !== null && !reduceMotion && isPageVisible;
-    var introT = introRunning ? (now - introStart) / 1000 : -1;
-    var INTRO_STAGGER = 0.18;
-    var INTRO_HOLD = 1.05;
-    var INTRO_TOTAL = (items.length - 1) * INTRO_STAGGER + INTRO_HOLD;
-    if(introRunning && introT >= INTRO_TOTAL){
-      introStart = null;
-      introRunning = false;
-      scheduleAmbient(1900);
+    var cueId = evaluateShow(showTime, targetPow, targetTilt);
+    if(cueId !== lastCueId){
+      lastCueId = cueId;
+      root.setAttribute("data-msf-pattern", cueId);
     }
 
-    // 2. Ambient staggered cues when idle in the footer
-    if(!hasManual && !introRunning && ambientCues.length){
-      ambientCues = ambientCues.filter(function(c){ return now < c.start + c.duration; });
-      if(!ambientCues.length){
-        scheduleAmbient();
-      }
-    }
-
-    for(var i = 0; i < items.length; i++){
+    for(var i = 0; i < FIXTURE_COUNT; i++){
       var it = items[i];
-      var isManual = (i === activeIdx);
-      var targetPower = 0;
-      var targetU = 0;
+      var tp = targetPow[i];
+      var tu = targetTilt[i];
 
-      if(hasManual){
-        targetPower = isManual ? 1 : 0;
-        if(reduceMotion){
-          it.power = targetPower;
-          it.u = isManual ? 0.56 : 0;
-          continue;
-        }
-        if(isManual){
-          it.phase += dt * 2.25;
-          targetU = 0.52 - Math.cos(it.phase) * 0.42;
-          keepRunning = true;
-        } else {
-          it.phase = 0;
-        }
-      } else if(introRunning){
-        var localT = introT - i * INTRO_STAGGER;
-        if(localT > 0 && localT < INTRO_HOLD){
-          var pNorm = localT / INTRO_HOLD;
-          var env = Math.pow(Math.sin(Math.PI * pNorm), 0.78);
-          targetPower = env * 0.88;
-          targetU = 0.20 + 0.46 * Math.sin(Math.PI * pNorm);
-        }
-        keepRunning = true;
-      } else if(ambientCues.length && !reduceMotion && isPageVisible){
-        var cue = null;
-        for(var cIdx = 0; cIdx < ambientCues.length; cIdx++){
-          if(ambientCues[cIdx].idx === i){ cue = ambientCues[cIdx]; break; }
-        }
-        if(cue){
-          keepRunning = true;
-          if(now >= cue.start){
-            var aNorm = (now - cue.start) / cue.duration;
-            var aEnv = Math.sin(Math.PI * aNorm);
-            targetPower = aEnv * cue.peak;
-            targetU = cue.uMin + (cue.uMax - cue.uMin) * (0.5 - 0.5 * Math.cos(aNorm * Math.PI));
-          }
-        }
-        it.phase = 0;
-      } else {
-        it.phase = 0;
-        if(reduceMotion){
-          it.power = 0;
-          it.u = 0;
-          continue;
-        }
-      }
+      var pSpeed = tp > it.power ? 5.6 : 4.0;
+      it.power += (tp - it.power) * (1 - Math.exp(-pSpeed * dt));
+      if(Math.abs(tp - it.power) < 0.002) it.power = tp;
 
-      var pSpeed = targetPower > it.power ? (hasManual ? 8.5 : 6.2) : 4.2;
-      it.power += (targetPower - it.power) * (1 - Math.exp(-pSpeed * dt));
-      if(Math.abs(targetPower - it.power) < 0.002) it.power = targetPower;
-
-      var uSpeed = targetU > 0 ? (hasManual ? 6.8 : 4.6) : 3.4;
-      it.u += (targetU - it.u) * (1 - Math.exp(-uSpeed * dt));
-      if(targetPower === 0 && it.power === 0 && it.u < 0.002){
-        it.u = 0;
-      } else if(targetPower > 0 || it.power > 0 || it.u > 0.002){
-        keepRunning = true;
-      }
+      it.u += (tu - it.u) * (1 - Math.exp(-4.8 * dt));
+      if(Math.abs(tu - it.u) < 0.001) it.u = tu;
     }
 
     renderFrame();
-    if(keepRunning){
-      rafId = window.requestAnimationFrame(tick);
-    } else {
-      lastTime = 0;
-    }
+    rafId = window.requestAnimationFrame(tick);
   }
 
   function ensureTick(){
-    if(!rafId && inView && (isPageVisible || activeIdx >= 0 || touch)){
+    if(!rafId && inView && isPageVisible && !reduceMotion){
       lastTime = 0;
       rafId = window.requestAnimationFrame(tick);
     }
   }
 
-  function setActive(idx){
-    if(activeIdx === idx) return;
-    var prev = activeIdx;
-    activeIdx = idx;
-    if(idx >= 0){
-      clearAmbient();
-    } else if(prev >= 0){
-      lastManualAt = performance.now();
-      scheduleAmbient(2500);
-    }
-    ensureTick();
-  }
-
-  function cancelIntro(){
-    introStart = null;
-    introPlayed = true;
-    lastManualAt = performance.now();
-    clearAmbient();
-  }
-
-  function clearTouchRelease(){
-    if(touchReleaseTimer){
-      window.clearTimeout(touchReleaseTimer);
-      touchReleaseTimer = 0;
-    }
-  }
-
-  // Pointer capture changes event.target to the initial element. Use the
-  // actual measured letter positions so a single finger can glide M to W.
-  function touchLetterAt(clientX, rootLeft){
-    const x = clientX - rootLeft;
-    let closest = -1;
-    let distance = Infinity;
-    for(const it of items){
-      const { left, right, cx } = it.geom;
-      if(!Number.isFinite(cx)) continue;
-      if(x >= left && x <= right) return it.idx;
-      const d = Math.abs(x - cx);
-      if(d < distance){ distance = d; closest = it.idx; }
-    }
-    return closest;
-  }
-
-  function activateTouch(idx){
-    if(idx < 0){ setActive(-1); return; }
-    if(activeIdx !== idx || !touch?.lit){
-      // A finger moving quickly across the letters must see the beam
-      // immediately, rather than waiting for an entire tilt cycle.
-      const it = items[idx];
-      it.power = Math.max(it.power, 0.55);
-      it.u = Math.max(it.u, 0.56);
-      it.phase = Math.max(it.phase, Math.PI * 0.53);
-    }
-    if(touch) touch.lit = true;
-    setActive(idx);
-    ensureTick();
-  }
-
-  listen(root, "pointerdown", function(e){
-    if(e.pointerType !== "touch" || e.isPrimary === false || touch) return;
-    lastTouchAt = performance.now();
-    cancelIntro();
-    clearTouchRelease();
-    const bounds = root.getBoundingClientRect();
-    touch = { id: e.pointerId, x: e.clientX, y: e.clientY, left: bounds.left, lit: false, scrolling: false };
-    // Capture keeps the horizontal gesture alive across letter boundaries;
-    // pan-y on the stage still allows the browser to take over vertical scrolling.
-    try { root.setPointerCapture?.(e.pointerId); } catch {}
-    activateTouch(touchLetterAt(e.clientX, touch.left));
-  });
-
-  listen(root, "pointermove", function(e){
-    if(e.pointerType !== "touch" || !touch || e.pointerId !== touch.id || touch.scrolling) return;
-    const dx = Math.abs(e.clientX - touch.x);
-    const dy = Math.abs(e.clientY - touch.y);
-    if(dy > 10 && dy > dx * 1.25){
-      touch.scrolling = true;
-      setActive(-1);
-      return;
-    }
-    activateTouch(touchLetterAt(e.clientX, touch.left));
-  });
-
-  function finishTouch(e, cancelled){
-    if(!touch || e.pointerId !== touch.id) return;
-    lastTouchAt = performance.now();
-    const scrolling = touch.scrolling;
-    touch = null;
-    clearTouchRelease();
-    if(cancelled || scrolling){
-      setActive(-1);
-      return;
-    }
-    // Leave a brief afterglow at the last letter, then return to the dark state.
-    touchReleaseTimer = window.setTimeout(() => {
-      touchReleaseTimer = 0;
-      if(!touch) setActive(-1);
-    }, 380);
-  }
-
-  listen(root, "pointerup", function(e){ finishTouch(e, false); });
-  listen(root, "pointercancel", function(e){ finishTouch(e, true); });
-  listen(root, "lostpointercapture", function(e){ finishTouch(e, true); });
-
-  items.forEach(function(it){
-    listen(it.fix, "pointerenter", function(e){
-      if(e.pointerType !== "touch") {
-        lastTouchAt = -Infinity;
-        cancelIntro();
-        clearTouchRelease();
-        setActive(it.idx);
-      }
-    });
-    listen(it.fix, "pointerleave", function(e){
-      if(e.pointerType !== "touch" && activeIdx === it.idx) setActive(-1);
-    });
-    listen(it.fix, "click", function(e){
-      // Touch already activated the light; ignore the synthetic click.
-      if(e.pointerType === "touch" || e.sourceCapabilities?.firesTouchEvents ||
-          (e.detail > 0 && performance.now() - lastTouchAt < 650)) return;
-      cancelIntro();
-      clearTouchRelease();
-      setActive(activeIdx === it.idx ? -1 : it.idx);
-    });
-    listen(it.letter, "pointerenter", function(e){
-      if(e.pointerType !== "touch") {
-        lastTouchAt = -Infinity;
-        cancelIntro();
-        clearTouchRelease();
-        setActive(it.idx);
-      }
-    });
-  });
-
-  listen(root, "pointerleave", function(e){
-    if(e.pointerType !== "touch") setActive(-1);
-  });
-  listen(root, "keydown", function(e){
-    if(!["ArrowRight", "ArrowLeft", "Home", "End", "Escape"].includes(e.key)) return;
+  listen(canvas, "webglcontextlost", function(e){
     e.preventDefault();
-    cancelIntro();
-    clearTouchRelease();
-    if(e.key === "ArrowRight"){ setActive((activeIdx + 1) % 7); }
-    else if(e.key === "ArrowLeft"){ setActive((activeIdx - 1 + 7) % 7); }
-    else if(e.key === "Home"){ setActive(0); }
-    else if(e.key === "End"){ setActive(6); }
-    else if(e.key === "Escape"){ setActive(-1); }
+    contextLost = true;
+    root.setAttribute("data-msf-fallback", "");
   });
-  listen(root, "blur", function(){
-    // A touch on the decorative stage can change focus; do not interrupt it.
-    if(touch) return;
-    cancelIntro();
-    clearTouchRelease();
-    setActive(-1);
+  listen(canvas, "webglcontextrestored", function(){
+    contextLost = false;
+    if(prog) root.removeAttribute("data-msf-fallback");
+    layout();
   });
 
   listen(document, "visibilitychange", function(){
@@ -806,27 +713,10 @@ export function mountStageLights(root) {
       if(rafId) window.cancelAnimationFrame(rafId);
       rafId = 0;
       lastTime = 0;
-      clearAmbient();
-      introStart = null;
-      if(activeIdx < 0 && !touch){
-        for(var i = 0; i < items.length; i++){
-          items[i].power = 0;
-          items[i].u = 0;
-          items[i].phase = 0;
-        }
-        renderFrame();
-      }
       return;
     }
     if(inView){
-      if(!reduceMotion && !introPlayed && !touch && activeIdx < 0){
-        introPlayed = true;
-        introStart = performance.now();
-        ensureTick();
-      } else {
-        scheduleAmbient(1400);
-        ensureTick();
-      }
+      ensureTick();
     }
   });
 
@@ -836,27 +726,15 @@ export function mountStageLights(root) {
       if(rafId) window.cancelAnimationFrame(rafId);
       rafId = 0;
       lastTime = 0;
-      introStart = null;
-      clearAmbient();
-      touch = null;
-      clearTouchRelease();
-      activeIdx = -1;
-      for(const it of items){ it.power = 0; it.u = 0; it.phase = 0; }
+      return;
+    }
+    if(reduceMotion){
+      applyStaticReducedComposition();
       renderFrame();
       return;
     }
-    if(!reduceMotion && isPageVisible && !introPlayed && !touch && activeIdx < 0 &&
-        entry.intersectionRatio >= 0.35){
-      introPlayed = true;
-      introStart = performance.now();
-      ensureTick();
-      return;
-    }
-    if(introPlayed && !reduceMotion && isPageVisible && !touch && activeIdx < 0 && introStart === null){
-      scheduleAmbient(1400);
-    }
     ensureTick();
-  }, { threshold: [0, 0.35] });
+  }, { threshold: [0] });
   visibility.observe(root);
 
   const resize = new ResizeObserver(layout);
@@ -865,12 +743,11 @@ export function mountStageLights(root) {
   document.fonts?.ready.then(() => {
     if (!listeners.signal.aborted) layout();
   });
+  if(reduceMotion) applyStaticReducedComposition();
   layout();
 
   return () => {
     listeners.abort();
-    clearTouchRelease();
-    clearAmbient();
     visibility.disconnect();
     resize.disconnect();
     cancelAnimationFrame(rafId);

@@ -1,4 +1,5 @@
 import { A as React } from "./vendor/react.CH8lQWY-.mjs";
+import { trackEnquirySuccess } from "./analytics.mjs";
 
 // The approved delivery endpoint will receive the JSON fields in enquiryPayload.
 const enquiryEndpoint = undefined;
@@ -32,14 +33,16 @@ export function useEnquirySubmission() {
 
     submitted.current = true;
     setState("pending");
+    const form = event.currentTarget;
     try {
       const response = await fetch(enquiryEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(enquiryPayload(event.currentTarget)),
+        body: JSON.stringify(enquiryPayload(form)),
         redirect: "error",
       });
       if (!response.ok) throw new Error("Enquiry delivery failed");
+      trackEnquirySuccess(form);
       setState("success");
     } catch {
       submitted.current = false;

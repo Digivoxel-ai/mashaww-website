@@ -71,6 +71,7 @@ import {
 import { i as De, n as Oe, r as ke, t as Ae } from "./FpQe8aJpt.79InB7ng.mjs";
 import { n as je, r as Me } from "./ANii2oB8a.ZgljhW35.mjs";
 import { aboutEventManifest } from "../../assets/about-event-manifest.mjs";
+import { getFeaturedEvent, hasLiveNowEvent } from "../events-data.mjs";
 var R, z, B, V, Ne, H, U, W, G, K, q, J, Pe, Fe, Ie, Le, Re, Y, X, Z, Q, ze, Be, Ve, $, He;
 function Ue() {
   return (Ue = e(() => {
@@ -157,7 +158,9 @@ function Ue() {
           maha2023Event = aboutEventManifest.find((e) => e.id === "maha-navaratri-utsav-2023"),
           tceiEvent = aboutEventManifest.find((e) => e.id === "tcei-badminton-championship-2024"),
           wvEvent = aboutEventManifest.find((e) => e.id === "wv-connect-2026"),
-          shreyaEvent = aboutEventManifest.find((e) => e.id === "shreya-ghoshal-the-unstoppable-india-tour-vizag");
+          shreyaEvent = aboutEventManifest.find((e) => e.id === "shreya-ghoshal-the-unstoppable-india-tour-vizag"),
+          upcomingPreviewEvent = getFeaturedEvent(),
+          upcomingPreviewLiveNow = hasLiveNowEvent();
         return (
           de(),
           ce({}),
@@ -456,6 +459,40 @@ function Ue() {
                                   style: { "--framer-text-alignment": "center", textAlign: "center" },
                                   children: `Bringing brands and audiences together.`,
                                 }),
+                                upcomingPreviewEvent &&
+                                  /*#__PURE__*/ s(`a`, {
+                                    className: `masshaw-about-upcoming-preview`,
+                                    href: `/events`,
+                                    children: [
+                                      /*#__PURE__*/ s(`span`, {
+                                        className: `masshaw-about-upcoming-kicker`,
+                                        children: [
+                                          /*#__PURE__*/ o(`span`, {
+                                            className: `masshaw-about-upcoming-dot`,
+                                            "aria-hidden": `true`,
+                                          }),
+                                          /*#__PURE__*/ o(`span`, {
+                                            children: upcomingPreviewLiveNow ? `Live now` : `Upcoming events`,
+                                          }),
+                                        ],
+                                      }),
+                                      /*#__PURE__*/ o(`span`, {
+                                        className: `masshaw-about-upcoming-event`,
+                                        children: `${upcomingPreviewEvent.artist} · ${upcomingPreviewEvent.city}${upcomingPreviewEvent.displayDate ? ` · ${upcomingPreviewEvent.day} ${upcomingPreviewEvent.monthYear}` : ``}`,
+                                      }),
+                                      /*#__PURE__*/ s(`span`, {
+                                        className: `masshaw-about-upcoming-cta`,
+                                        children: [
+                                          `View upcoming events `,
+                                          /*#__PURE__*/ o(`span`, {
+                                            className: `masshaw-about-upcoming-arrow`,
+                                            "aria-hidden": `true`,
+                                            children: `→`,
+                                          }),
+                                        ],
+                                      }),
+                                    ],
+                                  }),
                               ],
                             }),
                           }),
@@ -1249,6 +1286,16 @@ function Ue() {
                                         to: 0,
                                         year: 2022,
                                       },
+                                      {
+                                        id: `akPresent`,
+                                        isPresent: !0,
+                                        ongoing: !0,
+                                        place: "Masshaw Events & Advertising LLP",
+                                        text: "Continuing to lead events, advertising and live entertainment collaborations.",
+                                        title: "Leading MASSHAW",
+                                        to: 0,
+                                        year: /* @__PURE__ */ new Date().getFullYear(),
+                                      },
                                     ],
                                     gap: 40,
                                     height: `100%`,
@@ -1347,10 +1394,10 @@ function Ue() {
                                   href: "/work",
                                   children: [
                                     /*#__PURE__*/ o("div", {
-                                      className: "masshaw-featured-art",
+                                      className: "masshaw-featured-art masshaw-featured-art-full",
                                       children: /*#__PURE__*/ o("img", {
                                         src: "/assets/images/about-events/ilaiyaraaja-goa.webp",
-                                        alt: "Official poster for Ilaiyaraaja Live in Goa",
+                                        alt: "Official poster for Ilaiyaraaja Live in Goa — Live in Concert on 5 December 2026 at Bambolim Athletic Stadium, Goa",
                                         width: 717,
                                         height: 880,
                                         loading: "lazy",
@@ -1378,15 +1425,17 @@ function Ue() {
                                 }),
                                 /*#__PURE__*/ s("a", {
                                   className: "masshaw-featured-card",
-                                  href: "https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-hyderabad-buy-tickets",
+                                  href: "https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets",
+                                  target: "_blank",
+                                  rel: "noopener noreferrer",
                                   children: [
                                     /*#__PURE__*/ o("div", {
                                       className: "masshaw-featured-art masshaw-featured-art-full",
                                       children: /*#__PURE__*/ o("img", {
-                                        src: "/assets/images/about-events/shreya-ghoshal-hyderabad.webp",
-                                        alt: "Official poster for Shreya Ghoshal’s The Unstoppable India Tour at Gachibowli Stadium, Hyderabad, on 20 February 2027",
-                                        width: 2048,
-                                        height: 2560,
+                                        src: "/assets/images/about-events/shreya-ghoshal-vizag.webp",
+                                        alt: "Official poster for Shreya Ghoshal’s The Unstoppable India Tour at Indira Priya Darshini Stadium, Visakhapatnam, on 23 January 2027",
+                                        width: 701,
+                                        height: 880,
                                         loading: "lazy",
                                         decoding: "async",
                                       }),
@@ -1397,7 +1446,7 @@ function Ue() {
                                         /*#__PURE__*/ s("h3", {
                                           className: "masshaw-featured-title",
                                           children: [
-                                            "Shreya Ghoshal Live in Hyderabad",
+                                            "Shreya Ghoshal Live in Vizag",
                                             /*#__PURE__*/ o("span", {
                                               className: "masshaw-featured-sub",
                                               children: "The Unstoppable India Tour",
@@ -1407,16 +1456,13 @@ function Ue() {
                                         /*#__PURE__*/ s("p", {
                                           className: "masshaw-featured-when",
                                           children: [
-                                            /*#__PURE__*/ o("time", { dateTime: "2027-02-20", children: "20 February 2027" }),
-                                            " · Gachibowli Stadium, Hyderabad",
+                                            /*#__PURE__*/ o("time", { dateTime: "2027-01-23", children: "23 January 2027" }),
+                                            " · Indira Priya Darshini Stadium, Visakhapatnam",
                                           ],
                                         }),
                                         /*#__PURE__*/ s("p", {
                                           className: "masshaw-featured-role",
-                                          children: [
-                                            "City Partner ",
-                                            /*#__PURE__*/ o("span", { className: "masshaw-featured-status", children: "Upcoming" }),
-                                          ],
+                                          children: "Upcoming",
                                         }),
                                       ],
                                     }),
@@ -1427,10 +1473,10 @@ function Ue() {
                                   href: "/work",
                                   children: [
                                     /*#__PURE__*/ o("div", {
-                                      className: "masshaw-featured-art",
+                                      className: "masshaw-featured-art masshaw-featured-art-full",
                                       children: /*#__PURE__*/ o("img", {
                                         src: "/assets/images/about-events/ar-rahman-hyderabad.webp",
-                                        alt: "Official poster for A. R. Rahman Live in Hyderabad",
+                                        alt: "Official poster for A. R. Rahman Live in Hyderabad on 8 November 2025 at Ramoji Film City, Hyderabad",
                                         width: 700,
                                         height: 880,
                                         loading: "lazy",

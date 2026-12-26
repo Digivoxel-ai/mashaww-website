@@ -1559,73 +1559,40 @@ function $() {
                                               children: /*#__PURE__*/ f(vn, {
                                                 className: `framer-1ttr7xl`,
                                                 "data-framer-name": `Work Item`,
+                                                "data-work-key": `work-card-${u}`,
                                                 children: [
-                                                  /*#__PURE__*/ d(oe, {
-                                                    links: [
-                                                      {
-                                                        href: {
-                                                          pathVariables: { kbOrhagx5: a },
-                                                          webPageId: `JBJZbgRJf`,
-                                                        },
-                                                        implicitPathVariables: void 0,
+                                                  /*#__PURE__*/ d(b, {
+                                                    breakpoint: v,
+                                                    overrides: {
+                                                      Hlmm8E0XZ: {
+                                                        width: `max((${p?.width || `100vw`} - 88px) / 2, 50px)`,
                                                       },
-                                                      {
-                                                        href: {
-                                                          pathVariables: { kbOrhagx5: a },
-                                                          webPageId: `JBJZbgRJf`,
-                                                        },
-                                                        implicitPathVariables: void 0,
+                                                      xFPshVs8c: {
+                                                        width: `max(${p?.width || `100vw`} - 36px, 50px)`,
                                                       },
-                                                      {
-                                                        href: {
-                                                          pathVariables: { kbOrhagx5: a },
-                                                          webPageId: `JBJZbgRJf`,
-                                                        },
-                                                        implicitPathVariables: void 0,
-                                                      },
-                                                    ],
-                                                    children: (t) =>
-                                                      /*#__PURE__*/ d(b, {
-                                                        breakpoint: v,
-                                                        overrides: {
-                                                          Hlmm8E0XZ: {
-                                                            width: `max((${p?.width || `100vw`} - 88px) / 2, 50px)`,
-                                                          },
-                                                          xFPshVs8c: {
-                                                            width: `max(${p?.width || `100vw`} - 36px, 50px)`,
-                                                          },
-                                                        },
-                                                        children: /*#__PURE__*/ d(me, {
-                                                          height: 566,
-                                                          width: `max((${p?.width || `100vw`} - 152px) / 3, 50px)`,
-                                                          children: /*#__PURE__*/ d(ce, {
-                                                            className: `framer-ht4aec-container`,
-                                                            nodeId: `UHivCJrNd`,
-                                                            rendersWithMotion: !0,
-                                                            scopeId: `niqSIuNN8`,
-                                                            children: /*#__PURE__*/ d(b, {
-                                                              breakpoint: v,
-                                                              overrides: {
-                                                                Hlmm8E0XZ: { eOqXFpNfO: t[1] },
-                                                                xFPshVs8c: { eOqXFpNfO: t[2] },
-                                                              },
-                                                              children: /*#__PURE__*/ d(T, {
-                                                                eOqXFpNfO: t[0],
-                                                                height: `100%`,
-                                                                id: `UHivCJrNd`,
-                                                                layoutId: `UHivCJrNd`,
-                                                                mnUflp1id: o,
-                                                                style: { width: `100%` },
-                                                                TQ6XR1Ive: e,
-                                                                ubCR4_glA: r,
-                                                                variant: En(wn(c, s)),
-                                                                width: `100%`,
-                                                                XhS_zXhNt: Tn(l),
-                                                              }),
-                                                            }),
-                                                          }),
+                                                    },
+                                                    children: /*#__PURE__*/ d(me, {
+                                                      height: 566,
+                                                      width: `max((${p?.width || `100vw`} - 152px) / 3, 50px)`,
+                                                      children: /*#__PURE__*/ d(ce, {
+                                                        className: `framer-ht4aec-container`,
+                                                        nodeId: `UHivCJrNd`,
+                                                        rendersWithMotion: !0,
+                                                        scopeId: `niqSIuNN8`,
+                                                        children: /*#__PURE__*/ d(T, {
+                                                          height: `100%`,
+                                                          id: `UHivCJrNd`,
+                                                          layoutId: `UHivCJrNd`,
+                                                          mnUflp1id: o,
+                                                          style: { width: `100%` },
+                                                          TQ6XR1Ive: e,
+                                                          ubCR4_glA: r,
+                                                          variant: En(wn(c, s)),
+                                                          width: `100%`,
+                                                          XhS_zXhNt: Tn(l),
                                                         }),
                                                       }),
+                                                    }),
                                                   }),
                                                   /*#__PURE__*/ d(C.div, {
                                                     className: `framer-14cngu4`,

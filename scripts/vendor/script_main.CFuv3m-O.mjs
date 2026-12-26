@@ -47,7 +47,8 @@ import {
   yt as I,
 } from "./framer.qSYtVn4T.mjs";
 import { n as L, t as R } from "./toplevel-deps.mUirbRft.mjs";
-import { loadAboutStyles, loadFooterStyles } from "../about-styles.mjs";
+import { loadAboutStyles, loadEventsStyles, loadFooterStyles } from "../about-styles.mjs";
+import { initAnalytics } from "../analytics.mjs";
 function pageWithFooter(loadPage, loadStyles = loadFooterStyles) {
   return S(async () => {
     const [page] = await Promise.all([loadPage(), loadStyles()]);
@@ -62,6 +63,7 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
         ANii2oB8a: a,
         augiA20Il: i,
         duYWADDwN: i,
+        evtsMshw1: a,
         FOiDDXKN2: a,
         mjimInFZY: a,
         niqSIuNN8: a,
@@ -76,6 +78,7 @@ function z({ webPageId: e, children: t, style: n, ...r }) {
     case `FOiDDXKN2`:
     case `vitrpl4WO`:
     case `duYWADDwN`:
+    case `evtsMshw1`:
     case `UsOKlhnXA`:
     case `mjimInFZY`:
       return u(R, { ...o, key: `Main`, style: n }, t(!0));
@@ -94,6 +97,7 @@ function B(e) {
     case `FOiDDXKN2`:
     case `vitrpl4WO`:
     case `duYWADDwN`:
+    case `evtsMshw1`:
     case `UsOKlhnXA`:
     case `mjimInFZY`:
       return [
@@ -352,7 +356,7 @@ async function W(e, t) {
         (Z ? (e) => e() : a)(() => {
           (w(), j(), _(t, m, { onRecoverableError: n }));
         }))
-      : (await M(), g(t, { onRecoverableError: n }).render(m));
+      : g(t, { onRecoverableError: n }).render(m);
   } catch (e) {
     throw (n(e, void 0, !1), e);
   }
@@ -390,6 +394,11 @@ function $() {
           elements: {},
           page: pageWithFooter(() => import(`./pDRirvuBdZc1qOXZ9XmWsAidNtEQU5ixpoxi29WNiTQ.BPxx5efR.mjs`)),
           path: `/work`,
+        },
+        evtsMshw1: {
+          elements: {},
+          page: pageWithFooter(() => import(`../events-page.mjs`), loadEventsStyles),
+          path: `/events`,
         },
         FOiDDXKN2: {
           elements: {},
@@ -437,6 +446,7 @@ function $() {
       ((b.__framer_importFromPackage = (e, t) => () =>
         u(P, { error: `Package component not supported: "` + t + `" in "` + e + `"` })),
         (b.__framer_events = b.__framer_events || []),
+        initAnalytics(),
         D());
       let e = document.getElementById(`main`);
       `framerHydrateV2` in e.dataset ? W(!0, e) : W(!1, e);

@@ -40,3 +40,16 @@ export async function loadAboutStyles() {
     await Promise.allSettled(fonts.map(font => document.fonts.load(font)));
   }
 }
+
+export async function loadEventsStyles() {
+  if (typeof document === "undefined") return;
+  await Promise.all([loadFooterStyles(), loadStylesheet("/styles/events.css")]);
+  if (document.fonts && !document.querySelector("[data-masshaw-events]")) {
+    const fonts = [
+      '500 16px "About Inter Display"',
+      '600 16px "About Inter Display"',
+      '400 16px "About Inter"',
+    ];
+    await Promise.allSettled(fonts.map(font => document.fonts.load(font)));
+  }
+}
