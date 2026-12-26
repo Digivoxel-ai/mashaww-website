@@ -186,9 +186,10 @@ footer.masshaw-site-footer .framer-lse58a p{font-size:13px!important;letter-spac
  footer.masshaw-site-footer .masshaw-footer-socials>.masshaw-footer-social-link:nth-child(3){grid-column:1 / span 2;justify-self:start}
  footer.masshaw-site-footer .masshaw-footer-socials>.masshaw-footer-social-link:nth-child(4){grid-column:3 / span 2;justify-self:center}
  footer.masshaw-site-footer .masshaw-footer-socials>.masshaw-footer-social-link:nth-child(5){grid-column:5 / span 2;justify-self:end}
- footer.masshaw-site-footer .framer-lse58a{grid-column:1!important;grid-row:5!important;justify-self:start!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;width:auto!important;min-height:44px;padding-top:0!important;border-top:0!important;opacity:.56!important;white-space:nowrap!important}
- footer.masshaw-site-footer .framer-16ha4gw{grid-column:2!important;grid-row:5!important;justify-self:end!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:clamp(14px,4.5vw,22px)!important;align-items:center!important;justify-content:flex-end!important;width:auto!important}
- footer.masshaw-site-footer .framer-16ha4gw .framer-wZ7GI.framer-qogte2{padding:10px 0!important;min-height:44px;justify-content:center!important;white-space:nowrap!important}
+ footer.masshaw-site-footer .framer-lse58a{grid-column:1!important;grid-row:5!important;justify-self:start!important;align-self:baseline!important;flex-direction:row!important;justify-content:flex-start!important;align-items:baseline!important;width:auto!important;min-height:44px;padding:12px 0!important;border-top:0!important;opacity:.56!important;white-space:nowrap!important}
+ footer.masshaw-site-footer .framer-16ha4gw{grid-column:2!important;grid-row:5!important;justify-self:end!important;align-self:baseline!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:clamp(14px,4.5vw,22px)!important;align-items:baseline!important;justify-content:flex-end!important;width:auto!important}
+ footer.masshaw-site-footer .framer-16ha4gw .framer-wZ7GI.framer-qogte2{position:relative!important;display:inline-flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:center!important;gap:0!important;min-height:44px;padding:12px 0!important;white-space:nowrap!important}
+ footer.masshaw-site-footer .framer-16ha4gw .framer-wZ7GI.framer-qogte2 .framer-illsr5{position:absolute!important;left:0!important;bottom:8px!important}
 }
 @media(max-width:300px){
  footer.masshaw-site-footer .masshaw-footer-socials{display:flex!important;flex-wrap:wrap!important;gap:0 16px!important}
