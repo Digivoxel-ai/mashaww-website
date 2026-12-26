@@ -4,6 +4,21 @@
   "rewrites": [],
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/assets/misc/:name(about-064b41|asset-5f5b43|contact-db6907|journal-ae30ba|work-0e90dc|canvas-sandbox-on-page)",
       "headers": [
         {

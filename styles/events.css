@@ -1,0 +1,817 @@
+/* MASSHAW Upcoming Events — editorial concert & live experience showcase */
+.masshaw-events-page {
+  --ev-bg: var(--token-e86be319-df32-4c2f-86ba-c8055700726a, #070907);
+  --ev-surface: var(--token-c5c31ff2-846c-4f2f-bc7b-60894810cca6, #131713);
+  --ev-ink: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3);
+  --ev-ink-2: #C8CBC4;
+  --ev-muted: var(--token-d28d8f5b-92c2-4b7e-902f-9abc613bc5d2, #A0A49D);
+  --ev-border: #262B24;
+  --ev-border-strong: var(--token-a019efb6-aff8-43a7-8ad5-f6a5ecc792db, #303A2C);
+  --ev-green: #B2D96B;
+  --ev-live: #FF3B30;
+  --ev-shell: 1440px;
+  --ev-pad-x: clamp(20px, 4vw, 56px);
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: "About Inter", "Inter", "Inter Placeholder", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.masshaw-events-page *,
+.masshaw-events-page *::before,
+.masshaw-events-page *::after {
+  box-sizing: border-box;
+}
+
+.masshaw-events-page :is(h1, h2, h3, p, ul, li, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.masshaw-events-shell {
+  width: min(var(--ev-shell), 100%);
+  max-width: var(--ev-shell);
+  margin-inline: auto;
+  padding-inline: var(--ev-pad-x);
+}
+
+/* Red pulsing status indicator — reserved strictly for active upcoming / live status */
+.masshaw-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 999px;
+  background: #FF3B30;
+}
+
+.masshaw-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 59, 48, 0.7);
+  opacity: 0;
+  transform: scale(0.55);
+  animation: masshaw-live-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes masshaw-live-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+/* Restrained editorial intro — featured concert visible immediately above the fold */
+.masshaw-events-intro {
+  padding-top: clamp(104px, 8.2vw, 122px);
+  padding-bottom: clamp(22px, 2.4vw, 32px);
+}
+
+.masshaw-events-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 36px;
+}
+
+.masshaw-events-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.masshaw-events-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-h1 {
+  font-family: "About Inter Display", "Inter Display", "Inter Display Placeholder", Arial, sans-serif;
+  font-size: clamp(46px, 5.2vw, 72px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-lead {
+  font-size: clamp(16px, 1.25vw, 18.5px);
+  line-height: 1.5;
+  color: var(--ev-muted);
+  max-width: 52ch;
+}
+
+.masshaw-events-subtle-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--ev-ink-2);
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.masshaw-events-subtle-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background: var(--ev-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masshaw-events-subtle-link:hover,
+.masshaw-events-subtle-link:focus-visible {
+  color: var(--ev-green);
+  outline: none;
+}
+
+.masshaw-events-subtle-link:hover::after,
+.masshaw-events-subtle-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.masshaw-events-subtle-arrow {
+  display: inline-block;
+  color: var(--ev-green);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masshaw-events-subtle-link:hover .masshaw-events-subtle-arrow {
+  transform: translateX(3px);
+}
+
+/* Reused MASSHAW animated white border-light CTA (matches Book a call / Start a project) */
+.masshaw-beam-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 1px;
+  border-radius: 4px;
+  background: rgba(245, 245, 243, 0.06);
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  flex: none;
+  white-space: nowrap;
+}
+
+.masshaw-beam-cta-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.masshaw-beam-cta-beam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0) 292deg,
+    rgba(245, 245, 243, 0.3) 326deg,
+    #F5F5F3 352deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  animation: masshaw-beam-spin 4.2s linear infinite;
+  will-change: transform;
+}
+
+@keyframes masshaw-beam-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.masshaw-beam-cta-face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 3px;
+  background: #0D100D;
+  color: var(--ev-ink);
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.masshaw-beam-cta:hover .masshaw-beam-cta-face {
+  background: #141914;
+  color: #FFFFFF;
+}
+
+.masshaw-beam-cta:focus-visible {
+  outline: 2px solid var(--ev-green);
+  outline-offset: 4px;
+}
+
+.masshaw-beam-cta-arrow {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masshaw-beam-cta:hover .masshaw-beam-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Status chip — understated neutral typography */
+.masshaw-event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ev-ink-2);
+  white-space: nowrap;
+}
+
+.masshaw-event-status[data-status="tickets-available"]::before,
+.masshaw-event-status[data-status="upcoming"]::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ev-green);
+}
+
+.masshaw-event-status[data-status="coming-soon"]::before,
+.masshaw-event-status[data-status="postponed"]::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ev-muted);
+}
+
+.masshaw-event-status[data-status="sold-out"],
+.masshaw-event-status[data-status="cancelled"],
+.masshaw-event-status[data-status="completed"] {
+  color: var(--ev-muted);
+}
+
+/* Featured upcoming event — asymmetrical editorial split */
+.masshaw-events-featured {
+  border-top: 1px solid var(--ev-border);
+  padding-block: clamp(24px, 2.8vw, 40px);
+}
+
+.masshaw-events-featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 28px;
+  align-items: center;
+}
+
+.masshaw-events-featured-media {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  background: #0D100D;
+  border: 1px solid var(--ev-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.masshaw-events-featured-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.masshaw-events-featured-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 24px);
+  min-width: 0;
+}
+
+.masshaw-events-featured-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.masshaw-events-kicker {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ev-green);
+}
+
+.masshaw-events-featured-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.masshaw-events-featured-artist {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(34px, 3.8vw, 56px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-featured-tour {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ev-ink-2);
+}
+
+.masshaw-events-featured-date-block {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.masshaw-events-featured-day {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(54px, 6vw, 84px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-featured-month {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-featured-details {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 540px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ev-border);
+}
+
+.masshaw-events-featured-venue {
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-featured-role {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-featured-role strong {
+  color: var(--ev-ink-2);
+  font-weight: 500;
+}
+
+.masshaw-events-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 4px;
+}
+
+.masshaw-events-booking-note {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ev-muted);
+}
+
+/* Multi-city tour group section */
+.masshaw-events-tour-section {
+  border-top: 1px solid var(--ev-border);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.masshaw-events-tour-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+.masshaw-events-tour-artist {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-tour-title {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 400;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-tour-list {
+  list-style: none;
+  border-top: 1px solid var(--ev-border);
+}
+
+.masshaw-events-row {
+  display: grid;
+  grid-template-columns: 156px 96px minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 3vw, 40px);
+  row-gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+/* li + class, so the spacing beats the page reset above */
+li.masshaw-events-row {
+  padding-block: clamp(22px, 2.4vw, 30px);
+}
+
+.masshaw-events-row-date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.masshaw-events-row-day {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(38px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-row-month {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-row-poster {
+  width: 96px;
+  aspect-ratio: 4 / 5;
+  background: #0D100D;
+  border: 1px solid var(--ev-border);
+  border-radius: 2px;
+  overflow: hidden;
+  flex: none;
+}
+
+.masshaw-events-row-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.masshaw-events-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.masshaw-events-row-city-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.masshaw-events-row-city {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-row-venue {
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ev-ink-2);
+}
+
+.masshaw-events-row-role {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ev-muted);
+}
+
+.masshaw-events-row-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Also announced (undated partner announcements) */
+.masshaw-events-announced {
+  border-top: 1px solid var(--ev-border);
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.masshaw-events-section-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+  margin-bottom: 18px;
+}
+
+/* Announcement rows carry no poster */
+.masshaw-events-row-textonly {
+  grid-template-columns: 156px minmax(0, 1fr) auto;
+}
+
+/* Empty state when zero upcoming events are confirmed */
+.masshaw-events-empty {
+  border-top: 1px solid var(--ev-border);
+  padding-block: clamp(64px, 8vw, 112px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.masshaw-events-empty h2 {
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  color: var(--ev-ink);
+}
+
+.masshaw-events-empty p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ev-muted);
+  max-width: 48ch;
+}
+
+/* Bottom portfolio link matching About page */
+.masshaw-events-work-bridge {
+  border-top: 1px solid var(--ev-border);
+  padding-top: clamp(28px, 3.5vw, 44px);
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+
+.masshaw-events-work-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ev-border);
+  color: var(--ev-ink);
+  font-family: "About Inter Display", "Inter Display", sans-serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  text-decoration: none;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.masshaw-events-work-cta-arrow {
+  display: inline-block;
+  color: var(--ev-green);
+  font-size: 22px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masshaw-events-work-cta:hover,
+.masshaw-events-work-cta:focus-visible {
+  color: var(--ev-green);
+  border-bottom-color: var(--ev-green);
+  outline: none;
+}
+
+.masshaw-events-work-cta:hover .masshaw-events-work-cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Responsive tablet & mobile */
+@media (max-width: 960px) {
+  .masshaw-events-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .masshaw-events-featured-media {
+    max-width: 440px;
+  }
+
+  .masshaw-events-row {
+    grid-template-columns: 112px 78px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .masshaw-events-row-textonly {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .masshaw-events-row-poster {
+    width: 78px;
+  }
+
+  .masshaw-events-row-action {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px 16px;
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .masshaw-events-page {
+    --ev-pad-x: clamp(20px, 5vw, 24px);
+  }
+
+  .masshaw-events-intro {
+    padding-top: 86px;
+    padding-bottom: 24px;
+  }
+
+  .masshaw-events-intro-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .masshaw-events-h1 {
+    font-size: clamp(40px, 11vw, 50px);
+  }
+
+  .masshaw-events-featured {
+    padding-block: 24px 32px;
+  }
+
+  .masshaw-events-featured-media {
+    max-width: 100%;
+  }
+
+  .masshaw-events-featured-actions {
+    width: 100%;
+    align-items: center;
+  }
+
+  .masshaw-events-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 14px;
+  }
+
+  li.masshaw-events-row {
+    padding-block: 22px;
+  }
+
+  .masshaw-events-row-textonly {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .masshaw-events-row-textonly .masshaw-events-row-info {
+    grid-column: 1;
+  }
+
+  .masshaw-events-row-date {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .masshaw-events-row-day {
+    font-size: 36px;
+  }
+
+  .masshaw-events-row-poster {
+    grid-column: 1;
+    width: 76px;
+  }
+
+  .masshaw-events-row-info {
+    grid-column: 2;
+  }
+
+  .masshaw-events-row-action {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 374px) {
+  .masshaw-events-page .masshaw-beam-cta {
+    width: 100%;
+  }
+
+  .masshaw-events-page .masshaw-beam-cta-face {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masshaw-live-dot::after,
+  .masshaw-beam-cta-beam::before {
+    animation: none !important;
+  }
+
+  .masshaw-live-dot::after {
+    opacity: 0;
+  }
+
+  .masshaw-events-subtle-link,
+  .masshaw-events-subtle-link::after,
+  .masshaw-events-subtle-arrow,
+  .masshaw-beam-cta-face,
+  .masshaw-beam-cta-arrow,
+  .masshaw-events-work-cta,
+  .masshaw-events-work-cta-arrow {
+    transition: none !important;
+  }
+}

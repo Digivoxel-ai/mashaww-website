@@ -2310,7 +2310,7 @@ function ce(e) {
                   opacity: `0.16`,
                   willChange: `transform, opacity`,
                   backfaceVisibility: `hidden`,
-                  cursor: `pointer`,
+                  cursor: `grab`,
                   overflow: `hidden`,
                   pointerEvents: `auto`,
                 });
@@ -3237,29 +3237,6 @@ function ce(e) {
         Mt = () => {
           Le && ((Le = !1), (Ie = 0), (e.style.cursor = `grab`), gt());
         },
-        Nt = (t) => {
-          let i = R[t];
-          if (!i || !i.link || d.__lqZoom) return;
-          S(t);
-          let a = () => {
-              let n = e.querySelector(`[data-gw-go="${t}"]`);
-              n ? n.click() : d.location.assign(i.link);
-            },
-            o = Y[t] && Y[t].img;
-          if (!o || r.matches) return a();
-          te(o, o.currentSrc || o.src, getComputedStyle(e).backgroundColor || `#080808`, a, {
-            covered: () => {
-              ((J = !0),
-                ft && cancelAnimationFrame(ft),
-                (ft = 0),
-                Y.forEach((e) => e.vid && !e.vid.paused && e.vid.pause()),
-                (n.style.display = `none`));
-            },
-            aborted: () => {
-              h && ((J = !1), (n.style.display = ``), gt());
-            },
-          });
-        },
         Pt = (e) => {
           if (A !== `free` || !k.end || !pe[e] || d.__lqZoom) return;
           let t = k.stops.length - 1;
@@ -3290,9 +3267,9 @@ function ce(e) {
           if (A !== `free` || Ue > 6) return;
           let n = e.target instanceof Element ? e.target.closest(`[data-gw-work]`) : null;
           if (!n) return;
+          // Glide to the chosen work only. Showcase items never open a project page.
           let r = parseInt(n.getAttribute(`data-gw-work`) || `-1`, 10);
-          r < 0 ||
-            (r === Ze(z) && Math.abs(z - k.stops[r]) < Xe() * 0.25 ? Nt(r) : wt(k.stops[r] - V));
+          r < 0 || wt(k.stops[r] - V);
         },
         It = (e) => {
           if (e.key === `ArrowRight` || e.key === `ArrowLeft`) {
@@ -3311,7 +3288,7 @@ function ce(e) {
             e.preventDefault();
             let n = F(t + (e.key === `ArrowRight` ? 1 : -1), 0, k.stops.length - 1);
             wt(k.stops[n] - V);
-          } else e.key === `Enter` && Nt(t);
+          }
         },
         Lt = (e) => {
           e !== Se &&
@@ -3486,18 +3463,6 @@ function ce(e) {
             pointerEvents: `none`,
           },
           children: [
-            R.map((e, t) =>
-              e.link
-                ? /*#__PURE__*/ s(
-                    h,
-                    {
-                      href: e.link,
-                      children: /*#__PURE__*/ s(`a`, { "data-gw-go": t, tabIndex: -1 }),
-                    },
-                    t
-                  )
-                : null
-            ),
             fe.map((e, t) =>
               e.link
                 ? /*#__PURE__*/ s(

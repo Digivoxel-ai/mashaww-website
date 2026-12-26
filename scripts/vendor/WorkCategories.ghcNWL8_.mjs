@@ -70,7 +70,7 @@ function M(e) {
       o.observe(e);
       let c = [() => o.disconnect()];
       if (h.matchMedia(`(hover: hover) and (pointer: fine)`).matches) {
-        let t = e.closest(`a`) || e.parentElement;
+        let t = e.closest(`a, article`) || e.parentElement;
         if (t) {
           let e = () => {
               (s(!0), a(!0));
@@ -275,41 +275,36 @@ function Te() {
             initial: !1,
             children: /*#__PURE__*/ u(ve, {
               value: ge,
-              children: /*#__PURE__*/ u(ee, {
-                href: S,
-                motionChild: !0,
-                nodeId: `OBrqORI6z`,
-                scopeId: `XwvGHqh5l`,
-                children: /*#__PURE__*/ d(D.a, {
-                  ...w,
-                  ...le,
-                  className: `${b(N, `framer-2c7nt4`, f, E)} framer-lr8z1g`,
-                  "data-framer-name": `Default`,
-                  layoutDependency: j,
-                  layoutId: `OBrqORI6z`,
-                  ref: i,
-                  style: { ...l },
-                  ...he(
-                    {
-                      "Bvnta9IWJ-hover": { "data-framer-name": void 0 },
-                      "g5PuTLrJf-hover": { "data-framer-name": void 0 },
-                      "MOxdvYLZr-hover": { "data-framer-name": void 0 },
-                      "OBrqORI6z-hover": { "data-framer-name": void 0 },
-                      "oEC4yzQfx-hover": { "data-framer-name": void 0 },
-                      "oNzZFp1Yk-hover": { "data-framer-name": void 0 },
-                      "P8RGchMCl-hover": { "data-framer-name": void 0 },
-                      Bvnta9IWJ: { "data-framer-name": `Ultrawide 21:9` },
-                      g5PuTLrJf: { "data-framer-name": `Reel 9:16` },
-                      MOxdvYLZr: { "data-framer-name": `Square 1:1` },
-                      oEC4yzQfx: { "data-framer-name": `Portrait 4:5` },
-                      ogRVGeb33: { "data-framer-name": `Stacked` },
-                      oNzZFp1Yk: { "data-framer-name": `Widescreen 16:9` },
-                      P8RGchMCl: { "data-framer-name": `Traditional 3:4` },
-                    },
-                    T,
-                    k
-                  ),
-                  children: [
+              children: /*#__PURE__*/ d(D.article, {
+                ...w,
+                ...le,
+                className: `${b(N, `framer-2c7nt4`, f, E)} framer-lr8z1g`,
+                "data-framer-name": `Default`,
+                layoutDependency: j,
+                layoutId: `OBrqORI6z`,
+                ref: i,
+                style: { ...l },
+                ...he(
+                  {
+                    "Bvnta9IWJ-hover": { "data-framer-name": void 0 },
+                    "g5PuTLrJf-hover": { "data-framer-name": void 0 },
+                    "MOxdvYLZr-hover": { "data-framer-name": void 0 },
+                    "OBrqORI6z-hover": { "data-framer-name": void 0 },
+                    "oEC4yzQfx-hover": { "data-framer-name": void 0 },
+                    "oNzZFp1Yk-hover": { "data-framer-name": void 0 },
+                    "P8RGchMCl-hover": { "data-framer-name": void 0 },
+                    Bvnta9IWJ: { "data-framer-name": `Ultrawide 21:9` },
+                    g5PuTLrJf: { "data-framer-name": `Reel 9:16` },
+                    MOxdvYLZr: { "data-framer-name": `Square 1:1` },
+                    oEC4yzQfx: { "data-framer-name": `Portrait 4:5` },
+                    ogRVGeb33: { "data-framer-name": `Stacked` },
+                    oNzZFp1Yk: { "data-framer-name": `Widescreen 16:9` },
+                    P8RGchMCl: { "data-framer-name": `Traditional 3:4` },
+                  },
+                  T,
+                  k
+                ),
+                children: [
                     /*#__PURE__*/ u(D.div, {
                       className: `framer-1nw4xuh`,
                       "data-framer-name": `Media`,
@@ -449,7 +444,6 @@ function Te() {
                       ],
                     }),
                   ],
-                }),
               }),
             }),
           }),
@@ -457,7 +451,7 @@ function Te() {
       })),
       (we = [
         `.framer-UDpcx.framer-lr8z1g, .framer-UDpcx .framer-lr8z1g { display: block; }`,
-        `.framer-UDpcx.framer-2c7nt4 { align-content: flex-start; align-items: flex-start; cursor: pointer; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; height: min-content; justify-content: flex-start; padding: 0px; position: relative; text-decoration: none; width: 688px; }`,
+        `.framer-UDpcx.framer-2c7nt4 { align-content: flex-start; align-items: flex-start; cursor: default; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; height: min-content; justify-content: flex-start; padding: 0px; position: relative; text-decoration: none; width: 688px; }`,
         `.framer-UDpcx .framer-1nw4xuh { aspect-ratio: 1.3333 / 1; flex: none; height: auto; overflow: var(--overflow-clip-fallback, clip); position: relative; width: 100%; }`,
         `.framer-UDpcx .framer-1iedqmi, .framer-UDpcx .framer-10hapdb-container { flex: none; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%; }`,
         `.framer-UDpcx .framer-gajy3c { align-content: flex-start; align-items: flex-start; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 2px; height: min-content; justify-content: flex-start; padding: 0px; position: relative; width: 100%; }`,
@@ -752,7 +746,11 @@ function je(e) {
             let c = [...s.querySelectorAll(`[data-framer-name="Category"]`)]
                 .map((e) => (e.textContent || ``).replace(/[,\s]+$/, ``).trim())
                 .filter(Boolean),
-              l = s.querySelector(`a[href]`)?.getAttribute(`href`) || ``;
+              l =
+                s.getAttribute(`data-work-key`) ||
+                s.querySelector(`[data-work-key]`)?.getAttribute(`data-work-key`) ||
+                s.querySelector(`h2`)?.textContent?.trim() ||
+                ``;
             if (
               (t && G.delete(t),
               (t = { el: s, cats: c, key: l }),

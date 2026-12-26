@@ -5332,7 +5332,8 @@ function Kn(e) {
     } = e,
     j = ee(),
     M = n.length,
-    N = /* @__PURE__ */ new Date().getFullYear(),
+    // Must match the year already written in about.html on first render; syncYear then moves it on.
+    [N, setCurrentYear] = f(2026),
     P = Jn(r).startsWith(`l`) ? Math.max(0, M - 1) : 0,
     [F, I] = f(P),
     [L, R] = f(!1),
@@ -5342,10 +5343,11 @@ function Kn(e) {
     growthLine = m(null),
     [growthVisible, setGrowthVisible] = f(false),
     H = Math.max(40, i),
-    U = n.map((e) => Number(e.year) || 0),
-    W = (e) => (e.ongoing ? N : Number(e.to) > Number(e.year) ? Number(e.to) : Number(e.year)),
+    entryYear = (e) => (e.isPresent ? N : Number(e.year) || 0),
+    U = n.map(entryYear),
+    W = (e) => (e.isPresent || e.ongoing ? N : Number(e.to) > Number(e.year) ? Number(e.to) : Number(e.year)),
     G = M ? Math.min(...U) : N,
-    K = M ? Math.max(...n.map(W)) : N,
+    K = M ? Math.max(N, ...n.map(W)) : N,
     // Fit the decade inside either half of the dial without changing the
     // spacing of the milestones before and after it.
     growthYears = growthPeriod ? growthPeriod.to - growthPeriod.from : 0,
@@ -5437,6 +5439,19 @@ function Kn(e) {
     ne = m(null);
   ne.current = { go: Z, run: X, nearest: J, axisDistance, yearAtOffset };
   let re = JSON.stringify([U, P]);
+  o(() => {
+    if (j || typeof document === "undefined") return;
+    const syncYear = () => {
+      const yNow = /* @__PURE__ */ new Date().getFullYear();
+      setCurrentYear((prev) => (prev === yNow ? prev : yNow));
+    };
+    syncYear();
+    const onVis = () => {
+      if (document.visibilityState === "visible") syncYear();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [j]);
   o(() => {
     if (j || !growthLine.current || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -5549,16 +5564,22 @@ function Kn(e) {
       children: `Add entries in the Entries list.`,
     });
   let ie = n[Math.min(F, M - 1)],
-    ae = (e) =>
-      e.ongoing
-        ? `${e.year} ${v} ${y}`
-        : Number(e.to) > Number(e.year)
-          ? `${e.year} ${v} ${e.to}`
-          : `${e.year}`,
-    Q = String(ie?.year ?? ``),
+    presentLabel = y ? `${y.charAt(0).toUpperCase()}${y.slice(1)}` : `Present`,
+    ae = (e) => {
+      let ey = entryYear(e);
+      return e.isPresent
+        ? `${ey}`
+        : e.ongoing
+          ? `${ey} ${v} ${y}`
+          : Number(e.to) > ey
+            ? `${ey} ${v} ${e.to}`
+            : `${ey}`;
+    },
+    Q = ie?.isPresent ? presentLabel : String(ie ? entryYear(ie) : ``),
+    isPresentActive = Boolean(ie?.isPresent),
     oe = { fontSize: 12, lineHeight: `1.25em`, ...T, color: E },
     se = [],
-    activeYear = Number(ie?.year ?? NaN);
+    activeYear = ie ? entryYear(ie) : NaN;
   for (let e = G; e <= K; e++) {
     let t = axisDistance(G, e),
       isCur = e === activeYear,
@@ -5655,40 +5676,44 @@ function Kn(e) {
         children: [
           /*#__PURE__*/ u(`div`, {
             className: `masshaw-journey-year`,
+            "data-present": isPresentActive ? `true` : void 0,
             "aria-hidden": `true`,
             style: {
               display: `flex`,
               height: `1em`,
               overflow: `hidden`,
-              fontSize: 160,
+              fontSize: isPresentActive ? (L ? `clamp(48px, 15vw, 72px)` : `clamp(72px, 9.2vw, 138px)`) : 160,
               ...b,
+              ...(isPresentActive ? { fontSize: L ? `clamp(48px, 15vw, 72px)` : `clamp(72px, 9.2vw, 138px)` } : null),
               lineHeight: 1,
               fontVariantNumeric: `tabular-nums`,
               color: E,
             },
-            children: Q.split(``).map((e, t) =>
-              /\d/.test(e)
-                ? /*#__PURE__*/ u(
-                    `span`,
-                    {
-                      style: {
-                        display: `flex`,
-                        flexDirection: `column`,
-                        transform: `translateY(${-Number(e)}em)`,
-                        transition: ce,
-                      },
-                      children: Array.from({ length: 10 }, (e, t) =>
-                        /*#__PURE__*/ u(
-                          `span`,
-                          { style: { height: `1em`, textAlign: `center` }, children: t },
-                          t
-                        )
-                      ),
-                    },
-                    t + `-` + Q.length
-                  )
-                : /*#__PURE__*/ u(`span`, { children: e }, t)
-            ),
+            children: isPresentActive
+              ? /*#__PURE__*/ u(`span`, { style: { height: `1em`, whiteSpace: `nowrap` }, children: Q }, `present`)
+              : Q.split(``).map((e, t) =>
+                  /\d/.test(e)
+                    ? /*#__PURE__*/ u(
+                        `span`,
+                        {
+                          style: {
+                            display: `flex`,
+                            flexDirection: `column`,
+                            transform: `translateY(${-Number(e)}em)`,
+                            transition: ce,
+                          },
+                          children: Array.from({ length: 10 }, (e, t) =>
+                            /*#__PURE__*/ u(
+                              `span`,
+                              { style: { height: `1em`, textAlign: `center` }, children: t },
+                              t
+                            )
+                          ),
+                        },
+                        t + `-` + Q.length
+                      )
+                    : /*#__PURE__*/ u(`span`, { children: e }, t)
+                ),
           }),
           /*#__PURE__*/ u(`div`, {
             "aria-live": `polite`,
@@ -5828,21 +5853,23 @@ function Kn(e) {
                 ],
               }),
               n.map((e, t) => {
-                let n = axisDistance(G, Number(e.year)),
+                let ey = entryYear(e),
+                  n = axisDistance(G, ey),
                   r = W(e),
-                  i = t === F;
+                  i = t === F,
+                  markerLabel = e.isPresent ? presentLabel : e.title;
                 return /*#__PURE__*/ d(
                   `span`,
                   {
                     children: [
-                      r > Number(e.year)
+                      r > ey
                         ? /*#__PURE__*/ u(`span`, {
                             style: {
                               position: `absolute`,
                               left: n,
                               top: 94,
                               height: 4,
-                              width: axisDistance(Number(e.year), r),
+                              width: axisDistance(ey, r),
                               background: O,
                               opacity: i ? 0.9 : 0.18,
                               transition: `opacity .5s ease`,
@@ -5863,6 +5890,7 @@ function Kn(e) {
                       }),
                       /*#__PURE__*/ u(`button`, {
                         type: `button`,
+                        "aria-label": e.isPresent ? `${presentLabel} (${ey}): ${e.title}` : void 0,
                         onClick: () => {
                           q.current.moved || Z(t);
                         },
@@ -5881,7 +5909,7 @@ function Kn(e) {
                           opacity: i ? 1 : 0.5,
                           transition: `opacity .4s ease`,
                         },
-                        children: e.title,
+                        children: markerLabel,
                       }),
                     ],
                   },
