@@ -23,6 +23,327 @@ function y(e, t) {
     ? e
     : e.split(`?`)[0] + `?scale-down-to=` + t;
 }
+function openVideoModal(src, title, subtitle) {
+  if (!src || typeof document === "undefined") return;
+  const existing = document.getElementById("msf-video-modal");
+  if (existing) existing.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "msf-video-modal";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  Object.assign(overlay.style, {
+    position: "fixed",
+    inset: "0",
+    zIndex: "999999",
+    background: "rgba(7, 9, 7, 0.96)",
+    backdropFilter: "blur(14px)",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "20px 24px 24px",
+    boxSizing: "border-box",
+    color: "#f2f4ef",
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+  });
+
+  const stop = (ev) => ev.stopPropagation();
+  overlay.addEventListener("wheel", stop, { passive: false });
+  overlay.addEventListener("pointerdown", stop);
+  overlay.addEventListener("pointermove", stop);
+
+  const topBar = document.createElement("div");
+  Object.assign(topBar.style, {
+    width: "100%",
+    maxWidth: "1200px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "16px",
+    zIndex: "2",
+  });
+
+  const meta = document.createElement("div");
+  Object.assign(meta.style, { minWidth: "0" });
+  const hTitle = document.createElement("div");
+  hTitle.textContent = title || "";
+  Object.assign(hTitle.style, {
+    fontSize: "16px",
+    fontWeight: "600",
+    letterSpacing: "-0.01em",
+    color: "#ffffff",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  });
+  const hSub = document.createElement("div");
+  hSub.textContent = subtitle || "";
+  Object.assign(hSub.style, {
+    fontSize: "13px",
+    color: "rgba(242, 244, 239, 0.62)",
+    marginTop: "2px",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  });
+  meta.append(hTitle, hSub);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "Close video");
+  closeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+  Object.assign(closeBtn.style, {
+    width: "40px",
+    height: "40px",
+    borderRadius: "999px",
+    border: "1px solid rgba(255,255,255,0.16)",
+    background: "rgba(255,255,255,0.08)",
+    color: "#ffffff",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    flexShrink: "0",
+  });
+  topBar.append(meta, closeBtn);
+
+  const stage = document.createElement("div");
+  Object.assign(stage.style, {
+    flex: "1 1 auto",
+    width: "100%",
+    maxWidth: "1200px",
+    minHeight: "0",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "14px 0",
+  });
+
+  const vid = document.createElement("video");
+  vid.src = src;
+  vid.preload = "auto";
+  vid.muted = false;
+  vid.loop = true;
+  vid.autoplay = true;
+  vid.playsInline = true;
+  vid.setAttribute("playsinline", "");
+  Object.assign(vid.style, {
+    maxWidth: "100%",
+    maxHeight: "100%",
+    borderRadius: "10px",
+    boxShadow: "0 24px 80px rgba(0, 0, 0, 0.7)",
+    background: "transparent",
+    opacity: "0",
+    transition: "opacity 0.18s ease",
+    cursor: "pointer",
+    objectFit: "contain",
+  });
+  const revealVideo = () => {
+    vid.style.opacity = "1";
+  };
+  vid.addEventListener("loadeddata", revealVideo, { once: true });
+  vid.addEventListener("playing", revealVideo, { once: true });
+  stage.appendChild(vid);
+
+  const controls = document.createElement("div");
+  Object.assign(controls.style, {
+    width: "100%",
+    maxWidth: "760px",
+    background: "rgba(22, 26, 22, 0.9)",
+    border: "1px solid rgba(255, 255, 255, 0.12)",
+    borderRadius: "14px",
+    padding: "10px 14px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    boxShadow: "0 12px 40px rgba(0, 0, 0, 0.45)",
+  });
+
+  const row = document.createElement("div");
+  Object.assign(row.style, {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+  });
+
+  const leftGroup = document.createElement("div");
+  Object.assign(leftGroup.style, { display: "flex", alignItems: "center", gap: "10px" });
+
+  const iconBtnStyle = {
+    background: "transparent",
+    border: "none",
+    color: "#f2f4ef",
+    cursor: "pointer",
+    padding: "6px",
+    borderRadius: "8px",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "13px",
+    fontWeight: "600",
+  };
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.setAttribute("aria-label", "Play or pause");
+  Object.assign(playBtn.style, iconBtnStyle);
+
+  const timeEl = document.createElement("span");
+  Object.assign(timeEl.style, {
+    fontSize: "13px",
+    fontVariantNumeric: "tabular-nums",
+    color: "rgba(242, 244, 239, 0.85)",
+  });
+  timeEl.textContent = "0:00 / 0:00";
+
+  leftGroup.append(playBtn, timeEl);
+
+  const rightGroup = document.createElement("div");
+  Object.assign(rightGroup.style, { display: "flex", alignItems: "center", gap: "8px" });
+
+  const speeds = [1, 1.25, 1.5, 2, 0.5];
+  let speedIdx = 0;
+  const speedBtn = document.createElement("button");
+  speedBtn.type = "button";
+  speedBtn.setAttribute("aria-label", "Playback speed");
+  speedBtn.textContent = "1×";
+  Object.assign(speedBtn.style, { ...iconBtnStyle, minWidth: "36px" });
+
+  const muteBtn = document.createElement("button");
+  muteBtn.type = "button";
+  muteBtn.setAttribute("aria-label", "Mute or unmute");
+  Object.assign(muteBtn.style, iconBtnStyle);
+
+  const fsBtn = document.createElement("button");
+  fsBtn.type = "button";
+  fsBtn.setAttribute("aria-label", "Toggle fullscreen");
+  fsBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+  Object.assign(fsBtn.style, iconBtnStyle);
+
+  rightGroup.append(speedBtn, muteBtn, fsBtn);
+  row.append(leftGroup, rightGroup);
+
+  const scrubber = document.createElement("input");
+  scrubber.type = "range";
+  scrubber.min = "0";
+  scrubber.max = "1000";
+  scrubber.value = "0";
+  scrubber.setAttribute("aria-label", "Seek video");
+  Object.assign(scrubber.style, {
+    width: "100%",
+    accentColor: "#b2d96b",
+    cursor: "pointer",
+    height: "4px",
+    margin: "2px 0 0",
+  });
+
+  controls.append(row, scrubber);
+  overlay.append(topBar, stage, controls);
+  document.body.appendChild(overlay);
+
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? "0" : ""}${r}`;
+  };
+
+  const syncPlayIcon = () => {
+    playBtn.innerHTML = vid.paused
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`;
+  };
+
+  const syncMuteIcon = () => {
+    muteBtn.innerHTML = vid.muted
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  };
+
+  const syncTime = () => {
+    const dur = vid.duration || 0;
+    timeEl.textContent = `${fmt(vid.currentTime)} / ${fmt(dur)}`;
+    if (dur > 0 && !scrubbing) {
+      scrubber.value = String(Math.round((vid.currentTime / dur) * 1000));
+    }
+  };
+
+  let scrubbing = false;
+  scrubber.addEventListener("input", () => {
+    scrubbing = true;
+    if (vid.duration > 0) {
+      vid.currentTime = (Number(scrubber.value) / 1000) * vid.duration;
+      syncTime();
+    }
+  });
+  scrubber.addEventListener("change", () => { scrubbing = false; });
+
+  const togglePlay = () => {
+    if (vid.paused) vid.play().catch(() => {});
+    else vid.pause();
+  };
+  playBtn.addEventListener("click", togglePlay);
+  vid.addEventListener("click", togglePlay);
+
+  speedBtn.addEventListener("click", () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    vid.playbackRate = speeds[speedIdx];
+    speedBtn.textContent = `${speeds[speedIdx]}×`;
+  });
+
+  muteBtn.addEventListener("click", () => {
+    vid.muted = !vid.muted;
+    syncMuteIcon();
+  });
+
+  fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else {
+      (overlay.requestFullscreen ? overlay.requestFullscreen() : vid.requestFullscreen?.())?.catch?.(() => {});
+    }
+  });
+
+  const close = () => {
+    window.removeEventListener("keydown", onKey, true);
+    if (document.fullscreenElement === overlay) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    vid.pause();
+    vid.removeAttribute("src");
+    overlay.remove();
+  };
+
+  const onKey = (ev) => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      close();
+    } else if (ev.key === " ") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      togglePlay();
+    }
+  };
+  window.addEventListener("keydown", onKey, true);
+
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", (ev) => {
+    if (ev.target === overlay || ev.target === stage) close();
+  });
+
+  vid.addEventListener("play", syncPlayIcon);
+  vid.addEventListener("pause", syncPlayIcon);
+  vid.addEventListener("timeupdate", syncTime);
+  vid.addEventListener("loadedmetadata", syncTime);
+
+  syncPlayIcon();
+  syncMuteIcon();
+  vid.play().catch(() => {});
+}
 function b() {
   ke ||
     ((ke = !0),
@@ -1024,8 +1345,14 @@ function M(e) {
           return e >= r.left && e <= r.right && t >= r.top && t <= r.bottom ? n : -1;
         },
         Et = (t) => {
-          let r = U[t] && U[t].link;
-          if (!r || d.__lqZoom) return;
+          let item = U[t];
+          if (!item || d.__lqZoom) return;
+          if (item.video) {
+            openVideoModal(item.video, item.title, item.line);
+            return;
+          }
+          let r = item.link;
+          if (!r) return;
           S(t);
           let i = () => {
               let n = e.querySelector(`[data-hall-go="${t}"]`);
@@ -3267,8 +3594,12 @@ function ce(e) {
           if (A !== `free` || Ue > 6) return;
           let n = e.target instanceof Element ? e.target.closest(`[data-gw-work]`) : null;
           if (!n) return;
-          // Glide to the chosen work only. Showcase items never open a project page.
+          // Glide to the chosen work, or open full-screen video player when it has a video.
           let r = parseInt(n.getAttribute(`data-gw-work`) || `-1`, 10);
+          if (r >= 0 && R[r]?.video) {
+            openVideoModal(R[r].video, R[r].title, R[r].line);
+            return;
+          }
           r < 0 || wt(k.stops[r] - V);
         },
         It = (e) => {
