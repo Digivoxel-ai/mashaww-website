@@ -18,6 +18,68 @@ function v(e, t = 1.6) {
     r = n ? parseFloat(n[1]) / parseFloat(n[2]) : t;
   return r > 0.2 && r < 5 ? r : t;
 }
+const GALLERY_POSTERS = {
+  "the-grand-stage.mp4": "/assets/images/gallery-posters/the-grand-stage.webp",
+  "unstoppable-tour.mp4": "/assets/images/gallery-posters/unstoppable-tour.webp",
+  "midnight-frequency.mp4": "/assets/images/gallery-posters/midnight-frequency.webp",
+  "the-beauty-spotlight.mp4": "/assets/images/gallery-posters/the-beauty-spotlight.webp",
+  "maestro-by-the-coast.mp4": "/assets/images/gallery-posters/maestro-by-the-coast.webp",
+  "ar-rahman-grand-concert-night.mp4": "/assets/images/gallery-posters/ar-rahman-grand-concert-night.webp",
+  "masshaw-identity.mp4": "/assets/images/gallery-posters/masshaw-identity.webp",
+  "rhythms-of-navratri.mp4": "/assets/images/gallery-posters/rhythms-of-navratri.webp",
+};
+function posterForVideo(videoUrl, fallbackImg) {
+  if (videoUrl) {
+    const file = String(videoUrl).split("?")[0].split("/").pop();
+    if (file && GALLERY_POSTERS[file]) return GALLERY_POSTERS[file];
+  }
+  return fallbackImg || "";
+}
+function attachVideoFrameReveal(video, poster, opts = {}) {
+  const minTime = opts.minTime || 0;
+  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  let revealed = false;
+  const reveal = () => {
+    if (revealed || !video.isConnected) return;
+    if (video.readyState < 2 || video.videoWidth <= 0) return;
+    revealed = true;
+    video.style.opacity = "1";
+    if (opts.onReady) opts.onReady();
+  };
+  const scheduleCheck = () => {
+    if (revealed || reduced) return;
+    if (typeof video.requestVideoFrameCallback === "function") {
+      const step = (_now, meta) => {
+        if (revealed || !video.isConnected) return;
+        if (video.readyState >= 2 && video.videoWidth > 0 && (meta?.mediaTime ?? video.currentTime) >= minTime) {
+          reveal();
+        } else {
+          video.requestVideoFrameCallback(step);
+        }
+      };
+      video.requestVideoFrameCallback(step);
+    } else if (video.readyState >= 2 && video.videoWidth > 0 && video.currentTime >= minTime) {
+      reveal();
+    }
+  };
+  video.addEventListener("loadeddata", scheduleCheck);
+  video.addEventListener("canplay", scheduleCheck);
+  video.addEventListener("playing", scheduleCheck);
+  video.addEventListener("timeupdate", () => {
+    if (!revealed && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime >= minTime) {
+      reveal();
+    }
+  });
+  video.addEventListener("error", () => {
+    video.style.transition = "none";
+    video.style.opacity = "0";
+    video.setAttribute("data-failed", "");
+    if (poster) {
+      poster.style.display = "block";
+      poster.style.opacity = "1";
+    }
+  });
+}
 function y(e, t) {
   return !e || e.indexOf(`framerusercontent.com/images/`) === -1
     ? e
@@ -657,30 +719,23 @@ function M(e) {
             let v = null,
               b = U[t].video;
             if (b && !de && !s.matches) {
-              g.style.display = `none`;
+              const posterSrc = posterForVideo(b, y(c[t], 1200));
+              if (posterSrc) g.src = posterSrc;
+              g.style.display = `block`;
+              g.style.opacity = `1`;
               ((v = document.createElement(`video`)),
                 (v.muted = !0),
                 (v.loop = !0),
                 (v.playsInline = !0),
+                posterSrc && (v.poster = posterSrc),
                 v.setAttribute(`muted`, ``),
                 v.setAttribute(`playsinline`, ``),
                 v.setAttribute(`aria-hidden`, `true`),
-                (v.preload = `auto`),
-                (v.src = b),
-                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .5s ease;pointer-events:none`));
-              let e = v;
-              (e.addEventListener(`playing`, () => {
-                e.style.opacity = `1`;
-              }),
-                e.addEventListener(`error`, () => {
-                  ((g.style.opacity = `1`),
-                    (e.style.transition = `none`),
-                    (e.style.opacity = `0`),
-                    (e.style.display = `none`));
-                  let t = Be.find((t) => t.vid === e);
-                  t && ((t.vid = null), (t.playing = !1));
-                }),
-                m.appendChild(e));
+                (v.preload = t === I(Math.round(J / f.S), u) ? `auto` : `none`),
+                t === I(Math.round(J / f.S), u) && (v.src = b),
+                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none`));
+              attachVideoFrameReveal(v, g, { minTime: /the-grand-stage\.mp4/i.test(b) ? 0.25 : 0 });
+              m.appendChild(v);
             }
             let x = document.createElement(`i`);
             ((x.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,rgba(252,252,252,.12) 0%,rgba(252,252,252,.035) 24%,rgba(252,252,252,0) 44%,rgba(0,0,0,0) 60%,rgba(0,0,0,.24) 100%)`),
@@ -2358,30 +2413,31 @@ function ce(e) {
                   })
                 ),
                 P = null;
-              (!i.video || he) &&
-                i.image &&
-                i.image.src &&
+              const posterSrc = i.video ? posterForVideo(i.video, i.image?.src ? y(i.image.src, 1024) : ``) : i.image?.src ? y(i.image.src, 1024) : ``;
+              if (posterSrc) {
                 ((P = document.createElement(`img`)),
-                (P.src = y(i.image.src, 1024)),
-                (P.alt = i.image.alt || i.title || ``),
-                (P.decoding = `async`),
-                (P.draggable = !1),
-                Object.assign(P.style, {
-                  display: `block`,
-                  width: `100%`,
-                  height: `100%`,
-                  objectFit: `cover`,
-                  pointerEvents: `none`,
-                }),
-                ne.appendChild(P));
+                  (P.src = posterSrc),
+                  (P.alt = i.image?.alt || i.title || ``),
+                  (P.decoding = `async`),
+                  t === 0 && P.setAttribute(`fetchpriority`, `high`),
+                  (P.draggable = !1),
+                  Object.assign(P.style, {
+                    display: `block`,
+                    width: `100%`,
+                    height: `100%`,
+                    objectFit: `cover`,
+                    pointerEvents: `none`,
+                  }),
+                  ne.appendChild(P));
+              }
               let ue = null;
-              if (i.video && !he) {
+              if (i.video && !he && !r.matches) {
                 let e = document.createElement(`video`);
                 ((e.muted = !0),
                   (e.loop = !0),
                   (e.playsInline = !0),
-                  (e.preload = `auto`),
-                  (e.src = i.video),
+                  (e.preload = `none`),
+                  posterSrc && (e.poster = posterSrc),
                   e.setAttribute(`muted`, ``),
                   e.setAttribute(`playsinline`, ``),
                   e.setAttribute(`aria-hidden`, `true`),
@@ -2392,15 +2448,19 @@ function ce(e) {
                     width: `100%`,
                     height: `100%`,
                     objectFit: `cover`,
-                    opacity: `1`,
-                    transition: `opacity .6s ease`,
+                    opacity: `0`,
+                    transition: `opacity .42s ease`,
                     pointerEvents: `none`,
                   }),
-                  e.addEventListener(`playing`, () => {
-                    e.paused || (e.style.opacity = `1`);
-                  }),
-                  e.addEventListener(`error`, () => {
-                    ((e.style.opacity = `0`), e.setAttribute(`data-failed`, ``));
+                  attachVideoFrameReveal(e, P, {
+                    minTime: /the-grand-stage\.mp4/i.test(i.video) ? 0.25 : 0,
+                    onReady: () => {
+                      const idx = Y.findIndex((it) => it.vid === e);
+                      if (idx >= 0) {
+                        Y[idx].vidReady = !0;
+                        if (idx === Math.max(0, mt)) manageVideoWindow(idx, !0);
+                      }
+                    },
                   }),
                   ne.appendChild(e),
                   (ue = e));
@@ -2480,6 +2540,8 @@ function ce(e) {
                 work: ne,
                 img: P,
                 vid: ue,
+                vidSrc: i.video || ``,
+                vidReady: !1,
                 cone: v,
                 halo: O,
                 dot: M,
@@ -2748,11 +2810,55 @@ function ce(e) {
             });
           }
         },
+        manageVideoWindow = (focusIdx, upgradeNeighbors = !1) => {
+          if (he || r.matches || !Y.length) return;
+          const hidden = document.hidden;
+          const count = Y.length;
+          const clampedFocus = F(focusIdx, 0, count - 1);
+          const focusItem = Y[clampedFocus];
+          const canWarmNeighbors = upgradeNeighbors || !focusItem?.vid || focusItem.vidReady;
+          for (let idx = 0; idx < count; idx++) {
+            const item = Y[idx];
+            const vid = item.vid;
+            if (!vid || vid.hasAttribute(`data-failed`)) continue;
+            const dist = Math.abs(idx - clampedFocus);
+            if (dist === 0) {
+              if (!vid.getAttribute(`src`) && item.vidSrc) {
+                vid.preload = `auto`;
+                vid.src = item.vidSrc;
+              } else if (vid.preload !== `auto`) {
+                vid.preload = `auto`;
+              }
+              if (!hidden && A !== `intro` && item.shown) {
+                const p = vid.play();
+                p && p.catch(() => {});
+              } else if (hidden && !vid.paused) {
+                vid.pause();
+              }
+            } else if (dist === 1 && canWarmNeighbors && !hidden) {
+              const targetPreload = !s && upgradeNeighbors ? `auto` : `metadata`;
+              if (!vid.getAttribute(`src`) && item.vidSrc) {
+                vid.preload = targetPreload;
+                vid.src = item.vidSrc;
+              } else if (vid.preload !== targetPreload && targetPreload === `auto`) {
+                vid.preload = `auto`;
+              }
+              if (!vid.paused && !item.shown) vid.pause();
+            } else {
+              if (!vid.paused) vid.pause();
+            }
+          }
+        },
         et = (e, t) => {
           let n = e.vid;
           if (n && !n.hasAttribute(`data-failed`)) {
-            if (t && !r.matches) {
-              n.src ||= R[Y.indexOf(e)].video || ``;
+            if (t && !r.matches && !document.hidden) {
+              if (!n.getAttribute(`src`) && e.vidSrc) {
+                n.preload = `auto`;
+                n.src = e.vidSrc;
+              } else if (n.preload !== `auto`) {
+                n.preload = `auto`;
+              }
               let t = n.play();
               t && t.catch(() => {});
             } else n.paused || n.pause();
@@ -3103,22 +3209,23 @@ function ce(e) {
                 }, 2500)));
             }
           } else {
-            if (((Ie += n), !Le && Ie > 0.45)) {
-              let e = k.stops[Ze(V + q * Xe() * 0.35)];
-              ((V += (e - V) * (1 - Math.exp(-n * 4))), Math.abs(e - V) < 0.5 && (V = e));
+            if (((Ie += n), !Le && Ie > 0.22)) {
+              let e = k.stops[Ze(V + q * Xe() * 0.3)];
+              ((V += (e - V) * (1 - Math.exp(-n * 5.2))), Math.abs(e - V) < 0.5 && (V = e));
             }
+            const followRate = Le ? 7.6 : r.matches ? 60 : 5.8;
             if (
-              ((z += (V - z) * (1 - Math.exp(-n * 5.5))),
+              ((z += (V - z) * (1 - Math.exp(-n * followRate))),
               Math.abs(V - z) < 0.3 && !Le && V === k.stops[Ze(V)] ? (z = V) : (i = !0),
               k.end)
             ) {
               let e = +(Math.abs(z - k.stops[k.stops.length - 1]) < Xe() * 0.35);
-              ((I += (e - I) * (1 - Math.exp(-n * (e ? 1.9 : 3.2)))),
+              ((I += (e - I) * (1 - Math.exp(-n * (e ? 2.4 : 3.6)))),
                 Math.abs(e - I) < 0.001 ? (I = e) : (i = !0),
                 (B = k.dWork + (De() - k.dWork) * L(I)));
             }
             let e = Ze(z);
-            e !== mt && ((mt = e), xe(e));
+            e !== mt && ((mt = e), xe(e), manageVideoWindow(e));
           }
           (rt(), at() && (i = !0), i ? (ft = requestAnimationFrame(ht)) : (pt = 0));
         },
@@ -3147,6 +3254,8 @@ function ce(e) {
         };
       ($e(),
         (G = he ? 0 : C(k.stops.length)),
+        (mt = G),
+        manageVideoWindow(G),
         a && W.phase !== `inside`
           ? ((A = `intro`), (B = k.dist0), (Ne = 0), (Fe = 0), W.phase === `entering` && vt())
           : _t(G),
@@ -3217,10 +3326,14 @@ function ce(e) {
             (t < 0 && V <= n + 0.5) ||
             (e.preventDefault(), wt(t * k.S * 0.9));
         },
+        dragVel = 0,
+        dragLastT = 0,
         At = (t) => {
           (A === `free` || A === `out`) &&
             ((Le = !0),
             (Ue = 0),
+            (dragVel = 0),
+            (dragLastT = performance.now()),
             (We = t.clientX),
             (Ge = t.clientY),
             (Ke = t.pointerType),
@@ -3228,14 +3341,72 @@ function ce(e) {
         },
         jt = (e) => {
           if (!Le) return;
+          const now = performance.now();
+          const dtMs = Math.max(1, now - dragLastT);
+          dragLastT = now;
           let t = e.clientX - We,
             n = e.clientY - Ge;
           ((We = e.clientX), (Ge = e.clientY), (Ue += Math.abs(t) + Math.abs(n)));
           let r = Ke === `mouse` || Math.abs(t) > Math.abs(n) ? -t : -n;
-          kt(r * k.S * 1.4) || wt(r * k.S * 1.4);
+          const delta = r * k.S * 1.35;
+          dragVel = dragVel * 0.45 + (delta / dtMs) * 0.55;
+          kt(delta) || wt(delta);
         },
         Mt = () => {
-          Le && ((Le = !1), (Ie = 0), (e.style.cursor = `grab`), gt());
+          if (!Le) return;
+          Le = !1;
+          e.style.cursor = `grab`;
+          if (A === `free` && Math.abs(dragVel) > 0.15) {
+            const step = Xe();
+            const throwDist = F(dragVel * 170, -step * 0.85, step * 0.85);
+            const [minStop, maxStop] = Ct();
+            const targetIdx = Ze(F(V + throwDist, minStop, maxStop));
+            V = k.stops[targetIdx] ?? V;
+            q = 0;
+            Ie = 0.25;
+          } else {
+            Ie = 0.25;
+          }
+          dragVel = 0;
+          gt();
+        },
+        onLogoHome = (ev) => {
+          if (!h) return;
+          const mode = ev?.detail?.mode || `reset`;
+          S(0);
+          G = 0;
+          we = null;
+          Te && (d.clearTimeout(Te), (Te = 0));
+          const overlay = ve.current;
+          overlay && _(overlay, `opacity`, `0`);
+          if (A === `intro` || mode === `enter`) {
+            T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
+            _t(0);
+            Y[0] && tt(Y[0], !0, !0);
+            manageVideoWindow(0);
+            rt();
+            at();
+            return;
+          }
+          T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
+          A = `free`;
+          M = j = ut = 0;
+          q = 0;
+          Ie = 0.3;
+          V = k.stops[0] || 0;
+          if (r.matches) {
+            z = V;
+            I = 0;
+            B = k.dWork;
+          }
+          mt = 0;
+          xe(0);
+          manageVideoWindow(0);
+          gt();
+        },
+        onVisibilityChange = () => {
+          if (!h) return;
+          manageVideoWindow(Math.max(0, mt), !1);
         },
         Pt = (e) => {
           if (A !== `free` || !k.end || !pe[e] || d.__lqZoom) return;
@@ -3310,6 +3481,8 @@ function ce(e) {
         d.addEventListener(`pointermove`, jt),
         d.addEventListener(`pointerup`, Mt),
         d.addEventListener(`pointercancel`, Mt),
+        d.addEventListener(`masshaw:logo-home`, onLogoHome),
+        document.addEventListener(`visibilitychange`, onVisibilityChange),
         e.addEventListener(`click`, Ft),
         e.addEventListener(`keydown`, It));
       let Ht = () => {
@@ -3358,6 +3531,8 @@ function ce(e) {
             d.removeEventListener(`pointermove`, jt),
             d.removeEventListener(`pointerup`, Mt),
             d.removeEventListener(`pointercancel`, Mt),
+            d.removeEventListener(`masshaw:logo-home`, onLogoHome),
+            document.removeEventListener(`visibilitychange`, onVisibilityChange),
             e.removeEventListener(`click`, Ft),
             e.removeEventListener(`keydown`, It),
             qe.forEach((e, t) => {
@@ -4225,6 +4400,16 @@ function J() {
       (U = { full: 1600, simple: 1150, fade: 400 }),
       (Me = w()),
       (W = { phase: Me ? `inside` : `intro`, on: !0, mode: `full`, progress: +!!Me, ready: Me }),
+      typeof d !== `undefined` &&
+        !d.__masshawLogoBridge &&
+        ((d.__masshawLogoBridge = !0),
+        d.addEventListener(`masshaw:logo-home`, () => {
+          try {
+            d.sessionStorage.setItem(H, `1`);
+            d.sessionStorage.setItem(Ae, `0`);
+          } catch {}
+          T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
+        })),
       (G = { phase: `intro`, on: !0, mode: `full`, progress: 0, ready: !1 }),
       (Ne = () => d !== void 0 && d.matchMedia(`(prefers-reduced-motion: reduce)`).matches),
       (Pe = /* @__PURE__ */ new Set()),
