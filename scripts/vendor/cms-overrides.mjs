@@ -5,7 +5,7 @@ export const WORK_OVERRIDES = {
     "category": "Legendary Artists, Timeless Moments",
     "description": "",
     "image": "the-grand-stage.jpg",
-    "video": "icons-of-music_1.mp4",
+    "video": "icons_of_music.mp4",
     "alt": "Icons of Music — Legendary Artists, Timeless Moments",
     "ratio": ""
   },

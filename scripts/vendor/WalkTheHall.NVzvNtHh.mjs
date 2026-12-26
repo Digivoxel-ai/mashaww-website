@@ -18,147 +18,6 @@ function v(e, t = 1.6) {
     r = n ? parseFloat(n[1]) / parseFloat(n[2]) : t;
   return r > 0.2 && r < 5 ? r : t;
 }
-function ensureVideoShimmerStyles() {
-  if (typeof document === "undefined" || document.getElementById("lq-video-shimmer-css")) return;
-  const style = document.createElement("style");
-  style.id = "lq-video-shimmer-css";
-  style.textContent =
-    ".lq-vid-surface{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#090c09 22%,#131813 45%,#090c09 68%);background-size:220% 100%;animation:lq-vid-shimmer 1.9s ease-in-out infinite;opacity:1;transition:opacity .32s ease}" +
-    ".lq-vid-surface.is-hidden{opacity:0;animation:none}" +
-    ".lq-vid-retry{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b0e0b;color:rgba(245,245,243,.72);font-family:'Inter Display',Inter,system-ui,sans-serif;font-size:13px;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:2}" +
-    ".lq-vid-retry.is-visible{opacity:1;pointer-events:auto}" +
-    ".lq-vid-retry-btn{min-height:36px;padding:0 16px;border-radius:4px;border:1px solid #3c4639;background:#131713;color:#f5f5f3;font:500 12.5px/1 'Inter Display',Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s ease,color .18s ease}" +
-    ".lq-vid-retry-btn:hover,.lq-vid-retry-btn:focus-visible{border-color:#B2D96B;color:#fff;outline:none}" +
-    ".lq-vid-retry-btn:focus-visible{outline:2px solid #B2D96B;outline-offset:2px}" +
-    "@keyframes lq-vid-shimmer{0%{background-position:120% 0}100%{background-position:-100% 0}}" +
-    "@media(prefers-reduced-motion:reduce){.lq-vid-surface{animation:none;background:#0d110d}.lq-vid-retry,.lq-vid-retry-btn{transition:none}}";
-  document.head.appendChild(style);
-}
-function createVideoLoadingSurface(container) {
-  ensureVideoShimmerStyles();
-  const el = document.createElement("div");
-  el.className = "lq-vid-surface";
-  el.setAttribute("aria-hidden", "true");
-  container.appendChild(el);
-  return el;
-}
-function createVideoRetrySurface(container, onRetry) {
-  ensureVideoShimmerStyles();
-  const wrap = document.createElement("div");
-  wrap.className = "lq-vid-retry";
-  wrap.setAttribute("role", "status");
-  wrap.setAttribute("aria-live", "polite");
-  const msg = document.createElement("span");
-  msg.textContent = "Video unavailable";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "lq-vid-retry-btn";
-  btn.textContent = "Retry";
-  const stop = (ev) => ev.stopPropagation();
-  wrap.addEventListener("pointerdown", stop);
-  wrap.addEventListener("click", stop);
-  btn.addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    onRetry();
-  });
-  wrap.append(msg, btn);
-  container.appendChild(wrap);
-  return wrap;
-}
-function attachDecodedVideoReveal(video, shimmer, opts = {}) {
-  let revealed = false;
-  let stallTimer = 0;
-  let reducedSeeked = false;
-  const isReduced = () => Boolean(opts.isReduced ? opts.isReduced() : typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  const clearStall = () => {
-    if (stallTimer) {
-      clearTimeout(stallTimer);
-      stallTimer = 0;
-    }
-  };
-  let retryUi = null;
-  const showRetry = () => {
-    clearStall();
-    if (!video.isConnected || revealed) return;
-    video.style.transition = "none";
-    video.style.opacity = "0";
-    video.setAttribute("data-failed", "");
-    if (shimmer) shimmer.classList.add("is-hidden");
-    if (!retryUi && video.parentElement) {
-      retryUi = createVideoRetrySurface(video.parentElement, () => {
-        const src = (opts.getSrc && opts.getSrc()) || video.getAttribute("src") || "";
-        if (!src) return;
-        revealed = false;
-        reducedSeeked = false;
-        video.removeAttribute("data-failed");
-        video.style.transition = "opacity .28s ease";
-        video.style.opacity = "0";
-        retryUi.classList.remove("is-visible");
-        if (shimmer) shimmer.classList.remove("is-hidden");
-        video.preload = "auto";
-        video.src = src;
-        video.load();
-        if (!isReduced() && (!opts.shouldAutoplay || opts.shouldAutoplay())) {
-          const p = video.play();
-          p && p.catch(() => {});
-        }
-        armStallTimer();
-      });
-    }
-    if (retryUi) retryUi.classList.add("is-visible");
-  };
-  const armStallTimer = () => {
-    clearStall();
-    if (revealed || video.hasAttribute("data-failed")) return;
-    stallTimer = window.setTimeout(() => {
-      if (!revealed && !document.hidden && video.readyState < 2 && video.getAttribute("src")) {
-        showRetry();
-      }
-    }, 18000);
-  };
-  const reveal = () => {
-    clearStall();
-    if (revealed || !video.isConnected) return;
-    if (video.readyState < 2 || video.videoWidth <= 0) return;
-    revealed = true;
-    video.removeAttribute("data-failed");
-    video.style.opacity = "1";
-    if (shimmer) shimmer.classList.add("is-hidden");
-    if (retryUi) retryUi.classList.remove("is-visible");
-    if (opts.onReady) opts.onReady();
-  };
-  const scheduleCheck = () => {
-    if (revealed || !video.isConnected) return;
-    if (typeof video.requestVideoFrameCallback === "function" && !video.paused) {
-      const step = () => {
-        if (revealed || !video.isConnected) return;
-        if (video.readyState >= 2 && video.videoWidth > 0) reveal();
-        else video.requestVideoFrameCallback(step);
-      };
-      video.requestVideoFrameCallback(step);
-    } else if (video.readyState >= 2 && video.videoWidth > 0) {
-      reveal();
-    }
-  };
-  video.addEventListener("loadstart", armStallTimer);
-  video.addEventListener("loadedmetadata", () => {
-    // Under prefers-reduced-motion, nudge decode of the first video frame without playing.
-    if (isReduced() && !reducedSeeked && video.readyState < 2 && video.duration > 0) {
-      reducedSeeked = true;
-      try {
-        video.currentTime = Math.min(0.05, video.duration * 0.05);
-      } catch {}
-    }
-  });
-  video.addEventListener("loadeddata", scheduleCheck);
-  video.addEventListener("seeked", scheduleCheck);
-  video.addEventListener("canplay", scheduleCheck);
-  video.addEventListener("playing", scheduleCheck);
-  video.addEventListener("timeupdate", () => {
-    if (!revealed && video.readyState >= 2 && video.videoWidth > 0) reveal();
-  });
-  video.addEventListener("error", showRetry);
-}
 function y(e, t) {
   return !e || e.indexOf(`framerusercontent.com/images/`) === -1
     ? e
@@ -456,6 +315,7 @@ function openVideoModal(src, title, subtitle) {
     vid.pause();
     vid.removeAttribute("src");
     overlay.remove();
+    window.__msfResumeHallAudio?.();
   };
 
   const onKey = (ev) => {
@@ -483,7 +343,130 @@ function openVideoModal(src, title, subtitle) {
 
   syncPlayIcon();
   syncMuteIcon();
-  vid.play().catch(() => {});
+  window.__msfPauseHallAudio?.();
+  const tryModalPlay = () => {
+    vid.play().catch(() => {
+      vid.muted = true;
+      syncMuteIcon();
+      vid.play().catch(() => {});
+    });
+  };
+  vid.addEventListener("canplay", () => {
+    if (vid.paused && document.body.contains(overlay)) tryModalPlay();
+  }, { once: true });
+  tryModalPlay();
+}
+let __hallSoundOn = true;
+let __activeHallVid = null;
+function __cardSoundSvg(on) {
+  return on
+    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+function __syncHallSoundBtn() {
+  if (typeof document === "undefined") return;
+  const svg = __cardSoundSvg(__hallSoundOn);
+  document.querySelectorAll(".msf-card-sound").forEach((btn) => {
+    btn.innerHTML = svg;
+    btn.setAttribute("aria-label", __hallSoundOn ? "Mute video" : "Unmute video");
+  });
+}
+function __createCardSoundBtn(vid) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "msf-card-sound";
+  btn.setAttribute("aria-label", __hallSoundOn ? "Mute video" : "Unmute video");
+  btn.innerHTML = __cardSoundSvg(__hallSoundOn);
+  Object.assign(btn.style, {
+    position: "absolute",
+    right: "10px",
+    bottom: "10px",
+    zIndex: "6",
+    width: "28px",
+    height: "28px",
+    padding: "0",
+    borderRadius: "999px",
+    border: "none",
+    background: "rgba(0, 0, 0, 0.58)",
+    backdropFilter: "blur(6px)",
+    color: "#ffffff",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+    pointerEvents: "auto",
+  });
+  btn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+  btn.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    __hallSoundOn = !__hallSoundOn;
+    if (__activeHallVid) {
+      __activeHallVid.muted = !__hallSoundOn;
+      if (__hallSoundOn && __activeHallVid.paused) {
+        __activeHallVid.play().catch(() => {});
+      }
+    } else if (vid) {
+      vid.muted = !__hallSoundOn;
+    }
+    __syncHallSoundBtn();
+  });
+  return btn;
+}
+let __hallUnlockBound = false;
+function __ensureHallSoundBtn() {
+  if (typeof window === "undefined" || __hallUnlockBound) return;
+  __hallUnlockBound = true;
+  const unlock = () => {
+    if (__hallSoundOn && __activeHallVid && __activeHallVid.muted && !document.getElementById("msf-video-modal")) {
+      __activeHallVid.muted = false;
+      __activeHallVid.play().catch(() => {});
+    }
+  };
+  window.addEventListener("pointerdown", unlock, { passive: true });
+  window.addEventListener("click", unlock, { passive: true });
+  window.addEventListener("keydown", unlock, { passive: true });
+}
+window.__msfPauseHallAudio = () => {
+  if (__activeHallVid) {
+    __activeHallVid.muted = true;
+    __activeHallVid.pause();
+  }
+};
+window.__msfResumeHallAudio = () => {
+  if (__activeHallVid) {
+    __activeHallVid.muted = !__hallSoundOn;
+    __activeHallVid.play().catch(() => {
+      __activeHallVid.muted = true;
+      __activeHallVid.play().catch(() => {});
+    });
+  }
+};
+function __playHallVideo(vid, active) {
+  __ensureHallSoundBtn();
+  if (active) {
+    __activeHallVid = vid;
+    if (document.getElementById("msf-video-modal")) return;
+    vid.muted = !__hallSoundOn;
+    const tryHallPlay = () => {
+      if (__activeHallVid !== vid || document.getElementById("msf-video-modal")) return;
+      const p = vid.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          vid.muted = true;
+          vid.play().catch(() => {});
+        });
+      }
+    };
+    if (vid.readyState < 2) {
+      vid.addEventListener("canplay", tryHallPlay, { once: true });
+    }
+    tryHallPlay();
+  } else {
+    if (__activeHallVid === vid) __activeHallVid = null;
+    vid.muted = true;
+    if (!vid.paused) vid.pause();
+  }
 }
 function b() {
   ke ||
@@ -1118,10 +1101,8 @@ function M(e) {
             ((g.src = y(c[t], 2e3)), (g.alt = l[t]), B(g, t === I(Math.round(J / f.S), u)));
             let v = null,
               b = U[t].video;
-            if (b && !de) {
+            if (b && !de && !s.matches) {
               g.style.display = `none`;
-              const shimmer = createVideoLoadingSurface(m);
-              const activeIdx = I(Math.round(J / f.S), u);
               ((v = document.createElement(`video`)),
                 (v.muted = !0),
                 (v.loop = !0),
@@ -1129,15 +1110,23 @@ function M(e) {
                 v.setAttribute(`muted`, ``),
                 v.setAttribute(`playsinline`, ``),
                 v.setAttribute(`aria-hidden`, `true`),
-                (v.preload = t === activeIdx ? `auto` : Math.abs(t - activeIdx) === 1 ? `metadata` : `none`),
-                (t === activeIdx || Math.abs(t - activeIdx) === 1) && (v.src = b),
-                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s ease;pointer-events:none`));
-              attachDecodedVideoReveal(v, shimmer, {
-                isReduced: () => s.matches,
-                getSrc: () => b,
-                shouldAutoplay: () => !s.matches && !document.hidden,
-              });
-              m.appendChild(v);
+                (v.preload = `auto`),
+                (v.src = b),
+                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .5s ease;pointer-events:none`));
+              let e = v;
+              (e.addEventListener(`playing`, () => {
+                e.style.opacity = `1`;
+              }),
+                e.addEventListener(`error`, () => {
+                  ((g.style.opacity = `1`),
+                    (e.style.transition = `none`),
+                    (e.style.opacity = `0`),
+                    (e.style.display = `none`));
+                  let t = Be.find((t) => t.vid === e);
+                  t && ((t.vid = null), (t.playing = !1));
+                }),
+                m.appendChild(e),
+                m.appendChild(__createCardSoundBtn(e)));
             }
             let x = document.createElement(`i`);
             ((x.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,rgba(252,252,252,.12) 0%,rgba(252,252,252,.035) 24%,rgba(252,252,252,0) 44%,rgba(0,0,0,0) 60%,rgba(0,0,0,.24) 100%)`),
@@ -1288,9 +1277,8 @@ function M(e) {
               let e = (K ? c < 0.02 && !Z && Math.abs(X - J) < 2 : c < 0.9) && Ze;
               if (e && !r.playing) {
                 ((r.playing = !0), (r.vid.preload = `auto`));
-                let e = r.vid.play();
-                e && e.catch(() => (r.playing = !1));
-              } else !e && r.playing && ((r.playing = !1), r.vid.pause());
+                __playHallVideo(r.vid, true);
+              } else !e && r.playing && ((r.playing = !1), __playHallVideo(r.vid, false));
             }
           }
           let r = e.D / 2,
@@ -1776,6 +1764,8 @@ function M(e) {
             ft && ft.disconnect(),
             Rt && Rt.disconnect(),
             e.removeEventListener(`click`, Pt),
+            document.getElementById("msf-hall-sound-btn")?.remove(),
+            (__activeHallVid = null),
             e.removeEventListener(`wheel`, ht),
             e.removeEventListener(`pointerdown`, Dt),
             e.removeEventListener(`pointermove`, Ot),
@@ -2839,12 +2829,12 @@ function ce(e) {
                 ne.appendChild(P));
               let ue = null;
               if (i.video && !he) {
-                const shimmer = createVideoLoadingSurface(ne);
                 let e = document.createElement(`video`);
                 ((e.muted = !0),
                   (e.loop = !0),
                   (e.playsInline = !0),
-                  (e.preload = `none`),
+                  (e.preload = `auto`),
+                  (e.src = i.video),
                   e.setAttribute(`muted`, ``),
                   e.setAttribute(`playsinline`, ``),
                   e.setAttribute(`aria-hidden`, `true`),
@@ -2855,23 +2845,18 @@ function ce(e) {
                     width: `100%`,
                     height: `100%`,
                     objectFit: `cover`,
-                    opacity: `0`,
-                    transition: `opacity .28s ease`,
+                    opacity: `1`,
+                    transition: `opacity .6s ease`,
                     pointerEvents: `none`,
                   }),
-                  attachDecodedVideoReveal(e, shimmer, {
-                    isReduced: () => r.matches,
-                    getSrc: () => i.video,
-                    shouldAutoplay: () => !r.matches && !document.hidden && A !== `intro` && Boolean(Y[t]?.vis),
-                    onReady: () => {
-                      const idx = Y.findIndex((it) => it.vid === e);
-                      if (idx >= 0) {
-                        Y[idx].vidReady = !0;
-                        manageVideoWindow();
-                      }
-                    },
+                  e.addEventListener(`playing`, () => {
+                    e.paused || (e.style.opacity = `1`);
+                  }),
+                  e.addEventListener(`error`, () => {
+                    ((e.style.opacity = `0`), e.setAttribute(`data-failed`, ``));
                   }),
                   ne.appendChild(e),
+                  ne.appendChild(__createCardSoundBtn(e)),
                   (ue = e));
               }
               let fe = x(ae, {
@@ -2949,8 +2934,6 @@ function ce(e) {
                 work: ne,
                 img: P,
                 vid: ue,
-                vidSrc: i.video || ``,
-                vidReady: !1,
                 cone: v,
                 halo: O,
                 dot: M,
@@ -3219,74 +3202,18 @@ function ce(e) {
             });
           }
         },
-        manageVideoWindow = () => {
-          if (he || !Y.length) return;
-          const hidden = document.hidden;
-          const tStep = Xe();
-          const camDepth = A === `intro` ? k.dWork : B;
-          const camX = A === `intro` ? k.stops[G] || 0 : z;
-          const fov = Math.min(1.45, Math.atan(k.W / 2 / k.p) + (Math.abs(ke) * Math.PI) / 180);
-          const halfSpan = (k.p + Math.max(0, camDepth)) * Math.tan(fov) + tStep * 1.2;
-          const visSpan = k.D > 0 ? (k.p + Math.max(0, camDepth - k.D)) * Math.tan(fov) + tStep * 1.2 : halfSpan;
-          const approachSpan = tStep * 1.45;
-          for (let idx = 0; idx < Y.length; idx++) {
-            const item = Y[idx];
-            const vid = item.vid;
-            if (!vid || vid.hasAttribute(`data-failed`)) continue;
-            const halfW = k.items[idx].w * k.S * 1.2;
-            const distX = Math.abs(k.stops[idx] - camX);
-            const isVisible = distX < visSpan + halfW;
-            const isApproaching = !isVisible && distX < visSpan + halfW + approachSpan;
-            if (isVisible) {
-              if (!vid.getAttribute(`src`) && item.vidSrc) {
-                vid.preload = `auto`;
-                vid.src = item.vidSrc;
-              } else if (vid.preload !== `auto`) {
-                vid.preload = `auto`;
-              }
-              if (!r.matches && !hidden && A !== `intro`) {
-                if (vid.paused && !item.playPending) {
-                  item.playPending = !0;
-                  const p = vid.play();
-                  if (p && p.then) p.then(() => { item.playPending = !1; }, () => { item.playPending = !1; });
-                  else item.playPending = !1;
-                }
-              } else if ((hidden || r.matches) && !vid.paused) {
-                vid.pause();
-              }
-            } else if (isApproaching && !hidden) {
-              if (!vid.getAttribute(`src`) && item.vidSrc) {
-                vid.preload = `metadata`;
-                vid.src = item.vidSrc;
-              }
-              if (!vid.paused) vid.pause();
-            } else {
-              if (!vid.paused) vid.pause();
-            }
-          }
-        },
         et = (e, t) => {
           let n = e.vid;
           if (n && !n.hasAttribute(`data-failed`)) {
-            if (t && !r.matches && !document.hidden) {
-              if (!n.getAttribute(`src`) && e.vidSrc) {
-                n.preload = `auto`;
-                n.src = e.vidSrc;
-              } else if (n.preload !== `auto`) {
-                n.preload = `auto`;
-              }
-              if (n.paused && !e.playPending) {
-                e.playPending = !0;
-                const p = n.play();
-                if (p && p.then) p.then(() => { e.playPending = !1; }, () => { e.playPending = !1; });
-                else e.playPending = !1;
-              }
-            } else n.paused || n.pause();
+            if (t && !r.matches) {
+              n.src ||= R[Y.indexOf(e)].video || ``;
+              __playHallVideo(n, true);
+            } else __playHallVideo(n, false);
           }
         },
         tt = (e, t, n) => {
           if (e.shown === t) return;
-          e.shown = t;
+          ((e.shown = t), et(e, t));
           let r = e.text;
           if (t) {
             if (!e.split) {
@@ -3414,17 +3341,6 @@ function ce(e) {
                 ])
                   t && (t.style.display = o ? `` : `none`);
                 !o && e.vid && !e.vid.paused && e.vid.pause();
-                o && e.vid && !e.vid.hasAttribute(`data-failed`) && manageVideoWindow();
-              } else if (
-                o &&
-                e.vid &&
-                !e.vid.hasAttribute(`data-failed`) &&
-                A !== `intro` &&
-                !r.matches &&
-                !document.hidden &&
-                (!e.vid.getAttribute(`src`) || (e.vid.paused && !e.playPending))
-              ) {
-                manageVideoWindow();
               }
               if (s !== e.visW) {
                 e.visW = s;
@@ -3640,23 +3556,22 @@ function ce(e) {
                 }, 2500)));
             }
           } else {
-            if (((Ie += n), !Le && Ie > 0.22)) {
-              let e = k.stops[Ze(V + q * Xe() * 0.3)];
-              ((V += (e - V) * (1 - Math.exp(-n * 5.2))), Math.abs(e - V) < 0.5 && (V = e));
+            if (((Ie += n), !Le && Ie > 0.45)) {
+              let e = k.stops[Ze(V + q * Xe() * 0.35)];
+              ((V += (e - V) * (1 - Math.exp(-n * 4))), Math.abs(e - V) < 0.5 && (V = e));
             }
-            const followRate = Le ? 7.6 : r.matches ? 60 : 5.8;
             if (
-              ((z += (V - z) * (1 - Math.exp(-n * followRate))),
+              ((z += (V - z) * (1 - Math.exp(-n * 5.5))),
               Math.abs(V - z) < 0.3 && !Le && V === k.stops[Ze(V)] ? (z = V) : (i = !0),
               k.end)
             ) {
               let e = +(Math.abs(z - k.stops[k.stops.length - 1]) < Xe() * 0.35);
-              ((I += (e - I) * (1 - Math.exp(-n * (e ? 2.4 : 3.6)))),
+              ((I += (e - I) * (1 - Math.exp(-n * (e ? 1.9 : 3.2)))),
                 Math.abs(e - I) < 0.001 ? (I = e) : (i = !0),
                 (B = k.dWork + (De() - k.dWork) * L(I)));
             }
             let e = Ze(z);
-            e !== mt && ((mt = e), xe(e), manageVideoWindow());
+            e !== mt && ((mt = e), xe(e));
           }
           (rt(), at() && (i = !0), i ? (ft = requestAnimationFrame(ht)) : (pt = 0));
         },
@@ -3674,6 +3589,7 @@ function ce(e) {
             (Fe = 1),
             (Ie = 0),
             k.end && e === k.stops.length - 1 && ((I = 1), (B = De()), (Ee = !0)));
+          Y[e] && tt(Y[e], !0, !0);
         },
         vt = () => {
           A === `intro` &&
@@ -3685,28 +3601,20 @@ function ce(e) {
         };
       ($e(),
         (G = he ? 0 : C(k.stops.length)),
-        (mt = G),
-        manageVideoWindow(),
         a && W.phase !== `inside`
           ? ((A = `intro`), (B = k.dist0), (Ne = 0), (Fe = 0), W.phase === `entering` && vt())
           : _t(G),
         he && Y[0] && tt(Y[0], !0, !0),
         rt(),
         at(),
-        manageVideoWindow(),
         Je && (He = gt));
       let yt = performance.now(),
         bt = 0,
         xt = () => {
           if (!h || W.ready || W.phase !== `intro`) return;
-          const active = Y[G];
-          const ready = !active
-            ? !0
-            : active.vid
-              ? active.vidReady || active.vid.readyState >= 2
-              : !active.img || (active.img.complete && active.img.naturalWidth > 0);
-          let t = performance.now() - yt;
-          (ready && t > 800) || t > 3e3
+          let e = Y[G] && Y[G].img,
+            t = performance.now() - yt;
+          ((!e || (e.complete && e.naturalWidth > 0)) && t > 800) || t > 3e3
             ? T({ progress: 1, ready: !0 })
             : (bt = d.setTimeout(xt, 120));
         };
@@ -3763,14 +3671,10 @@ function ce(e) {
             (t < 0 && V <= n + 0.5) ||
             (e.preventDefault(), wt(t * k.S * 0.9));
         },
-        dragVel = 0,
-        dragLastT = 0,
         At = (t) => {
           (A === `free` || A === `out`) &&
             ((Le = !0),
             (Ue = 0),
-            (dragVel = 0),
-            (dragLastT = performance.now()),
             (We = t.clientX),
             (Ge = t.clientY),
             (Ke = t.pointerType),
@@ -3778,72 +3682,14 @@ function ce(e) {
         },
         jt = (e) => {
           if (!Le) return;
-          const now = performance.now();
-          const dtMs = Math.max(1, now - dragLastT);
-          dragLastT = now;
           let t = e.clientX - We,
             n = e.clientY - Ge;
           ((We = e.clientX), (Ge = e.clientY), (Ue += Math.abs(t) + Math.abs(n)));
           let r = Ke === `mouse` || Math.abs(t) > Math.abs(n) ? -t : -n;
-          const delta = r * k.S * 1.35;
-          dragVel = dragVel * 0.45 + (delta / dtMs) * 0.55;
-          kt(delta) || wt(delta);
+          kt(r * k.S * 1.4) || wt(r * k.S * 1.4);
         },
         Mt = () => {
-          if (!Le) return;
-          Le = !1;
-          e.style.cursor = `grab`;
-          if (A === `free` && Math.abs(dragVel) > 0.15) {
-            const step = Xe();
-            const throwDist = F(dragVel * 170, -step * 0.85, step * 0.85);
-            const [minStop, maxStop] = Ct();
-            const targetIdx = Ze(F(V + throwDist, minStop, maxStop));
-            V = k.stops[targetIdx] ?? V;
-            q = 0;
-            Ie = 0.25;
-          } else {
-            Ie = 0.25;
-          }
-          dragVel = 0;
-          gt();
-        },
-        onLogoHome = (ev) => {
-          if (!h) return;
-          const mode = ev?.detail?.mode || `reset`;
-          S(0);
-          G = 0;
-          we = null;
-          Te && (d.clearTimeout(Te), (Te = 0));
-          const overlay = ve.current;
-          overlay && _(overlay, `opacity`, `0`);
-          if (A === `intro` || mode === `enter`) {
-            T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
-            _t(0);
-            Y[0] && tt(Y[0], !0, !0);
-            rt();
-            at();
-            manageVideoWindow();
-            return;
-          }
-          T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
-          A = `free`;
-          M = j = ut = 0;
-          q = 0;
-          Ie = 0.3;
-          V = k.stops[0] || 0;
-          if (r.matches) {
-            z = V;
-            I = 0;
-            B = k.dWork;
-          }
-          mt = 0;
-          xe(0);
-          manageVideoWindow();
-          gt();
-        },
-        onVisibilityChange = () => {
-          if (!h) return;
-          manageVideoWindow();
+          Le && ((Le = !1), (Ie = 0), (e.style.cursor = `grab`), gt());
         },
         Pt = (e) => {
           if (A !== `free` || !k.end || !pe[e] || d.__lqZoom) return;
@@ -3922,8 +3768,6 @@ function ce(e) {
         d.addEventListener(`pointermove`, jt),
         d.addEventListener(`pointerup`, Mt),
         d.addEventListener(`pointercancel`, Mt),
-        d.addEventListener(`masshaw:logo-home`, onLogoHome),
-        document.addEventListener(`visibilitychange`, onVisibilityChange),
         e.addEventListener(`click`, Ft),
         e.addEventListener(`keydown`, It));
       let Ht = () => {
@@ -3972,9 +3816,9 @@ function ce(e) {
             d.removeEventListener(`pointermove`, jt),
             d.removeEventListener(`pointerup`, Mt),
             d.removeEventListener(`pointercancel`, Mt),
-            d.removeEventListener(`masshaw:logo-home`, onLogoHome),
-            document.removeEventListener(`visibilitychange`, onVisibilityChange),
             e.removeEventListener(`click`, Ft),
+            document.getElementById("msf-hall-sound-btn")?.remove(),
+            (__activeHallVid = null),
             e.removeEventListener(`keydown`, It),
             qe.forEach((e, t) => {
               ((t.style.transform = ``), (t.style.visibility = ``));
@@ -4841,16 +4685,6 @@ function J() {
       (U = { full: 1600, simple: 1150, fade: 400 }),
       (Me = w()),
       (W = { phase: Me ? `inside` : `intro`, on: !0, mode: `full`, progress: +!!Me, ready: Me }),
-      typeof d !== `undefined` &&
-        !d.__masshawLogoBridge &&
-        ((d.__masshawLogoBridge = !0),
-        d.addEventListener(`masshaw:logo-home`, () => {
-          try {
-            d.sessionStorage.setItem(H, `1`);
-            d.sessionStorage.setItem(Ae, `0`);
-          } catch {}
-          T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
-        })),
       (G = { phase: `intro`, on: !0, mode: `full`, progress: 0, ready: !1 }),
       (Ne = () => d !== void 0 && d.matchMedia(`(prefers-reduced-motion: reduce)`).matches),
       (Pe = /* @__PURE__ */ new Set()),
