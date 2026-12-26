@@ -18,67 +18,146 @@ function v(e, t = 1.6) {
     r = n ? parseFloat(n[1]) / parseFloat(n[2]) : t;
   return r > 0.2 && r < 5 ? r : t;
 }
-const GALLERY_POSTERS = {
-  "the-grand-stage.mp4": "/assets/images/gallery-posters/the-grand-stage.webp",
-  "unstoppable-tour.mp4": "/assets/images/gallery-posters/unstoppable-tour.webp",
-  "midnight-frequency.mp4": "/assets/images/gallery-posters/midnight-frequency.webp",
-  "the-beauty-spotlight.mp4": "/assets/images/gallery-posters/the-beauty-spotlight.webp",
-  "maestro-by-the-coast.mp4": "/assets/images/gallery-posters/maestro-by-the-coast.webp",
-  "ar-rahman-grand-concert-night.mp4": "/assets/images/gallery-posters/ar-rahman-grand-concert-night.webp",
-  "masshaw-identity.mp4": "/assets/images/gallery-posters/masshaw-identity.webp",
-  "rhythms-of-navratri.mp4": "/assets/images/gallery-posters/rhythms-of-navratri.webp",
-};
-function posterForVideo(videoUrl, fallbackImg) {
-  if (videoUrl) {
-    const file = String(videoUrl).split("?")[0].split("/").pop();
-    if (file && GALLERY_POSTERS[file]) return GALLERY_POSTERS[file];
-  }
-  return fallbackImg || "";
+function ensureVideoShimmerStyles() {
+  if (typeof document === "undefined" || document.getElementById("lq-video-shimmer-css")) return;
+  const style = document.createElement("style");
+  style.id = "lq-video-shimmer-css";
+  style.textContent =
+    ".lq-vid-surface{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#090c09 22%,#131813 45%,#090c09 68%);background-size:220% 100%;animation:lq-vid-shimmer 1.9s ease-in-out infinite;opacity:1;transition:opacity .32s ease}" +
+    ".lq-vid-surface.is-hidden{opacity:0;animation:none}" +
+    ".lq-vid-retry{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b0e0b;color:rgba(245,245,243,.72);font-family:'Inter Display',Inter,system-ui,sans-serif;font-size:13px;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:2}" +
+    ".lq-vid-retry.is-visible{opacity:1;pointer-events:auto}" +
+    ".lq-vid-retry-btn{min-height:36px;padding:0 16px;border-radius:4px;border:1px solid #3c4639;background:#131713;color:#f5f5f3;font:500 12.5px/1 'Inter Display',Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s ease,color .18s ease}" +
+    ".lq-vid-retry-btn:hover,.lq-vid-retry-btn:focus-visible{border-color:#B2D96B;color:#fff;outline:none}" +
+    ".lq-vid-retry-btn:focus-visible{outline:2px solid #B2D96B;outline-offset:2px}" +
+    "@keyframes lq-vid-shimmer{0%{background-position:120% 0}100%{background-position:-100% 0}}" +
+    "@media(prefers-reduced-motion:reduce){.lq-vid-surface{animation:none;background:#0d110d}.lq-vid-retry,.lq-vid-retry-btn{transition:none}}";
+  document.head.appendChild(style);
 }
-function attachVideoFrameReveal(video, poster, opts = {}) {
-  const minTime = opts.minTime || 0;
-  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  let revealed = false;
-  const reveal = () => {
-    if (revealed || !video.isConnected) return;
-    if (video.readyState < 2 || video.videoWidth <= 0) return;
-    revealed = true;
-    video.style.opacity = "1";
-    if (opts.onReady) opts.onReady();
-  };
-  const scheduleCheck = () => {
-    if (revealed || reduced) return;
-    if (typeof video.requestVideoFrameCallback === "function") {
-      const step = (_now, meta) => {
-        if (revealed || !video.isConnected) return;
-        if (video.readyState >= 2 && video.videoWidth > 0 && (meta?.mediaTime ?? video.currentTime) >= minTime) {
-          reveal();
-        } else {
-          video.requestVideoFrameCallback(step);
-        }
-      };
-      video.requestVideoFrameCallback(step);
-    } else if (video.readyState >= 2 && video.videoWidth > 0 && video.currentTime >= minTime) {
-      reveal();
-    }
-  };
-  video.addEventListener("loadeddata", scheduleCheck);
-  video.addEventListener("canplay", scheduleCheck);
-  video.addEventListener("playing", scheduleCheck);
-  video.addEventListener("timeupdate", () => {
-    if (!revealed && video.readyState >= 2 && video.videoWidth > 0 && video.currentTime >= minTime) {
-      reveal();
-    }
+function createVideoLoadingSurface(container) {
+  ensureVideoShimmerStyles();
+  const el = document.createElement("div");
+  el.className = "lq-vid-surface";
+  el.setAttribute("aria-hidden", "true");
+  container.appendChild(el);
+  return el;
+}
+function createVideoRetrySurface(container, onRetry) {
+  ensureVideoShimmerStyles();
+  const wrap = document.createElement("div");
+  wrap.className = "lq-vid-retry";
+  wrap.setAttribute("role", "status");
+  wrap.setAttribute("aria-live", "polite");
+  const msg = document.createElement("span");
+  msg.textContent = "Video unavailable";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "lq-vid-retry-btn";
+  btn.textContent = "Retry";
+  const stop = (ev) => ev.stopPropagation();
+  wrap.addEventListener("pointerdown", stop);
+  wrap.addEventListener("click", stop);
+  btn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    onRetry();
   });
-  video.addEventListener("error", () => {
+  wrap.append(msg, btn);
+  container.appendChild(wrap);
+  return wrap;
+}
+function attachDecodedVideoReveal(video, shimmer, opts = {}) {
+  let revealed = false;
+  let stallTimer = 0;
+  let reducedSeeked = false;
+  const isReduced = () => Boolean(opts.isReduced ? opts.isReduced() : typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const clearStall = () => {
+    if (stallTimer) {
+      clearTimeout(stallTimer);
+      stallTimer = 0;
+    }
+  };
+  let retryUi = null;
+  const showRetry = () => {
+    clearStall();
+    if (!video.isConnected || revealed) return;
     video.style.transition = "none";
     video.style.opacity = "0";
     video.setAttribute("data-failed", "");
-    if (poster) {
-      poster.style.display = "block";
-      poster.style.opacity = "1";
+    if (shimmer) shimmer.classList.add("is-hidden");
+    if (!retryUi && video.parentElement) {
+      retryUi = createVideoRetrySurface(video.parentElement, () => {
+        const src = (opts.getSrc && opts.getSrc()) || video.getAttribute("src") || "";
+        if (!src) return;
+        revealed = false;
+        reducedSeeked = false;
+        video.removeAttribute("data-failed");
+        video.style.transition = "opacity .28s ease";
+        video.style.opacity = "0";
+        retryUi.classList.remove("is-visible");
+        if (shimmer) shimmer.classList.remove("is-hidden");
+        video.preload = "auto";
+        video.src = src;
+        video.load();
+        if (!isReduced() && (!opts.shouldAutoplay || opts.shouldAutoplay())) {
+          const p = video.play();
+          p && p.catch(() => {});
+        }
+        armStallTimer();
+      });
+    }
+    if (retryUi) retryUi.classList.add("is-visible");
+  };
+  const armStallTimer = () => {
+    clearStall();
+    if (revealed || video.hasAttribute("data-failed")) return;
+    stallTimer = window.setTimeout(() => {
+      if (!revealed && !document.hidden && video.readyState < 2 && video.getAttribute("src")) {
+        showRetry();
+      }
+    }, 18000);
+  };
+  const reveal = () => {
+    clearStall();
+    if (revealed || !video.isConnected) return;
+    if (video.readyState < 2 || video.videoWidth <= 0) return;
+    revealed = true;
+    video.removeAttribute("data-failed");
+    video.style.opacity = "1";
+    if (shimmer) shimmer.classList.add("is-hidden");
+    if (retryUi) retryUi.classList.remove("is-visible");
+    if (opts.onReady) opts.onReady();
+  };
+  const scheduleCheck = () => {
+    if (revealed || !video.isConnected) return;
+    if (typeof video.requestVideoFrameCallback === "function" && !video.paused) {
+      const step = () => {
+        if (revealed || !video.isConnected) return;
+        if (video.readyState >= 2 && video.videoWidth > 0) reveal();
+        else video.requestVideoFrameCallback(step);
+      };
+      video.requestVideoFrameCallback(step);
+    } else if (video.readyState >= 2 && video.videoWidth > 0) {
+      reveal();
+    }
+  };
+  video.addEventListener("loadstart", armStallTimer);
+  video.addEventListener("loadedmetadata", () => {
+    // Under prefers-reduced-motion, nudge decode of the first video frame without playing.
+    if (isReduced() && !reducedSeeked && video.readyState < 2 && video.duration > 0) {
+      reducedSeeked = true;
+      try {
+        video.currentTime = Math.min(0.05, video.duration * 0.05);
+      } catch {}
     }
   });
+  video.addEventListener("loadeddata", scheduleCheck);
+  video.addEventListener("seeked", scheduleCheck);
+  video.addEventListener("canplay", scheduleCheck);
+  video.addEventListener("playing", scheduleCheck);
+  video.addEventListener("timeupdate", () => {
+    if (!revealed && video.readyState >= 2 && video.videoWidth > 0) reveal();
+  });
+  video.addEventListener("error", showRetry);
 }
 function y(e, t) {
   return !e || e.indexOf(`framerusercontent.com/images/`) === -1
@@ -1039,23 +1118,25 @@ function M(e) {
             ((g.src = y(c[t], 2e3)), (g.alt = l[t]), B(g, t === I(Math.round(J / f.S), u)));
             let v = null,
               b = U[t].video;
-            if (b && !de && !s.matches) {
-              const posterSrc = posterForVideo(b, y(c[t], 1200));
-              if (posterSrc) g.src = posterSrc;
-              g.style.display = `block`;
-              g.style.opacity = `1`;
+            if (b && !de) {
+              g.style.display = `none`;
+              const shimmer = createVideoLoadingSurface(m);
+              const activeIdx = I(Math.round(J / f.S), u);
               ((v = document.createElement(`video`)),
                 (v.muted = !0),
                 (v.loop = !0),
                 (v.playsInline = !0),
-                posterSrc && (v.poster = posterSrc),
                 v.setAttribute(`muted`, ``),
                 v.setAttribute(`playsinline`, ``),
                 v.setAttribute(`aria-hidden`, `true`),
-                (v.preload = t === I(Math.round(J / f.S), u) ? `auto` : `none`),
-                t === I(Math.round(J / f.S), u) && (v.src = b),
-                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none`));
-              attachVideoFrameReveal(v, g, { minTime: /the-grand-stage\.mp4/i.test(b) ? 0.25 : 0 });
+                (v.preload = t === activeIdx ? `auto` : Math.abs(t - activeIdx) === 1 ? `metadata` : `none`),
+                (t === activeIdx || Math.abs(t - activeIdx) === 1) && (v.src = b),
+                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s ease;pointer-events:none`));
+              attachDecodedVideoReveal(v, shimmer, {
+                isReduced: () => s.matches,
+                getSrc: () => b,
+                shouldAutoplay: () => !s.matches && !document.hidden,
+              });
               m.appendChild(v);
             }
             let x = document.createElement(`i`);
@@ -2740,31 +2821,30 @@ function ce(e) {
                   })
                 ),
                 P = null;
-              const posterSrc = i.video ? posterForVideo(i.video, i.image?.src ? y(i.image.src, 1024) : ``) : i.image?.src ? y(i.image.src, 1024) : ``;
-              if (posterSrc) {
+              (!i.video || he) &&
+                i.image &&
+                i.image.src &&
                 ((P = document.createElement(`img`)),
-                  (P.src = posterSrc),
-                  (P.alt = i.image?.alt || i.title || ``),
-                  (P.decoding = `async`),
-                  t === 0 && P.setAttribute(`fetchpriority`, `high`),
-                  (P.draggable = !1),
-                  Object.assign(P.style, {
-                    display: `block`,
-                    width: `100%`,
-                    height: `100%`,
-                    objectFit: `cover`,
-                    pointerEvents: `none`,
-                  }),
-                  ne.appendChild(P));
-              }
+                (P.src = y(i.image.src, 1024)),
+                (P.alt = i.image.alt || i.title || ``),
+                (P.decoding = `async`),
+                (P.draggable = !1),
+                Object.assign(P.style, {
+                  display: `block`,
+                  width: `100%`,
+                  height: `100%`,
+                  objectFit: `cover`,
+                  pointerEvents: `none`,
+                }),
+                ne.appendChild(P));
               let ue = null;
-              if (i.video && !he && !r.matches) {
+              if (i.video && !he) {
+                const shimmer = createVideoLoadingSurface(ne);
                 let e = document.createElement(`video`);
                 ((e.muted = !0),
                   (e.loop = !0),
                   (e.playsInline = !0),
                   (e.preload = `none`),
-                  posterSrc && (e.poster = posterSrc),
                   e.setAttribute(`muted`, ``),
                   e.setAttribute(`playsinline`, ``),
                   e.setAttribute(`aria-hidden`, `true`),
@@ -2776,16 +2856,18 @@ function ce(e) {
                     height: `100%`,
                     objectFit: `cover`,
                     opacity: `0`,
-                    transition: `opacity .42s ease`,
+                    transition: `opacity .28s ease`,
                     pointerEvents: `none`,
                   }),
-                  attachVideoFrameReveal(e, P, {
-                    minTime: /the-grand-stage\.mp4/i.test(i.video) ? 0.25 : 0,
+                  attachDecodedVideoReveal(e, shimmer, {
+                    isReduced: () => r.matches,
+                    getSrc: () => i.video,
+                    shouldAutoplay: () => !r.matches && !document.hidden && A !== `intro` && Boolean(Y[t]?.vis),
                     onReady: () => {
                       const idx = Y.findIndex((it) => it.vid === e);
                       if (idx >= 0) {
                         Y[idx].vidReady = !0;
-                        if (idx === Math.max(0, mt)) manageVideoWindow(idx, !0);
+                        manageVideoWindow();
                       }
                     },
                   }),
@@ -3137,40 +3219,47 @@ function ce(e) {
             });
           }
         },
-        manageVideoWindow = (focusIdx, upgradeNeighbors = !1) => {
-          if (he || r.matches || !Y.length) return;
+        manageVideoWindow = () => {
+          if (he || !Y.length) return;
           const hidden = document.hidden;
-          const count = Y.length;
-          const clampedFocus = F(focusIdx, 0, count - 1);
-          const focusItem = Y[clampedFocus];
-          const canWarmNeighbors = upgradeNeighbors || !focusItem?.vid || focusItem.vidReady;
-          for (let idx = 0; idx < count; idx++) {
+          const tStep = Xe();
+          const camDepth = A === `intro` ? k.dWork : B;
+          const camX = A === `intro` ? k.stops[G] || 0 : z;
+          const fov = Math.min(1.45, Math.atan(k.W / 2 / k.p) + (Math.abs(ke) * Math.PI) / 180);
+          const halfSpan = (k.p + Math.max(0, camDepth)) * Math.tan(fov) + tStep * 1.2;
+          const visSpan = k.D > 0 ? (k.p + Math.max(0, camDepth - k.D)) * Math.tan(fov) + tStep * 1.2 : halfSpan;
+          const approachSpan = tStep * 1.45;
+          for (let idx = 0; idx < Y.length; idx++) {
             const item = Y[idx];
             const vid = item.vid;
             if (!vid || vid.hasAttribute(`data-failed`)) continue;
-            const dist = Math.abs(idx - clampedFocus);
-            if (dist === 0) {
+            const halfW = k.items[idx].w * k.S * 1.2;
+            const distX = Math.abs(k.stops[idx] - camX);
+            const isVisible = distX < visSpan + halfW;
+            const isApproaching = !isVisible && distX < visSpan + halfW + approachSpan;
+            if (isVisible) {
               if (!vid.getAttribute(`src`) && item.vidSrc) {
                 vid.preload = `auto`;
                 vid.src = item.vidSrc;
               } else if (vid.preload !== `auto`) {
                 vid.preload = `auto`;
               }
-              if (!hidden && A !== `intro` && item.shown) {
-                const p = vid.play();
-                p && p.catch(() => {});
-              } else if (hidden && !vid.paused) {
+              if (!r.matches && !hidden && A !== `intro`) {
+                if (vid.paused && !item.playPending) {
+                  item.playPending = !0;
+                  const p = vid.play();
+                  if (p && p.then) p.then(() => { item.playPending = !1; }, () => { item.playPending = !1; });
+                  else item.playPending = !1;
+                }
+              } else if ((hidden || r.matches) && !vid.paused) {
                 vid.pause();
               }
-            } else if (dist === 1 && canWarmNeighbors && !hidden) {
-              const targetPreload = !s && upgradeNeighbors ? `auto` : `metadata`;
+            } else if (isApproaching && !hidden) {
               if (!vid.getAttribute(`src`) && item.vidSrc) {
-                vid.preload = targetPreload;
+                vid.preload = `metadata`;
                 vid.src = item.vidSrc;
-              } else if (vid.preload !== targetPreload && targetPreload === `auto`) {
-                vid.preload = `auto`;
               }
-              if (!vid.paused && !item.shown) vid.pause();
+              if (!vid.paused) vid.pause();
             } else {
               if (!vid.paused) vid.pause();
             }
@@ -3186,14 +3275,18 @@ function ce(e) {
               } else if (n.preload !== `auto`) {
                 n.preload = `auto`;
               }
-              let t = n.play();
-              t && t.catch(() => {});
+              if (n.paused && !e.playPending) {
+                e.playPending = !0;
+                const p = n.play();
+                if (p && p.then) p.then(() => { e.playPending = !1; }, () => { e.playPending = !1; });
+                else e.playPending = !1;
+              }
             } else n.paused || n.pause();
           }
         },
         tt = (e, t, n) => {
           if (e.shown === t) return;
-          ((e.shown = t), et(e, t));
+          e.shown = t;
           let r = e.text;
           if (t) {
             if (!e.split) {
@@ -3321,6 +3414,17 @@ function ce(e) {
                 ])
                   t && (t.style.display = o ? `` : `none`);
                 !o && e.vid && !e.vid.paused && e.vid.pause();
+                o && e.vid && !e.vid.hasAttribute(`data-failed`) && manageVideoWindow();
+              } else if (
+                o &&
+                e.vid &&
+                !e.vid.hasAttribute(`data-failed`) &&
+                A !== `intro` &&
+                !r.matches &&
+                !document.hidden &&
+                (!e.vid.getAttribute(`src`) || (e.vid.paused && !e.playPending))
+              ) {
+                manageVideoWindow();
               }
               if (s !== e.visW) {
                 e.visW = s;
@@ -3552,7 +3656,7 @@ function ce(e) {
                 (B = k.dWork + (De() - k.dWork) * L(I)));
             }
             let e = Ze(z);
-            e !== mt && ((mt = e), xe(e), manageVideoWindow(e));
+            e !== mt && ((mt = e), xe(e), manageVideoWindow());
           }
           (rt(), at() && (i = !0), i ? (ft = requestAnimationFrame(ht)) : (pt = 0));
         },
@@ -3582,21 +3686,27 @@ function ce(e) {
       ($e(),
         (G = he ? 0 : C(k.stops.length)),
         (mt = G),
-        manageVideoWindow(G),
+        manageVideoWindow(),
         a && W.phase !== `inside`
           ? ((A = `intro`), (B = k.dist0), (Ne = 0), (Fe = 0), W.phase === `entering` && vt())
           : _t(G),
         he && Y[0] && tt(Y[0], !0, !0),
         rt(),
         at(),
+        manageVideoWindow(),
         Je && (He = gt));
       let yt = performance.now(),
         bt = 0,
         xt = () => {
           if (!h || W.ready || W.phase !== `intro`) return;
-          let e = Y[G] && Y[G].img,
-            t = performance.now() - yt;
-          ((!e || (e.complete && e.naturalWidth > 0)) && t > 800) || t > 3e3
+          const active = Y[G];
+          const ready = !active
+            ? !0
+            : active.vid
+              ? active.vidReady || active.vid.readyState >= 2
+              : !active.img || (active.img.complete && active.img.naturalWidth > 0);
+          let t = performance.now() - yt;
+          (ready && t > 800) || t > 3e3
             ? T({ progress: 1, ready: !0 })
             : (bt = d.setTimeout(xt, 120));
         };
@@ -3710,9 +3820,9 @@ function ce(e) {
             T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
             _t(0);
             Y[0] && tt(Y[0], !0, !0);
-            manageVideoWindow(0);
             rt();
             at();
+            manageVideoWindow();
             return;
           }
           T({ phase: `inside`, ready: !0, progress: 1, back: !1, ajar: !1 });
@@ -3728,12 +3838,12 @@ function ce(e) {
           }
           mt = 0;
           xe(0);
-          manageVideoWindow(0);
+          manageVideoWindow();
           gt();
         },
         onVisibilityChange = () => {
           if (!h) return;
-          manageVideoWindow(Math.max(0, mt), !1);
+          manageVideoWindow();
         },
         Pt = (e) => {
           if (A !== `free` || !k.end || !pe[e] || d.__lqZoom) return;
