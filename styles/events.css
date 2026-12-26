@@ -184,7 +184,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 1px;
-  border-radius: 4px;
+  border-radius: var(--masshaw-radius, 4px);
   background: rgba(245, 245, 243, 0.06);
   overflow: hidden;
   text-decoration: none;
@@ -202,7 +202,7 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--masshaw-radius, 4px);
 }
 
 .masshaw-beam-cta-beam::before {
@@ -240,7 +240,7 @@
   gap: 8px;
   min-height: 42px;
   padding: 0 20px;
-  border-radius: 3px;
+  border-radius: calc(var(--masshaw-radius, 4px) - 1px);
   background: #0D100D;
   color: var(--ev-ink);
   font-family: "About Inter Display", "Inter Display", sans-serif;
@@ -328,7 +328,7 @@
   aspect-ratio: 4 / 5;
   background: #0D100D;
   border: 1px solid var(--ev-border);
-  border-radius: 2px;
+  border-radius: var(--masshaw-radius, 4px);
   overflow: hidden;
 }
 
@@ -532,7 +532,7 @@ li.masshaw-events-row {
   aspect-ratio: 4 / 5;
   background: #0D100D;
   border: 1px solid var(--ev-border);
-  border-radius: 2px;
+  border-radius: var(--masshaw-radius, 4px);
   overflow: hidden;
   flex: none;
 }

@@ -312,6 +312,10 @@ function Te() {
                       layoutId: `VC3Rc0Xbx`,
                       style: {
                         backgroundColor: `var(--token-ad177613-eb4b-4ea2-9fdf-acd896c930d3)`,
+                        borderBottomLeftRadius: 4,
+                        borderBottomRightRadius: 4,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
                       },
                       children: /*#__PURE__*/ u(re, {
                         background: {
