@@ -113,7 +113,7 @@ export const contactEnquiryStyles = [
     height: 50px;
     padding: 0 20px;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--masshaw-radius, 4px);
     background-color: #B2D96B;
     color: #0B0D0A;
     font: 500 16px/1.2 "About Inter Display", "Inter Display", Inter, sans-serif;

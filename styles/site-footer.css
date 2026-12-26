@@ -127,6 +127,8 @@ footer.framer-1oyelzj .masshaw-footer-socials {
   }
 }
 
+:root{--masshaw-radius:4px}
+
 /* Remove native blue mobile tap-highlight strictly on interactive controls (global text selection untouched) */
 a,button,[role="button"],[role="tab"],input[type="submit"],input[type="button"],summary,[data-highlight="true"],
 a *,button *,[role="button"] *,[role="tab"] *{
@@ -159,7 +161,7 @@ footer.masshaw-site-footer .framer-2t2zp1 h2{letter-spacing:-.03em!important}
 footer.masshaw-site-footer .framer-ne5f4f{align-items:flex-end!important}
 footer.masshaw-site-footer .framer-44j3fu{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;width:auto!important}
 footer.masshaw-site-footer .framer-44j3fu>div{flex:none!important;width:auto!important}
-footer.masshaw-site-footer .framer-44j3fu .framer-R0KT0{white-space:nowrap!important;border-radius:6px!important;transition:border-color .2s ease,background-color .2s ease!important}
+footer.masshaw-site-footer .framer-44j3fu .framer-R0KT0{white-space:nowrap!important;border-radius:var(--masshaw-radius,4px)!important;transition:border-color .2s ease,background-color .2s ease!important}
 footer.masshaw-site-footer .framer-44j3fu .framer-R0KT0:hover{border-color:#B2D96B!important}
 footer.masshaw-site-footer .framer-apy5q3{display:none!important}
 footer.masshaw-site-footer .framer-eoy1wr{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;border-top:1px solid #1F211E!important;padding-top:20px!important;width:100%!important}
@@ -224,7 +226,7 @@ footer.masshaw-site-footer .framer-lse58a p{font-size:13px!important;letter-spac
 .msf-stage .lit-n:focus-visible{
   outline:2px solid #B2D96B;
   outline-offset:8px;
-  border-radius:4px;
+  border-radius:var(--masshaw-radius,4px);
 }
 .msf-word{
   position:relative;

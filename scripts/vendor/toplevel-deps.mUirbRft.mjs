@@ -11660,10 +11660,10 @@ function zn() {
                   ref: r,
                   style: {
                     backgroundColor: `rgba(0, 0, 0, 0)`,
-                    borderBottomLeftRadius: 6,
-                    borderBottomRightRadius: 6,
-                    borderTopLeftRadius: 6,
-                    borderTopRightRadius: 6,
+                    borderBottomLeftRadius: 4,
+                    borderBottomRightRadius: 4,
+                    borderTopLeftRadius: 4,
+                    borderTopRightRadius: 4,
                     ...s,
                   },
                   variants: {
