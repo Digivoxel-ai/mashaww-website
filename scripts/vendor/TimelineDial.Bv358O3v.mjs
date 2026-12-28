@@ -5947,7 +5947,7 @@ function Kn(e) {
       }),
       p
         ? /*#__PURE__*/ d(`div`, {
-            style: { display: `flex`, gap: 10, marginTop: -s + 24 },
+            style: { display: `flex`, justifyContent: `space-between`, width: `100%`, gap: 10, marginTop: -s + 24 },
             children: [
               [
                 [g, -1],

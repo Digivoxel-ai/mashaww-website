@@ -15709,7 +15709,7 @@ function la() {
                                           style: {
                                             "--framer-text-color": `var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081)`,
                                           },
-                                          children: `© Masshaw`,
+                                          children: `© ${new Date().getFullYear()} MASSHAW`,
                                         }),
                                       }),
                                       className: `framer-1dpyq9c`,
