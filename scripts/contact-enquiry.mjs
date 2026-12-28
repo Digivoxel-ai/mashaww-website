@@ -699,7 +699,20 @@ export const contactEnquiryStyles = [
   // Ensure row dividers stay continuous when inline validation expands a cell.
   ".framer-D0hAW .framer-i6div4, .framer-D0hAW .framer-1q2hm6d { align-items: stretch !important; }",
   ".framer-D0hAW .framer-tz9wfa, .framer-D0hAW .framer-1o1udsh, .framer-D0hAW .framer-1aib1yq, .framer-D0hAW .framer-15g1wbk { height: auto !important; align-self: stretch !important; }",
-  // Keep browser autofill background and text colors aligned with the dark theme.
+  // Keep manual input, focus, blur, placeholder, and Chrome autofill aligned with the dark theme.
+  `.framer-D0hAW input, .framer-D0hAW textarea {
+    color-scheme: dark;
+    color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3);
+    -webkit-text-fill-color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3);
+    caret-color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3);
+  }`,
+  `.framer-D0hAW input::placeholder, .framer-D0hAW textarea::placeholder {
+    -webkit-text-fill-color: var(--framer-input-placeholder-color, rgba(245, 245, 243, 0.45));
+  }`,
+  `.framer-D0hAW .masshaw-other-event-input::placeholder {
+    color: rgba(245, 245, 243, 0.45);
+    -webkit-text-fill-color: rgba(245, 245, 243, 0.45);
+  }`,
   `.framer-D0hAW input:-webkit-autofill,
    .framer-D0hAW input:-webkit-autofill:hover,
    .framer-D0hAW input:-webkit-autofill:focus,
@@ -708,23 +721,57 @@ export const contactEnquiryStyles = [
    .framer-D0hAW textarea:-webkit-autofill:hover,
    .framer-D0hAW textarea:-webkit-autofill:focus,
    .framer-D0hAW textarea:-webkit-autofill:active {
-     -webkit-box-shadow: 0 0 0 1000px var(--token-e86be319-df32-4c2f-86ba-c8055700726a, #070907) inset !important;
-     box-shadow: 0 0 0 1000px var(--token-e86be319-df32-4c2f-86ba-c8055700726a, #070907) inset !important;
-     -webkit-text-fill-color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3) !important;
-     caret-color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3) !important;
+     color-scheme: dark;
+     -webkit-box-shadow: 0 0 0 1000px #070907 inset !important;
+     box-shadow: 0 0 0 1000px #070907 inset !important;
+     color: #F5F5F3 !important;
+     -webkit-text-fill-color: #F5F5F3 !important;
+     caret-color: #F5F5F3 !important;
      transition: background-color 99999s ease-in-out 0s;
+   }`,
+  `.framer-D0hAW input:-webkit-autofill::first-line,
+   .framer-D0hAW textarea:-webkit-autofill::first-line {
+     color: #F5F5F3 !important;
+     -webkit-text-fill-color: #F5F5F3 !important;
+   }`,
+  `.framer-D0hAW input:autofill,
+   .framer-D0hAW input:autofill:hover,
+   .framer-D0hAW input:autofill:focus,
+   .framer-D0hAW input:autofill:active,
+   .framer-D0hAW textarea:autofill,
+   .framer-D0hAW textarea:autofill:hover,
+   .framer-D0hAW textarea:autofill:focus,
+   .framer-D0hAW textarea:autofill:active {
+     color-scheme: dark;
+     -webkit-box-shadow: 0 0 0 1000px #070907 inset !important;
+     box-shadow: 0 0 0 1000px #070907 inset !important;
+     background-color: #070907 !important;
+     color: #F5F5F3 !important;
+     -webkit-text-fill-color: #F5F5F3 !important;
+     caret-color: #F5F5F3 !important;
    }`,
   `.framer-D0hAW .masshaw-other-event-input:-webkit-autofill,
    .framer-D0hAW .masshaw-other-event-input:-webkit-autofill:hover,
-   .framer-D0hAW .masshaw-other-event-input:-webkit-autofill:focus {
+   .framer-D0hAW .masshaw-other-event-input:-webkit-autofill:focus,
+   .framer-D0hAW .masshaw-other-event-input:-webkit-autofill:active {
+     color-scheme: dark;
      -webkit-box-shadow: 0 0 0 1000px #0E110E inset !important;
      box-shadow: 0 0 0 1000px #0E110E inset !important;
-     -webkit-text-fill-color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3) !important;
+     color: #F5F5F3 !important;
+     -webkit-text-fill-color: #F5F5F3 !important;
+     caret-color: #F5F5F3 !important;
    }`,
-  `.framer-D0hAW input:autofill,
-   .framer-D0hAW textarea:autofill {
-     background-color: var(--token-e86be319-df32-4c2f-86ba-c8055700726a, #070907) !important;
-     color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081, #F5F5F3) !important;
+  `.framer-D0hAW .masshaw-other-event-input:autofill,
+   .framer-D0hAW .masshaw-other-event-input:autofill:hover,
+   .framer-D0hAW .masshaw-other-event-input:autofill:focus,
+   .framer-D0hAW .masshaw-other-event-input:autofill:active {
+     color-scheme: dark;
+     -webkit-box-shadow: 0 0 0 1000px #0E110E inset !important;
+     box-shadow: 0 0 0 1000px #0E110E inset !important;
+     background-color: #0E110E !important;
+     color: #F5F5F3 !important;
+     -webkit-text-fill-color: #F5F5F3 !important;
+     caret-color: #F5F5F3 !important;
    }`,
   // Honeypot field kept completely out of sight and tab order.
   ".framer-D0hAW .masshaw-hp-wrap { position: fixed !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }",
@@ -762,7 +809,7 @@ export const contactEnquiryStyles = [
     color: var(--token-1c78f32e-add1-4038-aa5c-82fe7a3bb081);
     font: 400 15px/1.4 "Inter", sans-serif;
   }`,
-  ".framer-D0hAW .masshaw-other-event-input::placeholder { color: rgba(245, 245, 243, 0.45); }",
+  ".framer-D0hAW .masshaw-other-event-input:focus-visible { outline: 2px solid #B2D96B; outline-offset: 2px; }",
   ".framer-D0hAW .masshaw-other-event-input:focus-visible { outline: 2px solid #B2D96B; outline-offset: 2px; }",
   ".framer-D0hAW .masshaw-enquiry-feedback { margin: 0; max-width: 560px; font: 400 14px/1.5 \"Inter\", sans-serif; }",
   ".framer-D0hAW .masshaw-enquiry-success { display: flex; flex-direction: column; gap: 4px; color: #B2D96B; }",
