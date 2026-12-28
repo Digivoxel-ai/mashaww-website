@@ -1,0 +1,8 @@
+# Local private backend configuration & runtime files (never commit secrets)
+backend/config.local.php
+backend/config.php
+backend/logs/
+backend/local-mail-sink/
+*.log
+.env
+.env.*

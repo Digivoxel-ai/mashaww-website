@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
+const PHP_API_ORIGIN = process.env.MASSHAW_PHP_API_ORIGIN || "http://127.0.0.1:8080";
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -80,7 +81,40 @@ function resolveFilePath(urlPath) {
 }
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/__dev_reload") {
+  const reqUrl = req.url || "/";
+  const pathname = reqUrl.split("?")[0];
+
+  // Dev-only proxy for PHP enquiry API (Vercel static previews do not execute PHP).
+  if (pathname.startsWith("/api/")) {
+    const base = path.posix.basename(pathname);
+    if (pathname.includes("..") || base.startsWith("_") || base.startsWith(".") || !base.endsWith(".php")) {
+      res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok: false, error: "Forbidden." }));
+      return;
+    }
+    const target = new URL(reqUrl, PHP_API_ORIGIN);
+    const proxyReq = http.request(
+      {
+        hostname: target.hostname,
+        port: target.port || 80,
+        path: target.pathname + target.search,
+        method: req.method,
+        headers: { ...req.headers, host: target.host },
+      },
+      (proxyRes) => {
+        res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+        proxyRes.pipe(res);
+      },
+    );
+    proxyReq.on("error", () => {
+      res.writeHead(503, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok: false, error: "Local PHP API server is not running." }));
+    });
+    req.pipe(proxyReq);
+    return;
+  }
+
+  if (reqUrl === "/__dev_reload") {
     res.writeHead(200, {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache, no-store, must-revalidate",
