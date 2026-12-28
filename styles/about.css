@@ -173,7 +173,7 @@
 
 /* About-only navbar logo aspect-ratio fix (prevents LIVE wordmark clipping on tablet & mobile) */
 [data-masshaw-about] .framer-eTe84 .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84 .framer-z6nhh8-container{display:flex;align-items:center}
-[data-masshaw-about] .framer-eTe84 .framer-JseyP.framer-1afk87a{height:100%!important;width:auto!important;aspect-ratio:720/418}
+[data-masshaw-about] .framer-eTe84 .framer-JseyP.framer-1afk87a{height:100%!important;width:auto!important;aspect-ratio:1216/339}
 [data-masshaw-about] .framer-eTe84.framer-v-f5vst9 .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-f5vst9 .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84.framer-v-rjuebf .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-rjuebf .framer-1pw487i-container,[data-masshaw-about] .framer-eTe84.framer-v-wi46ki .framer-z6nhh8-container,[data-masshaw-about] .framer-eTe84.framer-v-wi46ki .framer-1pw487i-container{height:38px!important}
 
 /* About: event expertise — scroll-driven 3D typography reel */
