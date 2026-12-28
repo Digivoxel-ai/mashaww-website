@@ -23,17 +23,17 @@
 
 # -----------------------------------------------------------------------------
 # 2. Cache policy
-#    - Versioned static assets (hash-named JS/CSS/fonts): long-lived + immutable
+#    - Mutable JavaScript and CSS: revalidate; versioned fonts: long-lived
 #    - Images: cacheable, revalidated on change
 #    - Video (MP4): cacheable with Range streaming support
 #    - HTML: short-lived, must-revalidate so edits propagate
 #    - API / contact-form endpoints: never cached (private customer data)
 # -----------------------------------------------------------------------------
 
-# Versioned JavaScript modules & vendor bundles (hash-named filenames)
-<FilesMatch "\.(mjs|js)$">
+# Mutable JavaScript and CSS - revalidate after changes
+<FilesMatch "\.(mjs|js|css)$">
   <IfModule mod_headers.c>
-    Header set Cache-Control "public, max-age=31536000"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
     Header set Accept-Ranges "bytes"
   </IfModule>
 </FilesMatch>
@@ -41,7 +41,7 @@
 # Versioned font assets (hash-named .woff2)
 <FilesMatch "\.woff2$">
   <IfModule mod_headers.c>
-    Header set Cache-Control "public, max-age=31536000"
+    Header set Cache-Control "public, max-age=31536000, immutable"
     Header set Accept-Ranges "bytes"
   </IfModule>
 </FilesMatch>
