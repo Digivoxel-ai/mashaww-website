@@ -5,7 +5,15 @@
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Resolve existing clean page URLs on Apache
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(about|work|contact|events|journal)/?$ $1.html [L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # -----------------------------------------------------------------------------
 # 1. Compression (Gzip + Brotli where available)
