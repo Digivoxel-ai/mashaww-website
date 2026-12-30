@@ -421,9 +421,63 @@ function __showHallFallback(vid, permanent) {
     vid.style.opacity = "0";
   }
 }
+let __frameProbeCanvas = null;
+let __frameProbeCtx = null;
+function __probeFrameLuminance(vid) {
+  if (typeof document === "undefined" || !vid.videoWidth || !vid.videoHeight) return null;
+  try {
+    if (!__frameProbeCanvas) {
+      __frameProbeCanvas = document.createElement("canvas");
+      __frameProbeCanvas.width = 16;
+      __frameProbeCanvas.height = 16;
+      __frameProbeCtx = __frameProbeCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    if (!__frameProbeCtx) return null;
+    __frameProbeCtx.clearRect(0, 0, 16, 16);
+    __frameProbeCtx.drawImage(vid, 0, 0, 16, 16);
+    const data = __frameProbeCtx.getImageData(0, 0, 16, 16).data;
+    let sum = 0;
+    let max = 0;
+    let alphaSum = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3];
+      alphaSum += a;
+      if (a === 0) continue;
+      const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      sum += lum;
+      if (lum > max) max = lum;
+    }
+    if (alphaSum === 0) return { avg: 0, max: 0 };
+    return { avg: sum / 256, max };
+  } catch {
+    return null;
+  }
+}
 function __revealHallVideo(vid) {
   const st = __hallVidState.get(vid);
-  if (!st || vid.readyState < 2 || vid.videoWidth <= 0) return;
+  if (!st || st.hasFrame || vid.readyState < 2 || vid.videoWidth <= 0) return;
+  const lum = __probeFrameLuminance(vid);
+  if (lum !== null && lum.max < 8 && lum.avg < 3) {
+    // Lead-in frame 0 is pure #000000 black (e.g. Shreya Ghoshal fade-in):
+    // advance once to a real visible frame instead of showing a black panel.
+    vid.style.opacity = "0";
+    if (
+      vid.preload === "auto" &&
+      !st.blackFrameSkipped &&
+      vid.duration > 0.5 &&
+      vid.currentTime < 0.08
+    ) {
+      st.blackFrameSkipped = true;
+      try {
+        vid.currentTime = 0.12;
+      } catch {}
+    }
+    return;
+  }
+  if (lum === null && vid.currentTime < 0.12) {
+    // If canvas readback is unavailable, wait past frame 0 before revealing.
+    return;
+  }
   __clearHallVidTimers(st);
   st.hasFrame = true;
   st.retries = 0;
@@ -508,10 +562,6 @@ function __getOrCreateHallVideo(cache, src, img, preloadMode, transitionCss) {
     if (st) {
       st.img = img || null;
       st.transition = transitionCss || st.transition;
-      if (st.img) {
-        st.img.style.display = "block";
-        st.img.style.opacity = "1";
-      }
       if (st.hasFrame && !vid.hasAttribute("data-failed")) {
         vid.style.display = "block";
         vid.style.opacity = "1";
@@ -551,25 +601,24 @@ function __getOrCreateHallVideo(cache, src, img, preloadMode, transitionCss) {
     src,
     transition: transitionCss || "opacity .45s ease",
     hasFrame: false,
+    blackFrameSkipped: false,
     retries: 0,
     reloaded: 0,
     retryTimer: 0,
     stallTimer: 0,
   };
   __hallVidState.set(vid, st);
-  if (st.img) {
-    st.img.style.display = "block";
-    st.img.style.opacity = "1";
-  }
   const onFrameReady = () => {
-    if (vid.readyState >= 2 && vid.videoWidth > 0) {
+    if (!st.hasFrame && vid.readyState >= 2 && vid.videoWidth > 0) {
       if (typeof vid.requestVideoFrameCallback === "function" && !vid.paused) {
         vid.requestVideoFrameCallback(() => __revealHallVideo(vid));
+      } else {
+        __revealHallVideo(vid);
       }
-      __revealHallVideo(vid);
     }
   };
   vid.addEventListener("loadeddata", onFrameReady);
+  vid.addEventListener("seeked", onFrameReady);
   vid.addEventListener("canplay", () => {
     onFrameReady();
     if (vid._msfWanted && vid.paused && !document.hidden) {
@@ -1378,15 +1427,12 @@ function M(e) {
             let v = null,
               b = U[t].video;
             if (b && !de && !s.matches) {
-              g.style.display = `block`;
-              g.style.opacity = `1`;
-              let initIdx = I(Math.round(J / f.S), u),
-                distInit = Math.min(I(t - initIdx, u), I(initIdx - t, u));
+              g.style.display = `none`;
               v = __getOrCreateHallVideo(
                 __hallVidCache,
                 b,
                 g,
-                distInit <= 1 ? `auto` : `metadata`,
+                `auto`,
                 `opacity .5s ease`
               );
               m.appendChild(v);
@@ -3083,7 +3129,8 @@ function ce(e) {
                   })
                 ),
                 P = null;
-              i.image &&
+              (!i.video || he || __gwReduced.matches) &&
+                i.image &&
                 i.image.src &&
                 ((P = document.createElement(`img`)),
                 (P.src = y(i.image.src, 1024)),
@@ -3100,13 +3147,12 @@ function ce(e) {
                 ne.appendChild(P));
               let ue = null;
               if (i.video && !he && !__gwReduced.matches) {
-                let initStop = Math.abs(t - G),
-                  e = __getOrCreateHallVideo(
+                let e = __getOrCreateHallVideo(
                     __gwVidCache,
                     i.video,
                     P,
-                    initStop <= 1 ? `auto` : `metadata`,
-                    `opacity .5s ease`
+                    `auto`,
+                    `opacity .4s ease`
                   );
                 ne.appendChild(e);
                 ne.appendChild(__createCardSoundBtn(e));
@@ -3599,9 +3645,9 @@ function ce(e) {
                   approaching = he || dStop < u + a + t * 1.15,
                   focused = A === `free` && dStop < t * 0.35;
                 if (A === `intro` || A === `entering`) {
-                  // Keep door-swing and walk-in animation smooth: preload only the landing
-                  // panel and its immediate neighbor, and defer decoder play() until settled.
-                  if (Math.abs(r - G) <= 1 && e.vid.preload !== `auto`) e.vid.preload = `auto`;
+                  // Preload all gallery videos so every panel visible through the opening
+                  // doors shows a real decoded video frame (no black panels, no static posters).
+                  if (e.vid.preload !== `auto`) e.vid.preload = `auto`;
                   if (!e.vid.paused || e.vid._msfWanted) __playHallVideo(e.vid, false, false);
                 } else if (o) {
                   let distIdx = Math.abs(r - G),
@@ -3885,7 +3931,7 @@ function ce(e) {
           : _t(G),
         he && Y[0] && tt(Y[0], !0, !0),
         rt(),
-        at(),
+        at() && gt(),
         Je && (He = gt));
       let yt = performance.now(),
         bt = 0,
@@ -4059,7 +4105,7 @@ function ce(e) {
               Y[e] && tt(Y[e], !0, !0))
             : A === `intro` && (B = k.dist0),
           rt(),
-          at(),
+          at() && gt(),
           Je && (He = gt));
       };
       typeof ResizeObserver < `u` &&
