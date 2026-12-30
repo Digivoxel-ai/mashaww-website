@@ -95,8 +95,15 @@ export const UPCOMING_EVENTS = [
     monthYear: "2027",
     city: "Telangana",
     venue: null,
-    // No poster: the available artwork is for the completed Mega Auditions.
-    poster: null,
+    // Archive artwork only (completed Mega Auditions), not the official State Finale poster.
+    poster: {
+      src: "/assets/images/femina-miss-india-telangana-2027.jpg",
+      srcSet: "/assets/images/femina-miss-india-telangana-2027.jpg 1122w",
+      width: 1122,
+      height: 1402,
+      alt: "Previous Mega Auditions artwork for Femina Miss India Telangana 2027 featuring MASSHAW LIVE as Mega Audition Gifting Partner (not the official State Finale poster)",
+      caption: "Previous Mega Auditions artwork",
+    },
     status: "coming-soon",
     bookingUrl: null,
     bookingProvider: null,

@@ -358,6 +358,256 @@ function openVideoModal(src, title, subtitle) {
 }
 let __hallSoundOn = true;
 let __activeHallVid = null;
+const __playingHallVids = new Set();
+const __hallVidState = new WeakMap();
+let __hallVisBound = false;
+function __ensureHallVisibility() {
+  if (typeof document === "undefined" || __hallVisBound) return;
+  __hallVisBound = true;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      for (const v of __playingHallVids) {
+        const st = __hallVidState.get(v);
+        if (st?.retryTimer) {
+          clearTimeout(st.retryTimer);
+          st.retryTimer = 0;
+        }
+        if (st?.stallTimer) {
+          clearTimeout(st.stallTimer);
+          st.stallTimer = 0;
+        }
+        v.muted = true;
+        if (!v.paused) v.pause();
+      }
+    } else {
+      for (const v of __playingHallVids) {
+        if (!v._msfWanted || v.hasAttribute("data-failed")) continue;
+        __attemptHallPlay(v, v === __activeHallVid);
+      }
+    }
+  });
+}
+function __clearHallVidTimers(st) {
+  if (!st) return;
+  if (st.retryTimer) {
+    clearTimeout(st.retryTimer);
+    st.retryTimer = 0;
+  }
+  if (st.stallTimer) {
+    clearTimeout(st.stallTimer);
+    st.stallTimer = 0;
+  }
+}
+function __showHallFallback(vid, permanent) {
+  const st = __hallVidState.get(vid);
+  if (!st) return;
+  if (st.img) {
+    st.img.style.display = "block";
+    st.img.style.opacity = "1";
+  }
+  if (permanent) {
+    __clearHallVidTimers(st);
+    vid._msfWanted = false;
+    __playingHallVids.delete(vid);
+    if (__activeHallVid === vid) __activeHallVid = null;
+    vid.setAttribute("data-failed", "1");
+    vid.style.transition = "none";
+    vid.style.opacity = "0";
+    vid.style.display = "none";
+    try {
+      vid.pause();
+    } catch {}
+  } else {
+    vid.style.opacity = "0";
+  }
+}
+function __revealHallVideo(vid) {
+  const st = __hallVidState.get(vid);
+  if (!st || vid.readyState < 2 || vid.videoWidth <= 0) return;
+  __clearHallVidTimers(st);
+  st.hasFrame = true;
+  st.retries = 0;
+  vid.removeAttribute("data-failed");
+  vid.style.display = "block";
+  vid.style.transition = st.transition || "opacity .45s ease";
+  vid.style.opacity = "1";
+}
+function __scheduleHallRecovery(vid, isHardError) {
+  const st = __hallVidState.get(vid);
+  if (!st || !vid._msfWanted || document.hidden) return;
+  if (isHardError) {
+    if (!st.hasFrame) __showHallFallback(vid, false);
+    if (st.retries >= 2 || st.reloaded >= 1) {
+      __showHallFallback(vid, true);
+      return;
+    }
+    if (st.retryTimer) return;
+    st.retries += 1;
+    st.reloaded += 1;
+    st.retryTimer = setTimeout(() => {
+      st.retryTimer = 0;
+      if (!vid._msfWanted || document.hidden || !vid.isConnected) return;
+      try {
+        vid.preload = "auto";
+        vid.load();
+      } catch {}
+      __attemptHallPlay(vid, vid === __activeHallVid);
+    }, 1500);
+    return;
+  }
+  if (st.stallTimer || st.hasFrame) return;
+  st.stallTimer = setTimeout(() => {
+    st.stallTimer = 0;
+    if (!vid._msfWanted || document.hidden || !vid.isConnected) return;
+    if (vid.readyState >= 2 && vid.videoWidth > 0) {
+      __revealHallVideo(vid);
+      if (vid.paused) __attemptHallPlay(vid, vid === __activeHallVid);
+      return;
+    }
+    if (st.retries >= 2) {
+      if (!st.hasFrame) __showHallFallback(vid, false);
+      return;
+    }
+    st.retries += 1;
+    vid.preload = "auto";
+    if ((vid.networkState === 3 || vid.networkState === 0) && st.reloaded < 1) {
+      st.reloaded += 1;
+      try {
+        vid.load();
+      } catch {}
+    }
+    __attemptHallPlay(vid, vid === __activeHallVid);
+  }, 4500);
+}
+function __attemptHallPlay(vid, isFocused) {
+  const st = __hallVidState.get(vid);
+  if (!vid._msfWanted || vid.hasAttribute("data-failed") || document.hidden) return;
+  if (document.getElementById("msf-video-modal")) return;
+  const allowAudio = !!isFocused && __hallSoundOn;
+  vid.muted = !allowAudio;
+  const p = vid.play();
+  if (p && p.catch) {
+    p.catch((err) => {
+      if (!vid._msfWanted || document.hidden || document.getElementById("msf-video-modal")) return;
+      if (err && err.name === "NotAllowedError" && !vid.muted) {
+        vid.muted = true;
+        const p2 = vid.play();
+        if (p2 && p2.catch) p2.catch(() => {});
+        return;
+      }
+      if (st && !st.hasFrame && err && err.name !== "AbortError") {
+        __scheduleHallRecovery(vid, vid.error != null);
+      }
+    });
+  }
+}
+function __getOrCreateHallVideo(cache, src, img, preloadMode, transitionCss) {
+  let vid = cache.get(src);
+  if (vid) {
+    const st = __hallVidState.get(vid);
+    if (st) {
+      st.img = img || null;
+      st.transition = transitionCss || st.transition;
+      if (st.img) {
+        st.img.style.display = "block";
+        st.img.style.opacity = "1";
+      }
+      if (st.hasFrame && !vid.hasAttribute("data-failed")) {
+        vid.style.display = "block";
+        vid.style.opacity = "1";
+      } else if (vid.hasAttribute("data-failed")) {
+        vid.style.display = "none";
+        vid.style.opacity = "0";
+      } else {
+        vid.style.display = "block";
+        vid.style.opacity = "0";
+      }
+    }
+    if (preloadMode === "auto" && vid.preload !== "auto") vid.preload = "auto";
+    return vid;
+  }
+  vid = document.createElement("video");
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
+  vid.preload = preloadMode || "metadata";
+  vid.setAttribute("muted", "");
+  vid.setAttribute("playsinline", "");
+  vid.setAttribute("webkit-playsinline", "");
+  vid.setAttribute("aria-hidden", "true");
+  Object.assign(vid.style, {
+    position: "absolute",
+    left: "0",
+    top: "0",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    opacity: "0",
+    transition: transitionCss || "opacity .45s ease",
+    pointerEvents: "none",
+  });
+  const st = {
+    img: img || null,
+    src,
+    transition: transitionCss || "opacity .45s ease",
+    hasFrame: false,
+    retries: 0,
+    reloaded: 0,
+    retryTimer: 0,
+    stallTimer: 0,
+  };
+  __hallVidState.set(vid, st);
+  if (st.img) {
+    st.img.style.display = "block";
+    st.img.style.opacity = "1";
+  }
+  const onFrameReady = () => {
+    if (vid.readyState >= 2 && vid.videoWidth > 0) {
+      if (typeof vid.requestVideoFrameCallback === "function" && !vid.paused) {
+        vid.requestVideoFrameCallback(() => __revealHallVideo(vid));
+      }
+      __revealHallVideo(vid);
+    }
+  };
+  vid.addEventListener("loadeddata", onFrameReady);
+  vid.addEventListener("canplay", () => {
+    onFrameReady();
+    if (vid._msfWanted && vid.paused && !document.hidden) {
+      __attemptHallPlay(vid, vid === __activeHallVid);
+    }
+  });
+  vid.addEventListener("playing", onFrameReady);
+  vid.addEventListener("timeupdate", () => {
+    if (!st.hasFrame && vid.currentTime > 0 && vid.videoWidth > 0) __revealHallVideo(vid);
+  });
+  vid.addEventListener("waiting", () => {
+    if (vid._msfWanted && !st.hasFrame) __scheduleHallRecovery(vid, false);
+  });
+  vid.addEventListener("stalled", () => {
+    if (vid._msfWanted && !st.hasFrame) __scheduleHallRecovery(vid, false);
+  });
+  vid.addEventListener("error", () => {
+    __scheduleHallRecovery(vid, true);
+  });
+  vid.src = src;
+  cache.set(src, vid);
+  return vid;
+}
+function __disposeHallVideoCache(cache) {
+  for (const vid of cache.values()) {
+    const st = __hallVidState.get(vid);
+    __clearHallVidTimers(st);
+    vid._msfWanted = false;
+    __playingHallVids.delete(vid);
+    if (__activeHallVid === vid) __activeHallVid = null;
+    try {
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+    } catch {}
+  }
+  cache.clear();
+}
 function __cardSoundSvg(on) {
   return on
     ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
@@ -387,8 +637,7 @@ function __createCardSoundBtn(vid) {
     padding: "0",
     borderRadius: "999px",
     border: "none",
-    background: "rgba(0, 0, 0, 0.58)",
-    backdropFilter: "blur(6px)",
+    background: "rgba(0, 0, 0, 0.74)",
     color: "#ffffff",
     display: "inline-flex",
     alignItems: "center",
@@ -401,13 +650,15 @@ function __createCardSoundBtn(vid) {
     ev.preventDefault();
     ev.stopPropagation();
     __hallSoundOn = !__hallSoundOn;
-    if (__activeHallVid) {
-      __activeHallVid.muted = !__hallSoundOn;
-      if (__hallSoundOn && __activeHallVid.paused) {
-        __activeHallVid.play().catch(() => {});
+    const target = __activeHallVid || vid;
+    for (const v of __playingHallVids) {
+      v.muted = !(__hallSoundOn && v === target);
+    }
+    if (target) {
+      target.muted = !__hallSoundOn;
+      if (__hallSoundOn && target.paused && !target.hasAttribute("data-failed")) {
+        target.play().catch(() => {});
       }
-    } else if (vid) {
-      vid.muted = !__hallSoundOn;
     }
     __syncHallSoundBtn();
   });
@@ -428,41 +679,65 @@ function __ensureHallSoundBtn() {
   window.addEventListener("keydown", unlock, { passive: true });
 }
 window.__msfPauseHallAudio = () => {
+  for (const v of __playingHallVids) {
+    v.muted = true;
+    if (!v.paused) v.pause();
+  }
   if (__activeHallVid) {
     __activeHallVid.muted = true;
     __activeHallVid.pause();
   }
 };
 window.__msfResumeHallAudio = () => {
-  if (__activeHallVid) {
-    __activeHallVid.muted = !__hallSoundOn;
-    __activeHallVid.play().catch(() => {
-      __activeHallVid.muted = true;
-      __activeHallVid.play().catch(() => {});
-    });
+  for (const v of __playingHallVids) {
+    if (!v._msfWanted || v.hasAttribute("data-failed")) continue;
+    __attemptHallPlay(v, v === __activeHallVid);
   }
 };
-function __playHallVideo(vid, active) {
+function __playHallVideo(vid, active, isFocused = true) {
+  if (
+    active &&
+    vid._msfWanted &&
+    !vid.paused &&
+    !vid.hasAttribute("data-failed") &&
+    isFocused === (vid === __activeHallVid) &&
+    vid.muted === !(isFocused && __hallSoundOn)
+  ) {
+    return;
+  }
+  if (!active && !vid._msfWanted && vid.paused && __activeHallVid !== vid) {
+    return;
+  }
   __ensureHallSoundBtn();
+  __ensureHallVisibility();
+  const st = __hallVidState.get(vid);
   if (active) {
-    __activeHallVid = vid;
-    if (document.getElementById("msf-video-modal")) return;
-    vid.muted = !__hallSoundOn;
-    const tryHallPlay = () => {
-      if (__activeHallVid !== vid || document.getElementById("msf-video-modal")) return;
-      const p = vid.play();
-      if (p && p.catch) {
-        p.catch(() => {
-          vid.muted = true;
-          vid.play().catch(() => {});
-        });
+    if (vid.hasAttribute("data-failed")) return;
+    vid._msfWanted = true;
+    if (vid.preload !== "auto") vid.preload = "auto";
+    __playingHallVids.add(vid);
+    if (isFocused) {
+      if (__activeHallVid && __activeHallVid !== vid) {
+        __activeHallVid.muted = true;
       }
-    };
-    if (vid.readyState < 2) {
-      vid.addEventListener("canplay", tryHallPlay, { once: true });
+      __activeHallVid = vid;
+    } else if (__activeHallVid === vid) {
+      __activeHallVid = null;
     }
-    tryHallPlay();
+    if (vid.readyState >= 2 && vid.videoWidth > 0 && st && !st.hasFrame) {
+      __revealHallVideo(vid);
+    } else if (st && !st.hasFrame) {
+      __scheduleHallRecovery(vid, false);
+    }
+    if (vid.paused) {
+      __attemptHallPlay(vid, isFocused);
+    } else {
+      vid.muted = !(isFocused && __hallSoundOn);
+    }
   } else {
+    vid._msfWanted = false;
+    __playingHallVids.delete(vid);
+    __clearHallVidTimers(st);
     if (__activeHallVid === vid) __activeHallVid = null;
     vid.muted = true;
     if (!vid.paused) vid.pause();
@@ -891,6 +1166,7 @@ function M(e) {
         ze = ``,
         Be = [],
         Ve = [],
+        __hallVidCache = /* @__PURE__ */ new Map(),
         K = !de && (d.matchMedia(`(pointer: coarse)`).matches || d.innerWidth < 700),
         He = K,
         Ue = K ? 4 : 1,
@@ -1102,31 +1378,19 @@ function M(e) {
             let v = null,
               b = U[t].video;
             if (b && !de && !s.matches) {
-              g.style.display = `none`;
-              ((v = document.createElement(`video`)),
-                (v.muted = !0),
-                (v.loop = !0),
-                (v.playsInline = !0),
-                v.setAttribute(`muted`, ``),
-                v.setAttribute(`playsinline`, ``),
-                v.setAttribute(`aria-hidden`, `true`),
-                (v.preload = `auto`),
-                (v.src = b),
-                (v.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .5s ease;pointer-events:none`));
-              let e = v;
-              (e.addEventListener(`playing`, () => {
-                e.style.opacity = `1`;
-              }),
-                e.addEventListener(`error`, () => {
-                  ((g.style.opacity = `1`),
-                    (e.style.transition = `none`),
-                    (e.style.opacity = `0`),
-                    (e.style.display = `none`));
-                  let t = Be.find((t) => t.vid === e);
-                  t && ((t.vid = null), (t.playing = !1));
-                }),
-                m.appendChild(e),
-                m.appendChild(__createCardSoundBtn(e)));
+              g.style.display = `block`;
+              g.style.opacity = `1`;
+              let initIdx = I(Math.round(J / f.S), u),
+                distInit = Math.min(I(t - initIdx, u), I(initIdx - t, u));
+              v = __getOrCreateHallVideo(
+                __hallVidCache,
+                b,
+                g,
+                distInit <= 1 ? `auto` : `metadata`,
+                `opacity .5s ease`
+              );
+              m.appendChild(v);
+              m.appendChild(__createCardSoundBtn(v));
             }
             let x = document.createElement(`i`);
             ((x.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,rgba(252,252,252,.12) 0%,rgba(252,252,252,.035) 24%,rgba(252,252,252,0) 44%,rgba(0,0,0,0) 60%,rgba(0,0,0,.24) 100%)`),
@@ -1213,7 +1477,7 @@ function M(e) {
                 e && (e.style.display = a ? `` : `none`);
             }
             if (!a) {
-              r.vid && r.playing && ((r.playing = !1), r.vid.pause());
+              r.vid && r.playing && ((r.playing = !1), __playHallVideo(r.vid, false, false));
               continue;
             }
             let o = e.ch + r.fH / 2 + e.fy + 20,
@@ -1274,11 +1538,15 @@ function M(e) {
                 q(r.lab, `opacity`, (ae * (1 - c) ** 3).toFixed(3)));
             }
             if (r.vid) {
-              let e = (K ? c < 0.02 && !Z && Math.abs(X - J) < 2 : c < 0.9) && Ze;
-              if (e && !r.playing) {
-                ((r.playing = !0), (r.vid.preload = `auto`));
-                __playHallVideo(r.vid, true);
-              } else !e && r.playing && ((r.playing = !1), __playHallVideo(r.vid, false));
+              let e = (K ? c < 0.45 && !Z && Math.abs(X - J) < f.S * 0.4 : c < 0.9) && Ze,
+                focus = c < 0.18;
+              if (e) {
+                r.playing = !0;
+                __playHallVideo(r.vid, true, focus);
+              } else {
+                if (c < 1.25 && r.vid.preload !== `auto`) r.vid.preload = `auto`;
+                r.playing && ((r.playing = !1), __playHallVideo(r.vid, false, false));
+              }
             }
           }
           let r = e.D / 2,
@@ -1765,6 +2033,7 @@ function M(e) {
             Rt && Rt.disconnect(),
             e.removeEventListener(`click`, Pt),
             document.getElementById("msf-hall-sound-btn")?.remove(),
+            __disposeHallVideoCache(__hallVidCache),
             (__activeHallVid = null),
             e.removeEventListener(`wheel`, ht),
             e.removeEventListener(`pointerdown`, Dt),
@@ -2341,6 +2610,7 @@ function ce(e) {
       if (!e || !n || d === void 0) return;
       ae();
       let r = d.matchMedia(`(prefers-reduced-motion: reduce)`),
+        __gwReduced = r,
         i = R.length,
         a = t && !he && i >= 1;
       he || T({ on: t, swing: !0 });
@@ -2403,6 +2673,8 @@ function ce(e) {
         J = !1,
         Y = [],
         X = [],
+        __gwVidCache = /* @__PURE__ */ new Map(),
+        __gwEnterDoneAt = 0,
         Z = null,
         Q = null,
         qe = /* @__PURE__ */ new Map(),
@@ -2811,8 +3083,7 @@ function ce(e) {
                   })
                 ),
                 P = null;
-              (!i.video || he) &&
-                i.image &&
+              i.image &&
                 i.image.src &&
                 ((P = document.createElement(`img`)),
                 (P.src = y(i.image.src, 1024)),
@@ -2828,36 +3099,18 @@ function ce(e) {
                 }),
                 ne.appendChild(P));
               let ue = null;
-              if (i.video && !he) {
-                let e = document.createElement(`video`);
-                ((e.muted = !0),
-                  (e.loop = !0),
-                  (e.playsInline = !0),
-                  (e.preload = `auto`),
-                  (e.src = i.video),
-                  e.setAttribute(`muted`, ``),
-                  e.setAttribute(`playsinline`, ``),
-                  e.setAttribute(`aria-hidden`, `true`),
-                  Object.assign(e.style, {
-                    position: `absolute`,
-                    left: `0px`,
-                    top: `0px`,
-                    width: `100%`,
-                    height: `100%`,
-                    objectFit: `cover`,
-                    opacity: `1`,
-                    transition: `opacity .6s ease`,
-                    pointerEvents: `none`,
-                  }),
-                  e.addEventListener(`playing`, () => {
-                    e.paused || (e.style.opacity = `1`);
-                  }),
-                  e.addEventListener(`error`, () => {
-                    ((e.style.opacity = `0`), e.setAttribute(`data-failed`, ``));
-                  }),
-                  ne.appendChild(e),
-                  ne.appendChild(__createCardSoundBtn(e)),
-                  (ue = e));
+              if (i.video && !he && !__gwReduced.matches) {
+                let initStop = Math.abs(t - G),
+                  e = __getOrCreateHallVideo(
+                    __gwVidCache,
+                    i.video,
+                    P,
+                    initStop <= 1 ? `auto` : `metadata`,
+                    `opacity .5s ease`
+                  );
+                ne.appendChild(e);
+                ne.appendChild(__createCardSoundBtn(e));
+                ue = e;
               }
               let fe = x(ae, {
                 position: `absolute`,
@@ -3204,11 +3457,9 @@ function ce(e) {
         },
         et = (e, t) => {
           let n = e.vid;
-          if (n && !n.hasAttribute(`data-failed`)) {
-            if (t && !r.matches) {
-              n.src ||= R[Y.indexOf(e)].video || ``;
-              __playHallVideo(n, true);
-            } else __playHallVideo(n, false);
+          if (!n || n.hasAttribute(`data-failed`)) return;
+          if (t && !r.matches) {
+            __playHallVideo(n, true, true);
           }
         },
         tt = (e, t, n) => {
@@ -3318,6 +3569,7 @@ function ce(e) {
             f = k.D <= 0 || k.p + B - k.D > k.p * 0.12;
           if (
             (Z && _(Z, `visibility`, f ? `visible` : `hidden`),
+            ((__gwNeedTick) => {
             Y.forEach((e, r) => {
               let a = k.items[r].w * k.S * 1.2,
                 o = he || Math.abs(k.stops[r] - z) < u + a;
@@ -3340,7 +3592,31 @@ function ce(e) {
                   ...e.edges,
                 ])
                   t && (t.style.display = o ? `` : `none`);
-                !o && e.vid && !e.vid.paused && e.vid.pause();
+                !o && e.vid && __playHallVideo(e.vid, false, false);
+              }
+              if (e.vid) {
+                let dStop = Math.abs(k.stops[r] - z),
+                  approaching = he || dStop < u + a + t * 1.15,
+                  focused = A === `free` && dStop < t * 0.35;
+                if (A === `intro` || A === `entering`) {
+                  // Keep door-swing and walk-in animation smooth: preload only the landing
+                  // panel and its immediate neighbor, and defer decoder play() until settled.
+                  if (Math.abs(r - G) <= 1 && e.vid.preload !== `auto`) e.vid.preload = `auto`;
+                  if (!e.vid.paused || e.vid._msfWanted) __playHallVideo(e.vid, false, false);
+                } else if (o) {
+                  let distIdx = Math.abs(r - G),
+                    elapsed = performance.now() - __gwEnterDoneAt,
+                    readyAt = distIdx === 0 ? 0 : Math.min(distIdx, 4) * 180;
+                  if (elapsed >= readyAt) {
+                    __playHallVideo(e.vid, true, focused);
+                  } else {
+                    if (e.vid.preload !== `auto` && distIdx <= 1) e.vid.preload = `auto`;
+                    __gwNeedTick.v = !0;
+                  }
+                } else {
+                  if (approaching && e.vid.preload !== `auto`) e.vid.preload = `auto`;
+                  if (e.vid._msfWanted || !e.vid.paused) __playHallVideo(e.vid, false, false);
+                }
               }
               if (s !== e.visW) {
                 e.visW = s;
@@ -3367,7 +3643,9 @@ function ce(e) {
               A === `free` && v < t * 0.3
                 ? tt(e, !0, !1)
                 : e.shown && (A !== `free` || v > t * 0.5) && tt(e, !1, !1);
-            }),
+            });
+            if (__gwNeedTick.v) e = !0;
+            })({ v: !1 }),
             pe.length)
           ) {
             let a = k.stops.length - 1,
@@ -3580,6 +3858,7 @@ function ce(e) {
         },
         _t = (e) => {
           ((A = `free`),
+            (__gwEnterDoneAt = performance.now()),
             (z = V = k.stops[e] || 0),
             (B = k.dWork),
             (ke = 0),
@@ -3818,6 +4097,7 @@ function ce(e) {
             d.removeEventListener(`pointercancel`, Mt),
             e.removeEventListener(`click`, Ft),
             document.getElementById("msf-hall-sound-btn")?.remove(),
+            __disposeHallVideoCache(__gwVidCache),
             (__activeHallVid = null),
             e.removeEventListener(`keydown`, It),
             qe.forEach((e, t) => {

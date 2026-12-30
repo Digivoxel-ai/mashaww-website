@@ -527,6 +527,22 @@ li.masshaw-events-row {
   color: var(--ev-muted);
 }
 
+.masshaw-events-row-media {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 96px;
+  flex: none;
+}
+
+.masshaw-events-row-poster-caption {
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  color: var(--ev-muted);
+}
+
 .masshaw-events-row-poster {
   width: 96px;
   aspect-ratio: 4 / 5;
@@ -694,6 +710,7 @@ li.masshaw-events-row {
     grid-template-columns: 112px minmax(0, 1fr);
   }
 
+  .masshaw-events-row-media,
   .masshaw-events-row-poster {
     width: 78px;
   }
@@ -771,6 +788,7 @@ li.masshaw-events-row {
     font-size: 36px;
   }
 
+  .masshaw-events-row-media,
   .masshaw-events-row-poster {
     grid-column: 1;
     width: 76px;

@@ -355,7 +355,9 @@ function EventsPage() {
                 "li",
                 {
                   key: ev.id,
-                  className: "masshaw-events-row masshaw-events-row-textonly",
+                  className: ev.poster
+                    ? "masshaw-events-row"
+                    : "masshaw-events-row masshaw-events-row-textonly",
                   "data-event-card": "announced",
                   "data-event-id": ev.id,
                   "data-event-artist": ev.artist,
@@ -371,6 +373,27 @@ function EventsPage() {
                   h("span", { className: "masshaw-events-row-day" }, ev.day),
                   h("span", { className: "masshaw-events-row-month" }, ev.monthYear),
                 ),
+                ev.poster &&
+                  h(
+                    "div",
+                    { className: "masshaw-events-row-media" },
+                    h(
+                      "figure",
+                      { className: "masshaw-events-row-poster" },
+                      h("img", {
+                        src: ev.poster.src,
+                        srcSet: ev.poster.srcSet,
+                        sizes: "(max-width: 809px) 76px, (max-width: 960px) 78px, 96px",
+                        width: ev.poster.width,
+                        height: ev.poster.height,
+                        alt: ev.poster.alt,
+                        loading: "lazy",
+                        decoding: "async",
+                      }),
+                    ),
+                    ev.poster.caption &&
+                      h("p", { className: "masshaw-events-row-poster-caption" }, ev.poster.caption),
+                  ),
                 h(
                   "div",
                   { className: "masshaw-events-row-info" },
